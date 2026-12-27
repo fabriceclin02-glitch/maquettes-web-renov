@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Atelier de lutherie William Scotto di Apollonia à Mirecourt (Vosges) — fabrication, réparation et réglage des instruments du quatuor : violon, alto, violoncelle, contrebasse. 28 rue Vuillaume, 07 83 12 14 31." />
+    <link rel="icon" href="data:," />
+    <title>William Scotto di Apollonia — Luthier du quatuor à Mirecourt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#e9e6e0; --bg-soft:#f2efe9; --surface:#faf8f4; --surface-2:#efe9df;
+        --ink:#221a12; --ink-soft:#5c5142; --line:#d8cfbf;
+        --accent:#a0661c; --accent-strong:#7e4d10; --accent-ink:#fff8ec;
+        --dark:#1c140d; --dark-2:#2a1e12;
+        --gold:#c99a4a;
+        --shadow:0 18px 50px rgba(34,22,8,.16);
+        --radius:18px;
+        --bottom-padding:0px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#14100c; --bg-soft:#1a1510; --surface:#211a13; --surface-2:#2a2115;
+          --ink:#f1e9db; --ink-soft:#c4b49a; --line:#3d3222;
+          --accent:#d99a3d; --accent-strong:#eeb45c; --accent-ink:#241708;
+          --shadow:0 18px 50px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Jost",system-ui,sans-serif; font-size:17px; line-height:1.6;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      }
+      h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif; line-height:1.12; margin:0}
+      img{max-width:100%; display:block}
+      a{color:var(--accent-strong)}
+      button,[role="button"],select,summary,input,textarea{ min-height:2.75rem }
+      .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+      .propo-bar{
+        background:var(--dark); color:#e9dcc4; font-size:.86rem; letter-spacing:.04em;
+        text-align:center; padding:9px 16px;
+      }
+      .propo-bar strong{color:var(--gold); font-weight:600}
+      /* Header */
+      header.site{
+        position:sticky; top:0; z-index:50;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav{display:flex; align-items:center; gap:18px; padding:12px 0; flex-wrap:wrap}
+      .brand{display:flex; flex-direction:column; text-decoration:none; color:var(--ink); margin-right:auto}
+      .brand .b-name{font-family:"Cormorant Garamond",serif; font-size:1.45rem; font-weight:700; line-height:1}
+      .brand .b-sub{font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft)}
+      nav.links{display:flex; gap:4px; flex-wrap:wrap}
+      nav.links a{
+        color:var(--ink); text-decoration:none; font-size:.95rem; padding:10px 12px; border-radius:999px;
+      }
+      nav.links a:hover{background:var(--surface-2)}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        padding:12px 22px; border-radius:999px; border:1px solid transparent;
+        font-family:"Jost",sans-serif; font-size:1rem; font-weight:500; cursor:pointer;
+        text-decoration:none; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+        min-height:48px;
+      }
+      .btn:active{transform:scale(.98)}
+      .btn-primary{background:var(--accent); color:var(--accent-ink)}
+      .btn-primary:hover{background:var(--accent-strong)}
+      .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+      .btn-ghost:hover{border-color:var(--accent)}
+      .btn-light{background:#f5ead2; color:#241708}
+      .btn-outline-light{background:transparent; color:#f5ead2; border-color:rgba(245,234,210,.5)}
+      /* Hero */
+      .hero{position:relative; color:#f7efdd; background:var(--dark)}
+      .hero .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55}
+      .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,13,6,.42), rgba(20,13,6,.18) 40%, rgba(20,13,6,.88));}
+      .hero-inner{position:relative; z-index:2; padding:92px 0 70px; max-width:760px}
+      .hero .ville{letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; color:var(--gold); margin:0 0 14px}
+      .hero h1{font-size:clamp(2.7rem,7vw,4.6rem); font-weight:600}
+      .hero h1 em{font-style:italic; color:var(--gold)}
+      .hero p.lead{font-size:1.18rem; max-width:56ch; color:#efe4cd; margin:20px 0 30px}
+      .hero-ctas{display:flex; gap:12px; flex-wrap:wrap}
+      .hero-facts{display:flex; gap:10px; flex-wrap:wrap; margin-top:38px}
+      .chip{
+        border:1px solid rgba(245,234,210,.35); border-radius:999px; padding:8px 16px;
+        font-size:.9rem; background:rgba(20,13,6,.35);
+      }
+      .chip b{color:var(--gold); font-weight:600}
+      .hero-credit{
+        position:relative; z-index:2; display:inline-block; margin:0 0 16px;
+        font-size:.8rem; color:#f7efdd; background:rgba(20,13,6,.72);
+        border:1px solid rgba(245,234,210,.4); border-radius:999px; padding:7px 16px;
+      }
+      /* Sections */
+      section{padding:74px 0}
+      .kicker{letter-spacing:.26em; text-transform:uppercase; font-size:.76rem; color:var(--accent); margin:0 0 10px; font-weight:600}
+      h2.title{font-size:clamp(2rem,4.4vw,3rem); font-weight:600; margin-bottom:14px}
+      .intro{color:var(--ink-soft); max-width:68ch; font-size:1.06rem}
+      .alt{background:var(--bg-soft)}
+      /* Faits */
+      .facts{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:8px}
+      .fact{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+      .fact .n{font-family:"Cormorant Garamond",serif; font-size:2.3rem; font-weight:700; color:var(--accent-strong); line-height:1}
+      .fact p{margin:8px 0 0; color:var(--ink-soft); font-size:.95rem}
+      /* Split */
+      .split{display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center}
+      .split figure{margin:0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+      .split figure img{width:100%; height:100%; object-fit:cover; aspect-ratio:4/3}
+      figcaption{font-size:.78rem; color:var(--ink-soft); padding:10px 4px 0}
+      .split figure figcaption{color:var(--ink-soft)}
+      .checklist{list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px}
+      .checklist li{display:flex; gap:12px; align-items:flex-start}
+      .checklist .dot{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--surface-2); color:var(--accent-strong); display:grid; place-items:center; font-size:.85rem; margin-top:2px}
+      /* Services */
+      .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px}
+      .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+      .card h3{font-size:1.5rem; font-weight:600; margin-bottom:8px}
+      .card p{color:var(--ink-soft); margin:0; font-size:.98rem}
+      .card .num{font-family:"Cormorant Garamond",serif; font-style:italic; color:var(--accent); font-size:1.05rem; display:block; margin-bottom:6px}
+      .tarif-note{
+        margin-top:22px; border:1px dashed var(--accent); border-radius:var(--radius);
+        padding:20px 24px; background:var(--surface); display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+      }
+      .tarif-note p{margin:0; flex:1 1 320px}
+      /* Quatuor tabs */
+      .qt-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:30px 0 20px}
+      .qt-tab{
+        border:1px solid var(--line); background:var(--surface); color:var(--ink);
+        border-radius:999px; padding:10px 22px; font-family:"Jost",sans-serif; font-size:1rem; cursor:pointer;
+      }
+      .qt-tab[aria-selected="true"]{background:var(--dark); color:#f5ead2; border-color:var(--dark)}
+      @media (prefers-color-scheme: dark){ .qt-tab[aria-selected="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)} }
+      .qt-panel{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:34px}
+      .qt-panel h3{font-size:2.1rem; font-weight:600; margin-bottom:10px}
+      .qt-panel p{color:var(--ink-soft)}
+      .qt-specs{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+      .qt-specs div{background:var(--surface-2); border-radius:12px; padding:12px 14px}
+      .qt-specs dt{font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+      .qt-specs dd{margin:2px 0 0; font-weight:500}
+      .qt-panel figure{margin:0; border-radius:14px; overflow:hidden}
+      .qt-panel figure img{aspect-ratio:4/3; object-fit:cover; width:100%}
+      /* Processus */
+      .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; counter-reset:step}
+      .step{border-top:2px solid var(--accent); padding:18px 6px 0}
+      .step .sn{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1rem; color:var(--accent)}
+      .step h3{font-size:1.4rem; font-weight:600; margin:4px 0 6px}
+      .step p{color:var(--ink-soft); margin:0; font-size:.97rem}
+      /* Galerie */
+      .filters{display:flex; gap:8px; flex-wrap:wrap; margin:28px 0 20px}
+      .filter-btn{border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:9px 20px; font-family:"Jost",sans-serif; font-size:.95rem; cursor:pointer}
+      .filter-btn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+      .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+      .g-item{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); cursor:zoom-in; padding:0; background:none; text-align:left}
+      .g-item img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .4s ease}
+      .g-item:hover img{transform:scale(1.04)}
+      .g-item .cap{
+        position:absolute; left:0; right:0; bottom:0; padding:26px 14px 10px; color:#fdf6e7; font-size:.9rem;
+        background:linear-gradient(180deg, transparent, rgba(18,11,4,.82));
+      }
+      .g-item .cap small{display:block; opacity:.75; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase}
+      .g-item[hidden]{display:none}
+      .credit-note{font-size:.82rem; color:var(--ink-soft); margin-top:16px}
+      /* Lightbox */
+      .lightbox{position:fixed; inset:0; z-index:100; background:rgba(12,8,4,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:20px}
+      .lightbox.open{display:flex}
+      .lightbox img{max-width:min(1000px,94vw); max-height:76vh; border-radius:10px; object-fit:contain}
+      .lightbox .lb-cap{color:#f3e9d4; margin-top:14px; text-align:center; max-width:60ch}
+      .lb-btn{position:absolute; background:rgba(245,234,210,.12); color:#f5ead2; border:1px solid rgba(245,234,210,.35); border-radius:50%; width:48px; height:48px; font-size:1.3rem; cursor:pointer; display:grid; place-items:center}
+      .lb-close{top:16px; right:16px}
+      .lb-prev{left:12px; top:50%; transform:translateY(-50%)}
+      .lb-next{right:12px; top:50%; transform:translateY(-50%)}
+      /* Demande */
+      .demande{background:var(--dark); color:#f1e7d2; border-radius:calc(var(--radius) + 8px); padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:36px}
+      .demande h2{color:#f7efdd}
+      .demande p{color:#d8c9a8}
+      .demande label{display:block; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px}
+      .demande select,.demande textarea{
+        width:100%; background:#2c2013; color:#f7efdd; border:1px solid #57432a; border-radius:12px;
+        padding:12px 14px; font-family:"Jost",sans-serif; font-size:1rem;
+      }
+      .demande textarea{min-height:110px; resize:vertical}
+      .demande .preview{background:#241a10; border:1px solid #57432a; border-radius:12px; padding:16px; font-size:.95rem; white-space:pre-wrap; min-height:110px}
+      .demande .d-ctas{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+      /* FAQ */
+      .faq{max-width:820px; margin-top:28px}
+      details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px; overflow:hidden}
+      summary{cursor:pointer; padding:16px 20px; font-weight:500; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px}
+      summary::-webkit-details-marker{display:none}
+      summary::after{content:"+"; font-family:"Cormorant Garamond",serif; font-size:1.5rem; color:var(--accent)}
+      details[open ] summary::after{content:"–"}
+      details .a{padding:0 20px 18px; color:var(--ink-soft)}
+      /* Sources */
+      .src-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:32px}
+      .src-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; text-decoration:none; color:var(--ink); display:block}
+      .src-card:hover{border-color:var(--accent)}
+      .src-card h3{font-size:1.35rem; font-weight:600; margin-bottom:6px}
+      .src-card p{color:var(--ink-soft); margin:0 0 10px; font-size:.95rem}
+      .src-card .go{color:var(--accent-strong); font-weight:500; font-size:.92rem}
+      /* Contact */
+      .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:start}
+      .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+      .contact-card dl{display:grid; gap:16px; margin:0}
+      .contact-card dt{font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft)}
+      .contact-card dd{margin:2px 0 0; font-size:1.08rem; font-weight:500}
+      .contact-card dd a{color:var(--ink); text-decoration:none}
+      .contact-card dd a:hover{color:var(--accent-strong)}
+      /* Web Rénov */
+      .wr{background:linear-gradient(150deg, var(--dark), var(--dark-2)); color:#f3e9d4; border-radius:calc(var(--radius) + 8px); padding:48px 40px; text-align:center}
+      .wr h2{color:#fdf6e7; font-size:clamp(2rem,4.6vw,3.1rem)}
+      .wr p{color:#dccdaa; max-width:62ch; margin:14px auto 0}
+      .wr-cards{display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:820px; margin:34px auto 0; text-align:left}
+      .wr-card{background:rgba(245,234,210,.06); border:1px solid rgba(245,234,210,.22); border-radius:var(--radius); padding:28px}
+      .wr-card .price{font-family:"Cormorant Garamond",serif; font-size:2.4rem; font-weight:700; color:var(--gold); line-height:1}
+      .wr-card .price small{font-size:1.05rem; font-weight:500}
+      .wr-card h3{color:#fdf6e7; font-size:1.45rem; margin:10px 0 6px}
+      .wr-card p{margin:0 0 20px; font-size:.96rem}
+      .wr .btn{width:100%}
+      .wr-note{font-size:.85rem; color:#bfae8d; margin-top:22px}
+      footer{padding:38px 0 46px; border-top:1px solid var(--line); margin-top:70px}
+      .foot{display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:center; color:var(--ink-soft); font-size:.92rem}
+      .foot .sig{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.05rem; color:var(--ink)}
+      /* Reveal — le contenu reste toujours visible ; l'animation n'est qu'un léger fondu ajouté par JS quand il peut l'observer */
+      .reveal{opacity:1}
+      .reveal.pre{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+      .reveal.pre.in{opacity:1; transform:none}
+      @media (prefers-reduced-motion: reduce){ .reveal.pre{opacity:1; transform:none} }
+      /* Responsive */
+      @media (max-width:960px){
+        .facts{grid-template-columns:repeat(2,1fr)}
+        .grid3,.steps,.src-grid{grid-template-columns:1fr 1fr}
+        .gallery{grid-template-columns:repeat(2,1fr)}
+        .split,.qt-panel,.demande,.contact-grid{grid-template-columns:1fr}
+        .wr-cards{grid-template-columns:1fr}
+        .demande,.wr{padding:30px 22px}
+        section{padding:56px 0}
+        .hero-inner{padding:64px 0 52px}
+      }
+      @media (max-width:560px){
+        .grid3,.steps,.src-grid{grid-template-columns:1fr}
+        .gallery{grid-template-columns:1fr}
+        nav.links{display:none}
+        .qt-specs{grid-template-columns:1fr}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="propo-bar">Web Rénov — <strong>deuxième proposition</strong> : un site entièrement repensé pour l'atelier, plus riche et plus complet que la première maquette.</div>
+
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#haut">
+          <span class="b-name">William Scotto di Apollonia</span>
+          <span class="b-sub">Atelier de lutherie — Mirecourt</span>
+        </a>
+        <nav class="links" aria-label="Navigation principale">
+          <a href="#atelier">L'atelier</a>
+          <a href="#services">Services</a>
+          <a href="#quatuor">Le quatuor</a>
+          <a href="#galerie">Galerie</a>
+          <a href="#visites">Visites</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn btn-primary" href="tel:+33783121431">07 83 12 14 31</a>
+      </div>
+    </header>
+
+    <main id="haut">
+      <!-- HERO -->
+      <section class="hero" style="padding:0">
+        <img class="hero-img" src="assets/atelier-hero.webp" alt="Atelier de lutherie à Mirecourt : un luthier sculpte la table d'un violon pendant qu'une archetière travaille sur un archet" />
+        <div class="wrap">
+          <div class="hero-inner">
+            <p class="ville">Mirecourt · Vosges · Capitale française de la lutherie</p>
+            <h1>Le bois devient <em>musique</em>, à la main, à Mirecourt.</h1>
+            <p class="lead">William Scotto di Apollonia fabrique, répare et règle les instruments du quatuor — violon, alto, violoncelle et contrebasse — dans son atelier de la rue Vuillaume, au cœur de la cité des luthiers.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-light" href="tel:+33783121431">Appeler l'atelier</a>
+              <a class="btn btn-outline-light" href="#demande">Préparer ma demande</a>
+            </div>
+            <div class="hero-facts">
+              <span class="chip"><b>Atelier</b> · 28 rue Vuillaume, 88500 Mirecourt</span>
+              <span class="chip"><b>Depuis 2023</b> · entreprise créée le 11 décembre 2023</span>
+              <span class="chip"><b>Spécialité</b> · instruments du quatuor</span>
+            </div>
+          </div>
+          <p class="hero-credit">Photo d'ambiance — la lutherie à Mirecourt, pas l'atelier de William (source : Musée de la Lutherie et de l'Archèterie Françaises).</p>
+        </div>
+      </section>
+
+      <!-- FAITS -->
+      <section style="padding-top:52px; padding-bottom:10px">
+        <div class="wrap">
+          <div class="facts">
+            <div class="fact reveal"><div class="n">XVIIᵉ s.</div><p>Mirecourt fait vivre la lutherie depuis le XVIIᵉ siècle — trois siècles de savoir-faire transmis d'établi en établi.</p></div>
+            <div class="fact reveal"><div class="n">4</div><p>instruments du quatuor façonnés et entretenus à l'atelier : violon, alto, violoncelle, contrebasse.</p></div>
+            <div class="fact reveal"><div class="n">2023</div><p>création de l'Atelier de lutherie William Scotto di Apollonia (SIRET 982 172 702 00010).</p></div>
+            <div class="fact reveal"><div class="n">100 %</div><p>travail à la main : sculpture, assemblage, vernis et réglage réalisés à l'établi, sans chaîne de production.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATELIER -->
+      <section id="atelier">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="kicker">L'atelier</p>
+            <h2 class="title">Un Lillois devenu luthier dans la capitale du violon</h2>
+            <p class="intro">Originaire de Lille, William Scotto di Apollonia a choisi Mirecourt — la ville de Jean-Baptiste Vuillaume et de l'École nationale de lutherie — pour installer son propre atelier de fabrication d'instruments. Il y façonne les instruments du quatuor et y reçoit musiciens, élèves et curieux.</p>
+            <ul class="checklist">
+              <li><span class="dot">✓</span><span><strong>Au Musée de la Lutherie</strong> — William accueille les visiteurs à l'atelier du musée les week-ends et pendant les vacances scolaires, pour les visites « Autour de l'établi ».</span></li>
+              <li><span class="dot">✓</span><span><strong>Visites de son atelier</strong> — l'Office de tourisme de Mirecourt programme des visites du « nouvel atelier de fabrication d'instruments » : méthodes et essences de bois nécessaires à la fabrication du quatuor.</span></li>
+              <li><span class="dot">✓</span><span><strong>Rue Vuillaume</strong> — l'atelier porte le nom de la rue du plus célèbre luthier mirecourtien, Jean-Baptiste Vuillaume (1798–1875).</span></li>
+            </ul>
+          </div>
+          <figure class="reveal">
+            <img src="assets/sculpture-atelier.webp" alt="Un luthier de dos, à son établi près d'une fenêtre, sculpte l'intérieur d'un violon en cours de fabrication" />
+            <figcaption>Ambiance — le travail à l'établi, dans un atelier de lutherie de Mirecourt.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="alt">
+        <div class="wrap">
+          <p class="kicker">Services</p>
+          <h2 class="title">Ce que l'atelier fait pour votre instrument</h2>
+          <p class="intro">De la fabrication sur commande à la simple révision avant un concert, chaque instrument est examiné à l'établi avant tout devis. Aucun tarif n'est publié en ligne : en lutherie, le prix dépend de l'état réel de l'instrument — il se confirme après examen, gratuitement et sans engagement.</p>
+          <div class="grid3">
+            <article class="card reveal"><span class="num">— 01</span><h3>Fabrication sur commande</h3><p>Violon, alto, violoncelle ou contrebasse façonné à la main, du choix des bois au vernis. Un instrument unique, construit pour votre jeu et votre répertoire, suivi étape par étape à l'atelier.</p></article>
+            <article class="card reveal"><span class="num">— 02</span><h3>Réparation &amp; restauration</h3><p>Fissures, décollements, table ou fond endommagés, manche cassé : l'atelier répare et restaure les instruments anciens comme récents, dans le respect de leur facture d'origine.</p></article>
+            <article class="card reveal"><span class="num">— 03</span><h3>Réglage &amp; optimisation sonore</h3><p>Âme, chevalet, cordier, touche : le réglage est l'âme du son. Positionnement et ajustements au dixième de millimètre pour libérer la projection et l'équilibre de l'instrument.</p></article>
+            <article class="card reveal"><span class="num">— 04</span><h3>Entretien &amp; révision</h3><p>Changement de cordes, nettoyage, contrôle des collages et des chevilles, vérification avant examen ou concert. La révision régulière qui évite les grosses réparations.</p></article>
+            <article class="card reveal"><span class="num">— 05</span><h3>Conseil &amp; expertise</h3><p>Vous achetez, vendez ou héritez d'un instrument ? Avis d'atelier sur son état, son origine et sa valeur d'usage avant de vous engager — pour les particuliers comme les écoles de musique.</p></article>
+            <article class="card reveal"><span class="num">— 06</span><h3>Visites &amp; démonstrations</h3><p>Groupes, scolaires, curieux : découverte des gestes du luthier, des essences de bois et des étapes de fabrication, à l'atelier ou à l'atelier du Musée de la Lutherie.</p></article>
+          </div>
+          <div class="tarif-note reveal">
+            <p><strong>Tarifs :</strong> aucun prix catalogue — en lutherie, tout part de l'instrument. Apportez-le (ou décrivez-le) : l'examen et le devis à l'atelier sont sans engagement.</p>
+            <a class="btn btn-primary" href="#demande">Demander un devis</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUATUOR -->
+      <section id="quatuor">
+        <div class="wrap">
+          <p class="kicker">Le quatuor</p>
+          <h2 class="title">Quatre instruments, une même exigence</h2>
+          <p class="intro">Sélectionnez un instrument pour découvrir sa place dans le quatuor et ce que l'atelier peut faire pour lui.</p>
+          <div class="qt-tabs" role="tablist" aria-label="Instruments du quatuor">
+            <button class="qt-tab" role="tab" aria-selected="true" data-qt="violon">Violon</button>
+            <button class="qt-tab" role="tab" aria-selected="false" data-qt="alto">Alto</button>
+            <button class="qt-tab" role="tab" aria-selected="false" data-qt="violoncelle">Violoncelle</button>
+            <button class="qt-tab" role="tab" aria-selected="false" data-qt="contrebasse">Contrebasse</button>
+          </div>
+          <div class="qt-panel reveal">
+            <div>
+              <h3 id="qt-name">Le violon</h3>
+              <p id="qt-desc"></p>
+              <dl class="qt-specs">
+                <div><dt>Caisse</dt><dd id="qt-caisse"></dd></div>
+                <div><dt>Bois</dt><dd id="qt-bois"></dd></div>
+                <div><dt>À l'atelier</dt><dd id="qt-atelier"></dd></div>
+                <div><dt>Accordage</dt><dd id="qt-accord"></dd></div>
+              </dl>
+            </div>
+            <figure><img id="qt-img" src="assets/violon-etabli.webp" alt="" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESSUS -->
+      <section class="alt">
+        <div class="wrap">
+          <p class="kicker">Fabrication</p>
+          <h2 class="title">Naissance d'un instrument, en six gestes</h2>
+          <p class="intro">Un violon demande des semaines de travail à l'établi. Voici les grandes étapes que William présente aussi aux visiteurs du Musée de la Lutherie, du bloc de bois brut à l'instrument qui chante.</p>
+          <div class="steps">
+            <div class="step reveal"><span class="sn">Étape 1</span><h3>Le choix des bois</h3><p>Épicéa pour la table, érable ondé pour le fond, les éclisses et le manche, ébène pour la touche : des bois séchés lentement, choisis pour leur résonance.</p></div>
+            <div class="step reveal"><span class="sn">Étape 2</span><h3>Les voûtes</h3><p>Table et fond sont sculptés à la gouge et au rabot, puis leurs épaisseurs contrôlées au compas — c'est là que se joue la future voix de l'instrument.</p></div>
+            <div class="step reveal"><span class="sn">Étape 3</span><h3>Les ouïes</h3><p>Les deux ouïes en ƒ sont dessinées puis découpées à la scie fine et au canif : signature esthétique du luthier, elles libèrent la vibration de la table.</p></div>
+            <div class="step reveal"><span class="sn">Étape 4</span><h3>L'assemblage</h3><p>Éclisses cintrées à chaud sur le moule, tasseaux, contre-éclisses et barre d'harmonie : la caisse se ferme, collée à la colle chaude traditionnelle.</p></div>
+            <div class="step reveal"><span class="sn">Étape 5</span><h3>Le vernis</h3><p>Plusieurs couches fines, appliquées à la main, protègent le bois et réchauffent sa couleur — du jaune doré au brun rouge des instruments anciens.</p></div>
+            <div class="step reveal"><span class="sn">Étape 6</span><h3>Le montage &amp; le réglage</h3><p>Chevalet taillé, âme positionnée, cordes montées : l'instrument sonne pour la première fois, puis s'affine réglage après réglage.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERIE -->
+      <section id="galerie">
+        <div class="wrap">
+          <p class="kicker">Galerie</p>
+          <h2 class="title">L'univers de l'atelier, en images</h2>
+          <p class="intro">William n'a pas encore publié de galerie de ses propres instruments : en attendant ses photos, voici l'univers dans lequel il travaille chaque jour — les gestes, les bois et les établis de la lutherie mirecourtienne.</p>
+          <div class="filters" role="group" aria-label="Filtrer la galerie">
+            <button class="filter-btn" data-filter="tout" aria-pressed="true">Tout</button>
+            <button class="filter-btn" data-filter="atelier" aria-pressed="false">À l'atelier</button>
+            <button class="filter-btn" data-filter="fabrication" aria-pressed="false">Fabrication</button>
+            <button class="filter-btn" data-filter="instruments" aria-pressed="false">Instruments</button>
+          </div>
+          <div class="gallery" id="gallery">
+            <button class="g-item" data-cat="atelier" data-full="assets/atelier-hero.webp" data-cap="L'établi, cœur de l'atelier — sculpture d'une table de violon"><img src="assets/atelier-hero.webp" alt="Luthier sculptant la table d'un violon à son établi, archetière au second plan" loading="lazy" /><span class="cap"><small>À l'atelier</small>L'établi, cœur de l'atelier</span></button>
+            <button class="g-item" data-cat="fabrication" data-full="assets/ouies-table.webp" data-cap="La découpe des ouïes — le geste le plus délicat de la table"><img src="assets/ouies-table.webp" alt="Mains d'un luthier découpant les ouïes d'une table de violon au canif" loading="lazy" /><span class="cap"><small>Fabrication</small>La découpe des ouïes</span></button>
+            <button class="g-item" data-cat="fabrication" data-full="assets/sculpture-atelier.webp" data-cap="Sculpture de la voûte — la caisse prend forme près de la fenêtre"><img src="assets/sculpture-atelier.webp" alt="Luthier de dos sculptant l'intérieur d'un violon à son établi" loading="lazy" /><span class="cap"><small>Fabrication</small>Sculpture de la voûte</span></button>
+            <button class="g-item" data-cat="fabrication" data-full="assets/violon-en-blanc.webp" data-cap="Violon « en blanc » — assemblé, avant le vernis"><img src="assets/violon-en-blanc.webp" alt="Violon non verni posé sur un établi, entouré de bois bruts et d'un archet" loading="lazy" /><span class="cap"><small>Fabrication</small>Le violon « en blanc »</span></button>
+            <button class="g-item" data-cat="fabrication" data-full="assets/mesure-epaisseurs.jpg" data-cap="Contrôle des épaisseurs au compas — au dixième de millimètre"><img src="assets/mesure-epaisseurs.jpg" alt="Luthier mesurant l'épaisseur d'une table de violon avec un compas d'épaisseur" loading="lazy" /><span class="cap"><small>Fabrication</small>Le contrôle des épaisseurs</span></button>
+            <button class="g-item" data-cat="fabrication" data-full="assets/bois-lutherie.jpg" data-cap="Épicéa et érable ondé — les bois du quatuor, avant la première coupe"><img src="assets/bois-lutherie.jpg" alt="Pièces de bois de lutherie et fond de violon en cours de façonnage" loading="lazy" /><span class="cap"><small>Fabrication</small>Les bois du quatuor</span></button>
+            <button class="g-item" data-cat="atelier" data-full="assets/finition-touche.jpg" data-cap="Finition — ponçage et derniers ajustements sous la lampe d'établi"><img src="assets/finition-touche.jpg" alt="Luthier ponçant la touche d'un violon sous une lampe d'atelier" loading="lazy" /><span class="cap"><small>À l'atelier</small>La finition, sous la lampe</span></button>
+            <button class="g-item" data-cat="atelier" data-full="assets/etabli-dessus.jpg" data-cap="Vu de l'établi — copeaux, gouges et fond d'érable en cours de sculpture"><img src="assets/etabli-dessus.jpg" alt="Vue plongeante sur un établi de luthier : fond de violon en cours de sculpture et copeaux de bois" loading="lazy" /><span class="cap"><small>À l'atelier</small>Vu de l'établi</span></button>
+            <button class="g-item" data-cat="instruments" data-full="assets/mur-instruments.webp" data-cap="Instruments en attente — réglages et révisions dans un atelier de Mirecourt"><img src="assets/mur-instruments.webp" alt="Mur d'atelier couvert de violons suspendus, d'outils et de chevalets" loading="lazy" /><span class="cap"><small>Instruments</small>Le mur des instruments</span></button>
+            <button class="g-item" data-cat="instruments" data-full="assets/violon-etabli.webp" data-cap="Violon et archet sur l'établi — prêt pour l'essai"><img src="assets/violon-etabli.webp" alt="Violon verni et son archet posés sur un établi en bois, dans un atelier lumineux" loading="lazy" /><span class="cap"><small>Instruments</small>Prêt pour l'essai</span></button>
+          </div>
+          <p class="credit-note">Photos d'ambiance de la lutherie à Mirecourt — sources : Musée de la Lutherie et de l'Archèterie Françaises, Office de tourisme de Mirecourt et Plaine des Vosges. Elles illustrent le métier et la ville, et seront remplacées par les photos des instruments de William dès qu'il les transmettra.</p>
+        </div>
+      </section>
+
+      <!-- MIRECOURT -->
+      <section class="alt">
+        <div class="wrap split">
+          <figure class="reveal">
+            <img src="assets/mur-instruments.webp" alt="Atelier de lutherie traditionnel à Mirecourt : violons suspendus au mur, outils et établis en bois" />
+            <figcaption>Ambiance — un atelier de luthier à Mirecourt (photo Plaine des Vosges, 2013).</figcaption>
+          </figure>
+          <div class="reveal">
+            <p class="kicker">Mirecourt</p>
+            <h2 class="title">Trois siècles de lutherie dans une seule ville</h2>
+            <p class="intro">Mirecourt, petite ville des Vosges traversée par le Madon, est la capitale française de la lutherie depuis le XVIIᵉ siècle. Elle abrite le Musée de la Lutherie et de l'Archèterie Françaises, l'École nationale de lutherie — la seule école française du métier — et des dizaines d'ateliers en activité, reliés par le « Sentier des luthiers ».</p>
+            <ul class="checklist">
+              <li><span class="dot">✓</span><span><strong>Jean-Baptiste Vuillaume</strong>, né à Mirecourt en 1798, luthier de génie devenu la référence mondiale des copies d'anciens italiens — la rue de l'atelier porte son nom.</span></li>
+              <li><span class="dot">✓</span><span><strong>Le Musée de la Lutherie</strong> conserve instruments, outils et établis anciens, et fait travailler de jeunes luthiers — dont William — face au public.</span></li>
+              <li><span class="dot">✓</span><span><strong>Une ville-atelier</strong> : ici, on croise des luthiers et archetiers à chaque rue — le métier fait partie du paysage.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISITES -->
+      <section id="visites">
+        <div class="wrap">
+          <p class="kicker">Visites &amp; rencontres</p>
+          <h2 class="title">Voir le luthier travailler</h2>
+          <p class="intro">Deux façons de découvrir le métier avec William : ses démonstrations au musée, et les visites de son propre atelier organisées par l'Office de tourisme.</p>
+          <div class="grid3">
+            <article class="card reveal"><span class="num">Au musée</span><h3>« Autour de l'établi »</h3><p>À l'atelier du Musée de la Lutherie, William Scotto di Apollonia accueille les visiteurs les week-ends et pendant les vacances scolaires : étapes de fabrication du violon, outils, gestes et démonstration, du choix des bois au jeu musical.</p></article>
+            <article class="card reveal"><span class="num">À l'atelier</span><h3>Visite de l'atelier, rue Vuillaume</h3><p>L'Office de tourisme de Mirecourt programme des visites du nouvel atelier de William : « découvrez les méthodes et essences nécessaires à la fabrication des instruments du quatuor ». Dans le programme estival 2026 : les lundis 24 et 31 août, à 14 h 30. Inscription préalable obligatoire auprès de l'Office de tourisme.</p></article>
+            <article class="card reveal"><span class="num">En groupe</span><h3>Écoles &amp; groupes</h3><p>Classes, écoles de musique, associations : une visite se prépare directement avec l'atelier ou via le service des publics du musée. Appelez pour construire le format — démonstration, questions, essai d'instruments.</p></article>
+          </div>
+          <div class="tarif-note reveal">
+            <p><strong>Réserver une visite :</strong> Office de tourisme de Mirecourt — 03 29 37 01 01 · ou directement l'atelier au 07 83 12 14 31 pour les groupes.</p>
+            <a class="btn btn-primary" href="tel:+33783121431">Appeler l'atelier</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMANDE -->
+      <section id="demande" style="padding-top:10px">
+        <div class="wrap">
+          <div class="demande reveal">
+            <div>
+              <p class="kicker" style="color:var(--gold)">Votre demande</p>
+              <h2 class="title" style="margin-bottom:12px">Préparez votre message en 20 secondes</h2>
+              <p>Choisissez votre instrument et votre besoin, décrivez la situation en une phrase : le message se rédige tout seul, prêt à partir par SMS — ou appelez directement l'atelier.</p>
+              <label for="d-instrument">Instrument</label>
+              <select id="d-instrument">
+                <option>Violon</option><option>Alto</option><option>Violoncelle</option><option>Contrebasse</option><option>Autre instrument à cordes</option>
+              </select>
+              <label for="d-besoin">Votre besoin</label>
+              <select id="d-besoin">
+                <option>Un réglage / une révision</option>
+                <option>Une réparation</option>
+                <option>Une fabrication sur commande</option>
+                <option>Un avis avant achat ou vente</option>
+                <option>Une visite de l'atelier</option>
+                <option>Autre demande</option>
+              </select>
+              <label for="d-detail">Précisez en une phrase (facultatif)</label>
+              <textarea id="d-detail" placeholder="Ex. : mon violon frise sur la corde de sol depuis quelques jours…"></textarea>
+            </div>
+            <div>
+              <label>Votre message, prêt à envoyer</label>
+              <div class="preview" id="d-preview" aria-live="polite"></div>
+              <div class="d-ctas">
+                <a class="btn btn-light" id="d-sms" href="sms:+33783121431">Envoyer par SMS</a>
+                <a class="btn btn-outline-light" href="tel:+33783121431">Appeler : 07 83 12 14 31</a>
+              </div>
+              <p style="font-size:.88rem; margin-top:16px">Le SMS s'ouvre dans votre application Messages, déjà rempli — vous relisez, puis vous envoyez. Rien n'est transmis tant que vous n'avez pas appuyé sur « Envoyer ».</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section style="padding-top:20px">
+        <div class="wrap">
+          <p class="kicker">Questions fréquentes</p>
+          <h2 class="title">Avant de passer à l'atelier</h2>
+          <div class="faq">
+            <details><summary>Faut-il prendre rendez-vous ?</summary><div class="a">Oui, c'est préférable : l'atelier est un lieu de travail, et un instrument en cours de fabrication ne se quitte pas toujours facilement. Un appel au 07 83 12 14 31 suffit pour caler un passage — examen de l'instrument compris.</div></details>
+            <details><summary>Combien coûte une réparation ou un réglage ?</summary><div class="a">Il n'existe pas de tarif public en lutherie du quatuor : tout dépend de l'instrument et de son état. L'atelier examine l'instrument et établit un devis avant tout travail — vous décidez ensuite, sans engagement.</div></details>
+            <details><summary>Puis-je commander un instrument sur mesure ?</summary><div class="a">Oui : violon, alto, violoncelle et contrebasse sont fabriqués à la commande. Le premier rendez-vous sert à parler de votre jeu, de vos répertoires et du caractère sonore recherché ; le choix des bois se fait ensuite ensemble, à l'atelier.</div></details>
+            <details><summary>Intervenez-vous sur les instruments anciens ?</summary><div class="a">Oui — réparation et restauration d'instruments anciens font partie du quotidien d'un atelier de lutherie, avec des techniques réversibles et respectueuses de la facture d'origine. Apportez l'instrument pour un premier examen.</div></details>
+            <details><summary>Peut-on visiter l'atelier sans être musicien ?</summary><div class="a">Bien sûr : c'est même prévu. L'Office de tourisme de Mirecourt organise des visites de l'atelier (inscription au 03 29 37 01 01), et William anime aussi les visites « Autour de l'établi » au Musée de la Lutherie, les week-ends et pendant les vacances scolaires.</div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="alt">
+        <div class="wrap">
+          <p class="kicker">Références publiques</p>
+          <h2 class="title">Un atelier référencé, pas des avis inventés</h2>
+          <p class="intro">L'atelier est jeune (créé fin 2023) et ne compte pas encore d'avis clients publiés en ligne — ce site préfère donc vous montrer ses références vérifiables plutôt que des témoignages fabriqués.</p>
+          <div class="src-grid">
+            <a class="src-card reveal" href="https://www.musee-mirecourt.fr/fr/l-equipe.html" target="_blank" rel="noopener"><h3>Musée de la Lutherie</h3><p>William Scotto di Apollonia figure dans l'équipe des luthiers qui accueillent le public à l'atelier du musée de Mirecourt.</p><span class="go">Voir la page de l'équipe →</span></a>
+            <a class="src-card reveal" href="https://www.tourisme-mirecourt.fr/app/uploads/tourisme-mirecourt/2026/05/AnimationEstivales2026-Web.pdf" target="_blank" rel="noopener"><h3>Office de tourisme de Mirecourt</h3><p>Les visites de son atelier figurent au programme officiel des animations estivales de Mirecourt (24 et 31 août).</p><span class="go">Voir le programme officiel →</span></a>
+            <a class="src-card reveal" href="https://www.infogreffe.fr/entreprise/505ce1c9-8639-4db4-8faa-e5ae19fa2271" target="_blank" rel="noopener"><h3>Infogreffe</h3><p>Entreprise individuelle « Atelier de lutherie William Scotto di Apollonia », fabrication d'instruments de musique, SIREN 982 172 702, immatriculée le 11 décembre 2023.</p><span class="go">Voir la fiche officielle →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="wrap contact-grid">
+          <div class="reveal">
+            <p class="kicker">Contact</p>
+            <h2 class="title">Passer à l'atelier</h2>
+            <p class="intro">L'atelier est au 28 rue Vuillaume, en plein centre de Mirecourt — à quelques minutes à pied du Musée de la Lutherie et de l'École nationale de lutherie. Appelez avant de passer : William vous dira quand l'établi peut vous recevoir.</p>
+            <div class="hero-ctas" style="margin-top:24px">
+              <a class="btn btn-primary" href="tel:+33783121431">07 83 12 14 31</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=48.301833,6.134916" target="_blank" rel="noopener">Itinéraire vers l'atelier</a>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <dl>
+              <div><dt>Atelier</dt><dd>28 rue Vuillaume<br />88500 Mirecourt (Vosges)</dd></div>
+              <div><dt>Téléphone</dt><dd><a href="tel:+33783121431">07 83 12 14 31</a></dd></div>
+              <div><dt>Accueil</dt><dd>Sur rendez-vous — appelez avant de passer</dd></div>
+              <div><dt>Siège de l'entreprise</dt><dd>12 chemin du Breuil, 88500 Mirecourt</dd></div>
+              <div><dt>Entreprise</dt><dd>Atelier de lutherie William Scotto di Apollonia<br />SIRET 982 172 702 00010</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEB RENOV -->
+      <section style="padding-top:6px">
+        <div class="wrap">
+          <div class="wr reveal">
+            <p class="kicker" style="color:var(--gold)">Web Rénov — Deuxième proposition</p>
+            <h2>Ce site peut devenir le vôtre, William.</h2>
+            <p>Cette deuxième proposition remplace entièrement la première maquette : un site complet et vivant — votre atelier, vos services, le quatuor, la galerie, les visites du musée et un vrai parcours pour que les musiciens vous appellent. Deux étapes séparées, sans engagement l'une envers l'autre :</p>
+            <div class="wr-cards">
+              <div class="wr-card">
+                <div class="price">299,90&nbsp;€</div>
+                <h3>La création du site</h3>
+                <p>Paiement unique : ce site, mis à votre nom, avec vos photos et vos textes définitifs, publié et référencé sur Mirecourt et les Vosges.</p>
+                <a class="btn btn-light" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site</a>
+              </div>
+              <div class="wr-card">
+                <div class="price">59,90&nbsp;€<small> /mois</small></div>
+                <h3>L'abonnement suivi</h3>
+                <p>Hébergement, mises à jour, nouvelles photos de vos instruments et petites évolutions du site, mois après mois, sans y penser.</p>
+                <a class="btn btn-light" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement</a>
+              </div>
+            </div>
+            <p class="wr-note">Paiement sécurisé par Stripe. La création et l'abonnement sont deux liens distincts : commandez le site seul, l'abonnement seul, ou les deux — à votre rythme.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>Atelier de lutherie William Scotto di Apollonia — 28 rue Vuillaume, 88500 Mirecourt · 07 83 12 14 31 · SIRET 982 172 702 00010</span>
+        <span class="sig">Web Rénov par Clipia</span>
+      </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+      <button class="lb-btn lb-close" id="lb-close" aria-label="Fermer">✕</button>
+      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Photo précédente">‹</button>
+      <img id="lb-img" alt="" />
+      <p class="lb-cap" id="lb-cap"></p>
+      <button class="lb-btn lb-next" id="lb-next" aria-label="Photo suivante">›</button>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        /* ---------- Quatuor interactif ---------- */
+        var QT = {
+          violon: {
+            name: "Le violon",
+            desc: "Le plus petit et le plus aigu du quatuor — et le plus demandé à l'atelier. Soliste ou pupitre d'orchestre, il vit par la précision de son réglage : un chevalet ou une âme déplacés d'un millimètre changent sa voix.",
+            caisse: "≈ 35,5 cm", bois: "Épicéa, érable ondé, ébène", atelier: "Fabrication, réglage, restauration", accord: "Sol – Ré – La – Mi",
+            img: "assets/violon-etabli.webp", alt: "Violon verni et archet posés sur un établi d'atelier"
+          },
+          alto: {
+            name: "L'alto",
+            desc: "La voix médiane du quatuor, plus grave et plus ample que le violon. Chaque alto est un compromis vivant entre taille de caisse et confort de jeu — un équilibre qui se discute à l'atelier, instrument en main.",
+            caisse: "≈ 40 à 43 cm", bois: "Épicéa, érable ondé, ébène", atelier: "Fabrication, réglage, restauration", accord: "Do – Sol – Ré – La",
+            img: "assets/violon-en-blanc.webp", alt: "Instrument du quatuor en blanc, avant vernissage, sur un établi"
+          },
+          violoncelle: {
+            name: "Le violoncelle",
+            desc: "Une caisse de 75 cm qui se joue entre les genoux et chante dans le registre de la voix humaine. Sa taille impose des gestes d'atelier spécifiques : collages, renversement du manche et réglage de la pique se traitent sur mesure.",
+            caisse: "≈ 75 cm", bois: "Épicéa, érable ondé, ébène", atelier: "Fabrication, réglage, restauration", accord: "Do – Sol – Ré – La",
+            img: "assets/etabli-dessus.jpg", alt: "Établi de luthier vu du dessus, fond d'instrument en cours de sculpture"
+          },
+          contrebasse: {
+            name: "La contrebasse",
+            desc: "La fondation du quatuor — et de l'orchestre. Imposante, elle demande un vrai examen à l'atelier avant toute intervention : transport, état des collages et réglage se préparent ensemble, par téléphone.",
+            caisse: "≈ 113 cm", bois: "Épicéa, érable, ébène", atelier: "Réglage, réparation, restauration", accord: "Mi – La – Ré – Sol",
+            img: "assets/mur-instruments.webp", alt: "Mur d'atelier couvert d'instruments du quatuor en attente de réglage"
+          }
+        };
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".qt-tab"));
+        var el = function(id){ return document.getElementById(id); };
+        function showQt(key){
+          var d = QT[key]; if(!d) return;
+          el("qt-name").textContent = d.name;
+          el("qt-desc").textContent = d.desc;
+          el("qt-caisse").textContent = d.caisse;
+          el("qt-bois").textContent = d.bois;
+          el("qt-atelier").textContent = d.atelier;
+          el("qt-accord").textContent = d.accord;
+          var img = el("qt-img"); img.src = d.img; img.alt = d.alt;
+          tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-qt") === key ? "true" : "false"); });
+        }
+        tabs.forEach(function(t){ t.addEventListener("click", function(){ showQt(t.getAttribute("data-qt")); }); });
+        showQt("violon");
+
+        /* ---------- Galerie : filtres + lightbox ---------- */
+        var items = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+        var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+        filterBtns.forEach(function(b){
+          b.addEventListener("click", function(){
+            filterBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+            b.setAttribute("aria-pressed","true");
+            var f = b.getAttribute("data-filter");
+            items.forEach(function(it){ it.hidden = !(f === "tout" || it.getAttribute("data-cat") === f); });
+          });
+        });
+        var lb = el("lightbox"), lbImg = el("lb-img"), lbCap = el("lb-cap"), current = 0;
+        function visibleItems(){ return items.filter(function(it){ return !it.hidden; }); }
+        function openLb(item){
+          var vis = visibleItems(); current = Math.max(0, vis.indexOf(item)); renderLb(vis);
+          lb.classList.add("open"); document.body.style.overflow = "hidden";
+        }
+        function renderLb(vis){
+          vis = vis || visibleItems(); if(!vis.length) return;
+          current = ((current % vis.length) + vis.length) % vis.length;
+          var it = vis[current];
+          lbImg.src = it.getAttribute("data-full");
+          lbImg.alt = it.querySelector("img").alt;
+          lbCap.textContent = it.getAttribute("data-cap") + " — photo d'ambiance, lutherie à Mirecourt.";
+        }
+        items.forEach(function(it){ it.addEventListener("click", function(){ openLb(it); }); });
+        function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+        el("lb-close").addEventListener("click", closeLb);
+        el("lb-prev").addEventListener("click", function(){ current--; renderLb(); });
+        el("lb-next").addEventListener("click", function(){ current++; renderLb(); });
+        lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+        document.addEventListener("keydown", function(e){
+          if(!lb.classList.contains("open")) return;
+          if(e.key === "Escape") closeLb();
+          if(e.key === "ArrowLeft"){ current--; renderLb(); }
+          if(e.key === "ArrowRight"){ current++; renderLb(); }
+        });
+
+        /* ---------- Demande : message SMS pré-rédigé ---------- */
+        var dInst = el("d-instrument"), dBesoin = el("d-besoin"), dDetail = el("d-detail"),
+            dPrev = el("d-preview"), dSms = el("d-sms");
+        function buildMsg(){
+          var msg = "Bonjour William, je vous contacte pour : " + dBesoin.value.toLowerCase() +
+                    " — instrument : " + dInst.value.toLowerCase() + ".";
+          var det = dDetail.value.trim();
+          if(det) msg += " " + det;
+          msg += " Merci de me rappeler pour en parler. ";
+          dPrev.textContent = msg;
+          dSms.href = "sms:+33783121431?&body=" + encodeURIComponent(msg);
+        }
+        [dInst, dBesoin].forEach(function(s){ s.addEventListener("change", buildMsg); });
+        dDetail.addEventListener("input", buildMsg);
+        buildMsg();
+
+        /* ---------- Apparition douce au défilement (le contenu reste visible sans JS) ---------- */
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        function revealAll(){ revealEls.forEach(function(elm){ elm.classList.add("in"); }); }
+        if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          revealEls.forEach(function(elm){ elm.classList.add("pre"); });
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { threshold: 0.05 });
+          revealEls.forEach(function(elm){ io.observe(elm); });
+          setTimeout(revealAll, 2500); /* filet de sécurité : tout devient visible */
+        } else {
+          revealAll();
+        }
+      })();
+    </script>
+  </body>
+</html>
