@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Chalet Edelweiss à Rémelfing (Moselle) — grand chalet en bois de 175 m² pour 15 personnes, en lisière de forêt : jacuzzi abrité, sauna infrarouge, billard, 5 chambres, 2 terrasses couvertes. À 4 km de la frontière allemande." />
+<link rel="icon" href="data:," />
+<title>Chalet Edelweiss — Rémelfing · Grand chalet 15 personnes, jacuzzi &amp; sauna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8db; --surface:#fffdf8; --surface2:#f1ebdf;
+    --ink:#22302a; --ink2:#5a6a61; --line:#ddd2bf;
+    --pine:#2e5b45; --pine-deep:#1d3d2d; --wood:#9a6224; --wood2:#c07f35;
+    --gold:#b98a2f; --cta:#2e5b45; --cta-ink:#ffffff;
+    --shadow:0 18px 44px rgba(34,48,42,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --bg2:#0c120c; --surface:#1a211a; --surface2:#222a21;
+      --ink:#ede8db; --ink2:#a9b3a4; --line:#39422f;
+      --pine:#7fb894; --pine-deep:#0f1f16; --wood:#d99a4e; --wood2:#e2ab60;
+      --gold:#d9b45c; --cta:#3d7a5c; --cta-ink:#ffffff;
+      --shadow:0 18px 44px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16.5px; line-height:1.62;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3,.serif{font-family:"Newsreader", Georgia, serif; line-height:1.12; font-weight:600}
+  img{max-width:100%; display:block}
+  a{color:var(--pine)}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  section{padding:64px 0}
+  .alt{background:var(--bg2)}
+  .sec-head{max-width:760px; margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.9rem,4.4vw,2.7rem); margin:0 0 10px}
+  .sec-head p{color:var(--ink2); margin:0; font-size:1.05rem}
+  .badge-real{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:700; letter-spacing:.02em;
+    background:var(--pine); color:#fff; border-radius:999px; padding:4px 11px}
+  .badge-amb{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:700;
+    background:transparent; color:var(--wood); border:1.5px dashed var(--wood); border-radius:999px; padding:3px 10px}
+
+  /* ---------- Nav ---------- */
+  header.nav{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; gap:18px; padding:10px 20px; max-width:1180px; margin:0 auto}
+  .brand{font-family:"Newsreader",serif; font-weight:700; font-size:1.25rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+  .brand small{display:block; font-family:"Public Sans",sans-serif; font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--wood)}
+  nav.links{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+  nav.links a{color:var(--ink); text-decoration:none; font-size:.92rem; font-weight:600; padding:9px 11px; border-radius:10px}
+  nav.links a:hover{background:var(--surface2)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:13px; padding:13px 22px;
+    font-weight:700; font-size:1rem; text-decoration:none; border:0; cursor:pointer; min-height:48px; transition:transform .15s ease, box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-call{background:var(--cta); color:var(--cta-ink); box-shadow:0 10px 24px rgba(46,91,69,.28)}
+  .btn-ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+  .btn-wood{background:var(--wood); color:#fff}
+  .nav .btn{padding:10px 16px; min-height:44px}
+  @media (max-width:760px){ nav.links{display:none} .nav-in{gap:10px} .nav .btn{margin-left:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; color:#fff; overflow:hidden}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,28,20,.34) 0%, rgba(16,28,20,.18) 38%, rgba(13,24,17,.82) 100%)}
+  .hero-in{position:relative; z-index:2; padding:110px 20px 56px}
+  .hero .place{font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.8rem; color:#f3d9ae}
+  .hero h1{font-size:clamp(2.7rem,7.5vw,4.6rem); margin:10px 0 14px; max-width:13ch}
+  .hero p.lead{font-size:clamp(1.05rem,2.4vw,1.3rem); max-width:56ch; margin:0 0 26px; color:#f4efe3}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px}
+  .hero .btn-ghost{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.45); backdrop-filter:blur(4px)}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:860px}
+  .stat{background:rgba(14,26,18,.55); border:1px solid rgba(255,255,255,.22); border-radius:14px; padding:14px 16px; backdrop-filter:blur(6px)}
+  .stat b{display:block; font-family:"Newsreader",serif; font-size:1.55rem; line-height:1}
+  .stat span{font-size:.82rem; color:#e8e2d2}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} .hero-in{padding-top:84px} }
+  .ratings{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .rating-chip{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.94); color:#22302a; border-radius:999px; padding:7px 14px; font-size:.86rem; font-weight:600}
+  .rating-chip b{font-size:1rem}
+  .stars{color:#d9930d; letter-spacing:1px}
+
+  /* ---------- Visite (tabs) ---------- */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px}
+  .tab{border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:10px 18px; font-weight:700; font-size:.95rem; cursor:pointer; min-height:44px}
+  .tab[aria-selected="true"]{background:var(--pine-deep); color:#fff; border-color:var(--pine-deep)}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{background:var(--pine); border-color:var(--pine); color:#0f1f16} }
+  .panel{display:none; grid-template-columns:1.15fr 1fr; gap:26px; align-items:stretch}
+  .panel.on{display:grid}
+  .panel figure{margin:0; position:relative}
+  .panel figure img{width:100%; height:100%; min-height:320px; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow)}
+  .panel figcaption{position:absolute; left:12px; bottom:12px}
+  .panel .txt{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .panel .txt h3{margin:0 0 8px; font-size:1.55rem}
+  .panel .txt p{color:var(--ink2); margin:0 0 14px}
+  .feat{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  .feat li{display:flex; gap:10px; align-items:flex-start; font-size:.98rem}
+  .feat li::before{content:""; flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--wood2); margin-top:8px}
+  @media (max-width:820px){ .panel{grid-template-columns:1fr} .panel figure img{min-height:230px} }
+
+  /* ---------- Galerie ---------- */
+  .gal{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .gal button{padding:0; border:0; background:none; cursor:pointer; border-radius:14px; overflow:hidden; position:relative; min-height:0}
+  .gal img{width:100%; height:210px; object-fit:cover; transition:transform .35s ease}
+  .gal button:hover img{transform:scale(1.05)}
+  .gal .wide{grid-column:span 2}
+  .gal .wide img{height:210px}
+  @media (max-width:820px){ .gal{grid-template-columns:repeat(2,1fr)} .gal img,.gal .wide img{height:170px} }
+  dialog#lightbox{border:0; padding:0; background:transparent; max-width:min(96vw,1020px); width:100%}
+  dialog#lightbox::backdrop{background:rgba(8,12,9,.88)}
+  .lb{background:var(--surface); border-radius:16px; overflow:hidden}
+  .lb img{width:100%; max-height:74vh; object-fit:contain; background:#0c0f0c}
+  .lb-bar{display:flex; align-items:center; gap:10px; padding:12px 16px}
+  .lb-bar p{margin:0; flex:1; font-size:.95rem}
+  .lb-bar button{min-width:44px; min-height:44px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface2); color:var(--ink); font-size:1.05rem; cursor:pointer; font-weight:700}
+
+  /* ---------- Équipements ---------- */
+  .equip-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .equip{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .equip h3{margin:0 0 6px; font-size:1.25rem; display:flex; align-items:center; gap:10px}
+  .equip h3 svg{flex:0 0 auto}
+  .equip ul{margin:8px 0 0; padding-left:18px; color:var(--ink2); font-size:.95rem; display:grid; gap:4px}
+  @media (max-width:900px){ .equip-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .equip-grid{grid-template-columns:1fr} }
+
+  /* ---------- Saisons ---------- */
+  .season-out{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center}
+  .season-out img{border-radius:14px; width:100%; height:290px; object-fit:cover}
+  .season-out h3{margin:0 0 8px; font-size:1.6rem}
+  .season-out p{color:var(--ink2); margin:0 0 12px}
+  @media (max-width:820px){ .season-out{grid-template-columns:1fr} }
+
+  /* ---------- Avis ---------- */
+  .score-band{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:26px}
+  .score{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; text-align:center}
+  .score b{font-family:"Newsreader",serif; font-size:2.1rem; display:block; line-height:1}
+  .score span{color:var(--ink2); font-size:.9rem}
+  @media (max-width:640px){ .score-band{grid-template-columns:1fr} }
+  .reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .review{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:10px}
+  .review blockquote{margin:0; font-size:1rem}
+  .review .who{margin-top:auto; color:var(--ink2); font-size:.88rem}
+  .review .who b{color:var(--ink)}
+  .src{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; border-radius:6px; padding:3px 8px; background:var(--surface2); color:var(--wood)}
+  .gloss{font-size:.88rem; color:var(--ink2); font-style:italic}
+  @media (max-width:900px){ .reviews{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .reviews{grid-template-columns:1fr} }
+
+  /* ---------- Alentours ---------- */
+  .trips{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .trip{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .trip img{width:100%; height:190px; object-fit:cover}
+  .trip .in{padding:20px}
+  .trip h3{margin:0 0 6px; font-size:1.3rem}
+  .trip p{color:var(--ink2); margin:0; font-size:.96rem}
+  .dist{display:inline-block; margin-top:12px; font-weight:800; font-size:.85rem; color:var(--pine); background:var(--surface2); border-radius:999px; padding:5px 12px}
+  @media (max-width:900px){ .trips{grid-template-columns:1fr} .trip img{height:210px} }
+  .near-list{display:grid; grid-template-columns:repeat(2,1fr); gap:10px 26px; margin-top:26px; list-style:none; padding:0}
+  .near-list li{display:flex; justify-content:space-between; gap:14px; border-bottom:1px dashed var(--line); padding:9px 2px; font-size:.98rem}
+  .near-list b{white-space:nowrap; color:var(--pine)}
+  @media (max-width:640px){ .near-list{grid-template-columns:1fr} }
+
+  /* ---------- Séjour composer ---------- */
+  .composer{background:var(--pine-deep); color:#f2eee1; border-radius:22px; padding:34px; display:grid; grid-template-columns:1fr 1fr; gap:30px}
+  .composer h2{color:#fff; margin:0 0 10px; font-size:clamp(1.7rem,3.6vw,2.3rem)}
+  .composer p{color:#d9d4c2; margin:0}
+  .controls{display:grid; gap:18px}
+  .ctl label{font-weight:700; font-size:.92rem; display:block; margin-bottom:8px; color:#f3d9ae}
+  .stepper{display:flex; align-items:center; gap:12px}
+  .stepper button{width:48px; height:48px; border-radius:12px; border:1.5px solid rgba(255,255,255,.35); background:rgba(255,255,255,.1); color:#fff; font-size:1.3rem; font-weight:800; cursor:pointer}
+  .stepper output{font-family:"Newsreader",serif; font-size:1.7rem; min-width:2.2ch; text-align:center}
+  .stepper .unit{color:#d9d4c2; font-size:.9rem}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#fff; border-radius:999px; padding:9px 15px; font-weight:600; cursor:pointer; min-height:42px; font-size:.92rem}
+  .chip[aria-pressed="true"]{background:var(--wood2); border-color:var(--wood2)}
+  .summary{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:18px; font-size:1rem}
+  .summary b{color:#fff}
+  @media (max-width:820px){ .composer{grid-template-columns:1fr; padding:26px} }
+
+  /* ---------- Infos / contact ---------- */
+  .info-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .info-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .info-card h3{margin:0 0 10px; font-size:1.3rem}
+  .info-card ul{margin:0; padding-left:18px; color:var(--ink2); display:grid; gap:6px; font-size:.97rem}
+  .info-card p{color:var(--ink2); margin:0 0 10px}
+  @media (max-width:760px){ .info-grid{grid-template-columns:1fr} }
+  .host{display:flex; gap:22px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .host .avatar{flex:0 0 auto; width:86px; height:86px; border-radius:50%; background:var(--pine); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Newsreader",serif; font-size:2rem; font-weight:700}
+  .host h3{margin:0 0 4px; font-size:1.45rem}
+  .host p{margin:0; color:var(--ink2)}
+  @media (max-width:560px){ .host{flex-direction:column; text-align:center} }
+
+  /* ---------- Web Rénov ---------- */
+  .wr{background:linear-gradient(135deg, #14231b, #1d3d2d 55%, #2e5b45); color:#eef0e4; border-radius:24px; padding:40px 34px; text-align:center}
+  .wr h2{color:#fff; font-size:clamp(1.8rem,4.4vw,2.6rem); margin:0 0 12px}
+  .wr p{max-width:62ch; margin:0 auto 8px; color:#d8dcc9}
+  .wr .btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:24px}
+  .wr .price{display:block; font-size:.85rem; font-weight:600; opacity:.85}
+  .btn-stripe1{background:#f5b942; color:#231a05}
+  .btn-stripe2{background:#fff; color:#1d3d2d}
+  .sig{margin-top:26px; font-family:"Newsreader",serif; font-style:italic; font-size:1.05rem; color:#f3d9ae}
+
+  footer.site{padding:38px 0 30px; color:var(--ink2); font-size:.92rem}
+  footer.site .cols{display:flex; gap:26px; flex-wrap:wrap; justify-content:space-between}
+  footer.site b{color:var(--ink)}
+  .credits{margin-top:18px; border-top:1px solid var(--line); padding-top:14px; font-size:.82rem}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .gal img{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Chalet Edelweiss<small>Rémelfing · Moselle</small></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#visite">Le chalet</a>
+      <a href="#galerie">Photos</a>
+      <a href="#equipements">Équipements</a>
+      <a href="#avis">Avis</a>
+      <a href="#alentours">Aux alentours</a>
+      <a href="#reserver">Réserver</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+33637125950">06 37 12 59 50</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="bg" src="assets/google-vue.jpg" alt="Le Chalet Edelweiss en bois sous le soleil, sa terrasse et son jardin à Rémelfing" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="place">Rémelfing · Moselle · Lisière de forêt</p>
+      <h1>Un grand chalet en bois pour rassembler jusqu'à 15 personnes</h1>
+      <p class="lead">À 4 km de la frontière allemande, entre Metz et Strasbourg, le Chalet Edelweiss accueille familles et groupes d'amis dans 175 m² de bois et de lumière : jacuzzi abrité, sauna infrarouge, billard, cheminée et deux terrasses couvertes, au calme d'une impasse bordée par la forêt.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+33637125950">Appeler Bernhard — 06 37 12 59 50</a>
+        <a class="btn btn-ghost" href="#visite">Visiter le chalet</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>15</b><span>personnes accueillies</span></div>
+        <div class="stat"><b>175 m²</b><span>de chalet en bois</span></div>
+        <div class="stat"><b>5</b><span>chambres · 3 salles de bain</span></div>
+        <div class="stat"><b>2 nuits</b><span>séjour minimum</span></div>
+      </div>
+      <div class="ratings">
+        <span class="rating-chip"><b>4,5/5</b> <span class="stars" aria-hidden="true">★★★★★</span> Google · 11 avis</span>
+        <span class="rating-chip"><b>9,6/10</b> Expedia / Vrbo · 71 avis</span>
+        <span class="rating-chip"><b>5,0/5</b> Airbnb · 7 avis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISITE -->
+  <section id="visite">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Visitez le chalet, pièce par pièce</h2>
+        <p>Chaque espace a été pensé pour les grands groupes : on y mange à quinze autour de la table, on y joue, on s'y détend — dedans comme dehors, en toute saison.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Espaces du chalet">
+        <button class="tab" role="tab" aria-selected="true" data-panel="p-sejour">Séjour &amp; repas</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-chambres">Chambres</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-bienetre">Bien-être</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-jeux">Jeux &amp; loisirs</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-exterieur">Extérieur</button>
+      </div>
+
+      <div class="panel on" id="p-sejour" role="tabpanel">
+        <figure>
+          <img src="assets/cuisine.jpg" alt="La cuisine équipée du Chalet Edelweiss" loading="lazy" />
+          <figcaption><span class="badge-real">Photo réelle du chalet</span></figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Le séjour et la cuisine des grandes tablées</h3>
+          <p>Un salon chaleureux avec cheminée et Smart TV, et une cuisine entièrement équipée pour cuisiner pour quinze sans stress — raclette, fondue et flammekueche comprises.</p>
+          <ul class="feat">
+            <li>Grande table pour les repas de groupe jusqu'à 15 convives</li>
+            <li>Cheminée et salon avec Smart TV et jeux vidéo</li>
+            <li>Cuisine complète : four, plaques, réfrigérateur, lave-vaisselle, micro-ondes</li>
+            <li>Cafetière, bouilloire électrique, grille-pain et mixeur</li>
+            <li>Trois appareils à raclette, fondue et four à pizza / flammekueche</li>
+            <li>Vaisselle complète, y compris vaisselle enfant, lit de voyage et chaise haute</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="p-chambres" role="tabpanel">
+        <figure>
+          <img src="assets/chambre.jpg" alt="Une chambre du Chalet Edelweiss" loading="lazy" />
+          <figcaption><span class="badge-real">Photo réelle du chalet</span></figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Cinq chambres, chacun son rythme</h3>
+          <p>Quinze couchages répartis dans cinq chambres : les couche-tôt dorment pendant que les autres prolongent la soirée au salon, sans se gêner.</p>
+          <ul class="feat">
+            <li>5 chambres pour 15 personnes</li>
+            <li>3 salles de bain, sèche-cheveux et serviettes fournies</li>
+            <li>Draps fournis</li>
+            <li>Chauffage dans tout le chalet</li>
+            <li>Wi-Fi gratuit dans tout le logement</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="p-bienetre" role="tabpanel">
+        <figure>
+          <img src="assets/hero-terrasse.jpg" alt="La terrasse du Chalet Edelweiss avec le jacuzzi abrité sous l'auvent en bois" loading="lazy" />
+          <figcaption><span class="badge-real">Photo réelle du chalet</span></figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Jacuzzi abrité et sauna infrarouge</h3>
+          <p>Le moment préféré des voyageurs : le jacuzzi 6 places, abrité sous l'auvent en bois, à deux pas du sauna infrarouge. Détente garantie après une journée de balade ou de thermes.</p>
+          <ul class="feat">
+            <li>Jacuzzi 6 places abrité — utilisable en toute saison</li>
+            <li>Sauna infrarouge</li>
+            <li>Hamac et transats pour les pauses au jardin</li>
+            <li>Deux terrasses couvertes, exposées sud et ouest</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="p-jeux" role="tabpanel">
+        <figure>
+          <img src="assets/billard.jpg" alt="La salle de jeux du Chalet Edelweiss avec son billard" loading="lazy" />
+          <figcaption><span class="badge-real">Photo réelle du chalet</span></figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Billard, ping-pong et tournois de pétanque</h3>
+          <p>Impossible de s'ennuyer : la salle de jeux et le jardin sont un terrain de tournois permanent, pour les petits comme pour les grands.</p>
+          <ul class="feat">
+            <li>Billard américain</li>
+            <li>Table de ping-pong extérieure</li>
+            <li>Boulodrome pour la pétanque</li>
+            <li>Terrain de badminton</li>
+            <li>Nintendo Wii, jeux vidéo et jeux de société</li>
+            <li>Livres et jeux pour enfants</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="p-exterieur" role="tabpanel">
+        <figure>
+          <img src="assets/google-vue.jpg" alt="Le jardin et la terrasse ensoleillée du Chalet Edelweiss" loading="lazy" />
+          <figcaption><span class="badge-real">Photo réelle du chalet</span></figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Le jardin, les terrasses et la forêt au bout de l'impasse</h3>
+          <p>Le chalet se niche au calme, dans une impasse en lisière de forêt. Dehors : les repas sur la terrasse, le barbecue au bois, le four à pizzas — et les sentiers qui partent dans les bois.</p>
+          <ul class="feat">
+            <li>Deux terrasses couvertes avec salon de jardin et parasol</li>
+            <li>Barbecue au bois et four à pizzas</li>
+            <li>Balcon fleuri et jardin arboré</li>
+            <li>Parking sur place pour plusieurs véhicules</li>
+            <li>7 vélos mis à disposition pour les chemins de halage du canal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Le chalet en photos</h2>
+        <p>Photos publiées par l'établissement sur ses fiches de location — cliquez pour les voir en grand.</p>
+      </div>
+      <div class="gal" id="gal">
+        <button class="wide" data-cap="La façade en bois, la terrasse et le jardin sous le soleil"><img src="assets/google-vue.jpg" alt="Façade du Chalet Edelweiss et son jardin" loading="lazy" /></button>
+        <button data-cap="La terrasse couverte, la grande table et le jacuzzi abrité"><img src="assets/hero-terrasse.jpg" alt="Terrasse et jacuzzi abrité du chalet" loading="lazy" /></button>
+        <button data-cap="La cuisine entièrement équipée"><img src="assets/cuisine.jpg" alt="Cuisine équipée du chalet" loading="lazy" /></button>
+        <button data-cap="Une des cinq chambres"><img src="assets/chambre.jpg" alt="Chambre du chalet" loading="lazy" /></button>
+        <button data-cap="La salle de jeux et son billard américain"><img src="assets/billard.jpg" alt="Salle de jeux avec billard" loading="lazy" /></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lightbox" aria-label="Photo en plein écran">
+    <div class="lb">
+      <img id="lb-img" src="assets/google-vue.jpg" alt="Photo du chalet en plein écran" />
+      <div class="lb-bar">
+        <button id="lb-prev" aria-label="Photo précédente">←</button>
+        <p id="lb-cap"></p>
+        <button id="lb-next" aria-label="Photo suivante">→</button>
+        <button id="lb-close" aria-label="Fermer">✕</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ÉQUIPEMENTS -->
+  <section id="equipements">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tout est prévu, jusqu'au dernier détail</h2>
+        <p>Équipements publiés sur les fiches de location du chalet — de quoi arriver les valises légères, même à quinze.</p>
+      </div>
+      <div class="equip-grid">
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Cuisine des groupes</h3>
+          <ul>
+            <li>Four, plaques de cuisson, réfrigérateur</li>
+            <li>Lave-vaisselle et micro-ondes</li>
+            <li>3 appareils à raclette, fondue, four à pizza</li>
+            <li>Cafetière, bouilloire, grille-pain, mixeur</li>
+            <li>Barbecue au bois en extérieur</li>
+          </ul>
+        </div>
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Détente &amp; bien-être</h3>
+          <ul>
+            <li>Jacuzzi 6 places abrité</li>
+            <li>Sauna infrarouge</li>
+            <li>Cheminée au salon</li>
+            <li>Hamac, transats et jardin arboré</li>
+            <li>Saarland Therme à 8 minutes en voiture</li>
+          </ul>
+        </div>
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg>Jeux pour tous</h3>
+          <ul>
+            <li>Billard américain</li>
+            <li>Ping-pong extérieur et badminton</li>
+            <li>Boulodrome de pétanque</li>
+            <li>Nintendo Wii et jeux de société</li>
+            <li>Jeux et livres pour enfants</li>
+          </ul>
+        </div>
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="var(--wood)"/></svg>Confort pratique</h3>
+          <ul>
+            <li>Wi-Fi gratuit et Smart TV</li>
+            <li>Draps et serviettes fournis, sèche-cheveux</li>
+            <li>Fer et table à repasser</li>
+            <li>Parking sur place, plusieurs véhicules</li>
+            <li>Détecteurs de fumée et de monoxyde de carbone</li>
+          </ul>
+        </div>
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17 10 7h5l3 10M10 7 8 4H5"/></svg>Plein air &amp; vélo</h3>
+          <ul>
+            <li>7 vélos mis à disposition</li>
+            <li>200 km de chemins de halage le long du canal</li>
+            <li>Sentiers balisés du Club Vosgien depuis la forêt voisine</li>
+            <li>Deux terrasses couvertes sud et ouest</li>
+          </ul>
+        </div>
+        <div class="equip">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wood)" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9Z"/></svg>Familles bienvenues</h3>
+          <ul>
+            <li>Lit de voyage et chaise haute</li>
+            <li>Vaisselle enfant</li>
+            <li>Réunions de famille multi-générations : le format idéal du chalet</li>
+            <li>Animaux acceptés — conditions à confirmer avec l'hôte</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAISONS -->
+  <section class="alt" id="saisons">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Un chalet, quatre saisons</h2>
+        <p>Choisissez votre saison : le programme change, le plaisir de se retrouver reste.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Saisons">
+        <button class="tab season-tab" aria-selected="true" data-season="printemps">Printemps</button>
+        <button class="tab season-tab" aria-selected="false" data-season="ete">Été</button>
+        <button class="tab season-tab" aria-selected="false" data-season="automne">Automne</button>
+        <button class="tab season-tab" aria-selected="false" data-season="hiver">Hiver</button>
+      </div>
+      <div class="season-out">
+        <img id="season-img" src="assets/google-vue.jpg" alt="Le chalet et son jardin au printemps" />
+        <div>
+          <h3 id="season-title">Le jardin refleurit</h3>
+          <p id="season-text">Le balcon se couvre de fleurs, les vélos ressortent pour les chemins de halage du canal de la Sarre, et les premières soirées se prolongent sur la terrasse couverte. C'est aussi la saison des balades en forêt, juste au bout de l'impasse.</p>
+          <ul class="feat" id="season-list">
+            <li>Balades à vélo sur les chemins de halage</li>
+            <li>Marché paysan de Rémelfing et produits du terroir</li>
+            <li>Jacuzzi en fin de journée, au grand air</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section id="avis">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ce que les voyageurs en disent</h2>
+        <p>Avis publics publiés sur Google, Expedia / Vrbo et Airbnb — extraits fidèles, sources indiquées sous chaque avis.</p>
+      </div>
+      <div class="score-band">
+        <div class="score"><b>4,5 / 5</b><span class="stars" aria-hidden="true">★★★★★</span><br /><span>Google — 11 avis (8 × 5★, 2 × 4★)</span></div>
+        <div class="score"><b>9,6 / 10</b><span>« Exceptionnel »</span><br /><span>Expedia / Vrbo — 71 avis voyageurs</span></div>
+        <div class="score"><b>5,0 / 5</b><span class="stars" aria-hidden="true">★★★★★</span><br /><span>Airbnb — 7 avis</span></div>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>« Nous avons passé un séjour fantastique au Chalet Edelweiss et le recommandons sans hésiter ! Le chalet est magnifiquement meublé, propre et confortable. Bernhard, le propriétaire : incroyablement sympathique, disponible et toujours prêt à nous aider dès notre arrivée. »</blockquote>
+          <p class="who"><b>Marco</b> · octobre 2026<br /><span class="src">Avis Google</span></p>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>« Nous avons passé une semaine tranquille, chalet très spacieux. »</blockquote>
+          <p class="who"><b>Richard</b> · décembre 2025<br /><span class="src">Avis Google</span></p>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
+          <blockquote>« Magnifique maison de vacances spacieuse et idéalement située, pouvant accueillir confortablement jusqu'à 15 personnes. Elle comprend notamment un jacuzzi, trois appareils à raclette, une table de ping-pong, un billard et bien plus encore. »</blockquote>
+          <p class="who"><b>Johannes Eckert</b> · octobre 2022<br /><span class="src">Avis Google</span></p>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="10 sur 10">10/10</span>
+          <blockquote>« Nous avons passé un excellent week-end chez Bernard. Nous avons été parfaitement accueillis. La location est très bien équipée, dans un environnement calme ! Je ne peux que conseiller ! »</blockquote>
+          <p class="who"><b>Gaelle C.</b> · janvier 2022<br /><span class="src">Avis Expedia / Vrbo vérifié</span></p>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="10 sur 10">10/10</span>
+          <blockquote lang="de">« Tolles, großes Haus. Ideal für größere Gruppen. Der Whirlpool war das Highlight. Der große Tisch war perfekt für unsere Gruppe. Kontakt zum Gastgeber war perfekt. »</blockquote>
+          <p class="gloss">« Grande et belle maison, idéale pour les grands groupes. Le jacuzzi était le clou du séjour, la grande table parfaite pour notre groupe, et le contact avec l'hôte impeccable. »</p>
+          <p class="who"><b>Denise S.</b> · avril 2024<br /><span class="src">Avis Expedia / Vrbo vérifié</span></p>
+        </article>
+        <article class="review">
+          <span class="stars" aria-label="10 sur 10">10/10</span>
+          <blockquote lang="de">« Es gibt alles, was das Herz begehrt: Jacuzzi, Infrarotsauna, Billard, Boulebahn, Brettspiele, Flammkuchenofen und, und, und… »</blockquote>
+          <p class="gloss">« Il y a tout ce que le cœur désire : jacuzzi, sauna infrarouge, billard, boulodrome, jeux de société, four à flammekueche, et bien plus encore… »</p>
+          <p class="who"><b>Andrea R.</b> · mars 2023<br /><span class="src">Avis Expedia / Vrbo vérifié</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALENTOURS -->
+  <section id="alentours" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Aux alentours : la Moselle-Est et la Sarre, des deux côtés de la frontière</h2>
+        <p>Le chalet est une base idéale : Sarreguemines et ses faïences à quelques minutes, les thermes et Sarrebruck juste de l'autre côté de la frontière.</p>
+      </div>
+      <div class="trips">
+        <article class="trip">
+          <img src="assets/sortie-faience.jpg" alt="L'atelier de peinture sur faïence du musée de Sarreguemines" loading="lazy" />
+          <div class="in">
+            <h3>Sarreguemines, cité de la faïence</h3>
+            <p>Le Musée de la Faïence et le Musée des Techniques Faïencières racontent deux siècles de céramique : ateliers, fours et collections, au cœur de la ville voisine.</p>
+            <span class="dist">À 4 min en voiture</span>
+          </div>
+        </article>
+        <article class="trip">
+          <img src="assets/sortie-therme.jpg" alt="Le bassin intérieur des Saarland Therme, sous la verrière" loading="lazy" />
+          <div class="in">
+            <h3>Saarland Therme</h3>
+            <p>De l'autre côté de la frontière, à Rilchingen-Hanweiler : bassins thermaux intérieurs et extérieurs, saunas et espace bien-être pour une journée 100 % détente.</p>
+            <span class="dist">À 8 min en voiture</span>
+          </div>
+        </article>
+        <article class="trip">
+          <img src="assets/sortie-canal.jpg" alt="Un cycliste sur le chemin de halage du canal de la Sarre au crépuscule" loading="lazy" />
+          <div class="in">
+            <h3>Le canal de la Sarre à vélo</h3>
+            <p>Avec les 7 vélos du chalet, partez sur les chemins de halage : 200 km de voies vertes le long du canal, entre étangs, écluses et forêts.</p>
+            <span class="dist">Départ depuis le chalet</span>
+          </div>
+        </article>
+      </div>
+      <ul class="near-list">
+        <li><span>Musée de Sarreguemines</span><b>4 min</b></li>
+        <li><span>Gare de Zetting</span><b>7 min</b></li>
+        <li><span>Golf Sarreguemines Confluences</span><b>8 min</b></li>
+        <li><span>Château de Sarrebruck (Allemagne)</span><b>22 min</b></li>
+        <li><span>Zoo de Sarrebruck</span><b>≈ 25 min</b></li>
+        <li><span>Aéroport de Sarrebruck</span><b>33 min</b></li>
+        <li><span>Marché paysan de Rémelfing</span><b>dans le village</b></li>
+        <li><span>Frontière allemande</span><b>4 km</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMPOSER + RÉSERVER -->
+  <section id="reserver">
+    <div class="wrap">
+      <div class="composer">
+        <div>
+          <h2>Composez votre séjour</h2>
+          <p>Indiquez votre groupe et vos envies : vous obtenez le résumé de votre séjour type au Chalet Edelweiss. Les tarifs se demandent directement à Bernhard, par téléphone — il répond vite, les voyageurs le soulignent dans leurs avis.</p>
+          <div class="summary" id="summary" style="margin-top:22px"></div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px">
+            <a class="btn btn-wood" href="tel:+33637125950">Demander les disponibilités — 06 37 12 59 50</a>
+            <a class="btn btn-ghost" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.4)" href="https://www.google.com/maps/dir/?api=1&destination=49.0874113,7.0979037" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctl">
+            <label for="guests-out">Combien êtes-vous ?</label>
+            <div class="stepper">
+              <button type="button" id="g-minus" aria-label="Un voyageur de moins">−</button>
+              <output id="guests-out">10</output>
+              <button type="button" id="g-plus" aria-label="Un voyageur de plus">+</button>
+              <span class="unit">voyageurs · max. 15</span>
+            </div>
+          </div>
+          <div class="ctl">
+            <label for="nights-out">Combien de nuits ?</label>
+            <div class="stepper">
+              <button type="button" id="n-minus" aria-label="Une nuit de moins">−</button>
+              <output id="nights-out">3</output>
+              <button type="button" id="n-plus" aria-label="Une nuit de plus">+</button>
+              <span class="unit">nuits · minimum 2</span>
+            </div>
+          </div>
+          <div class="ctl">
+            <label>Le programme qui vous ressemble</label>
+            <div class="chips" id="mood-chips">
+              <button type="button" class="chip" data-mood="famille" aria-pressed="true">Réunion de famille</button>
+              <button type="button" class="chip" data-mood="amis" aria-pressed="false">Week-end entre amis</button>
+              <button type="button" class="chip" data-mood="detente" aria-pressed="false">Détente &amp; bien-être</button>
+              <button type="button" class="chip" data-mood="nature" aria-pressed="false">Nature &amp; vélo</button>
+            </div>
+          </div>
+          <p style="font-size:.9rem; color:#cfd3bf; margin:0">Arrivée et départ flexibles, à convenir avec l'hôte. Fêtes et événements de groupe non autorisés : le chalet est fait pour se retrouver, au calme.</p>
+        </div>
+      </div>
+
+      <div style="height:22px"></div>
+
+      <div class="host">
+        <div class="avatar" aria-hidden="true">B</div>
+        <div>
+          <h3>Bernhard, votre hôte</h3>
+          <p>« Incroyablement sympathique, disponible », « contact parfait », « il est venu aussitôt nous allumer le chauffage » : dans les avis Google et Expedia, c'est l'accueil de Bernhard qui revient sans cesse. Un hôte aux petits soins, joignable et réactif, qui remet les clés en main propre et reste disponible pendant tout le séjour.</p>
+        </div>
+        <a class="btn btn-call" href="tel:+33637125950" style="margin-left:auto">L'appeler</a>
+      </div>
+
+      <div style="height:22px"></div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Bon à savoir avant de réserver</h3>
+          <ul>
+            <li>Séjour minimum : 2 nuits</li>
+            <li>Arrivée et départ flexibles, à convenir directement avec l'hôte</li>
+            <li>Les coordonnées d'arrivée sont transmises par l'hôte avant le séjour</li>
+            <li>Fêtes et événements de groupe : non autorisés</li>
+            <li>Fumeurs : espaces dédiés en extérieur</li>
+            <li>Paiement en espèces sur place plafonné à 1 000 € (réglementation)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Réserver le chalet</h3>
+          <p>Le plus simple : un coup de fil à Bernhard pour les dates et les tarifs. Le chalet est aussi présent sur les plateformes de location :</p>
+          <p style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn btn-call" href="tel:+33637125950">06 37 12 59 50</a>
+            <a class="btn btn-ghost" href="https://www.airbnb.fr/rooms/25484669?check_in=2023-09-03&check_out=2023-09-08&guests=1&adults=1&s=67&unique_share_id=45de093f-08fa-4433-ada8-e0857770e73a" target="_blank" rel="noopener">Voir sur Airbnb</a>
+            <a class="btn btn-ghost" href="https://www.expedia.com/Remelfing-Hotels-Chalet-Edelweiss15-Personnes-175m2-5-Chambres-Balcon-Terrasse-Jacuzzi-Sauna.h100856089.Hotel-Information" target="_blank" rel="noopener">Voir sur Expedia</a>
+          </p>
+          <p>11 rue des Abeilles, 57200 Rémelfing — entre Metz et Strasbourg, à 1 h du Luxembourg et de la Belgique, 2 h de la Suisse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB RÉNOV -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="wr">
+        <h2>Ce site vous plaît ? Il peut devenir le vôtre.</h2>
+        <p>Cette page est la <b>deuxième proposition</b> de site réalisée pour le Chalet Edelweiss : photos réelles, avis voyageurs, visite complète du chalet et appels directs — tout ce qu'il faut pour remplir vos semaines et vos week-ends, sans dépendre uniquement des plateformes.</p>
+        <p>Deux étapes simples, sans engagement caché : la création du site, puis l'abonnement qui le fait vivre (hébergement, mises à jour, évolutions).</p>
+        <div class="btns">
+          <a class="btn btn-stripe1" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site<span class="price">Création — 299,90 €</span></a>
+          <a class="btn btn-stripe2" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement<span class="price">59,90 € / mois</span></a>
+        </div>
+        <p class="sig">Web Rénov par Clipia</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>Chalet Edelweiss</b><br />
+        11 rue des Abeilles, 57200 Rémelfing (Moselle)<br />
+        Tél. <a href="tel:+33637125950">06 37 12 59 50</a>
+      </div>
+      <div>
+        <b>Le chalet</b><br />
+        175 m² · 5 chambres · 15 personnes<br />
+        Jacuzzi abrité · Sauna infrarouge · Billard
+      </div>
+      <div>
+        <b>Accès</b><br />
+        Entre Metz et Strasbourg · Frontière allemande à 4 km<br />
+        Gare de Zetting à 7 min · Aéroport de Sarrebruck à 33 min
+      </div>
+    </div>
+    <p class="credits">Photos du chalet : fiches publiques de l'établissement (Airbnb, Expedia / Vrbo, Google). Photos des sorties : Sarreguemines Tourisme, Saarland Therme, Terres d'Oh ! — sites officiels des lieux présentés. Avis : extraits d'avis publics Google et Expedia / Vrbo. Page réalisée par Web Rénov par Clipia.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* --- Onglets visite --- */
+  var tabs = document.querySelectorAll('.tab[data-panel]');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+      document.getElementById(t.getAttribute('data-panel')).classList.add('on');
+    });
+  });
+
+  /* --- Lightbox galerie --- */
+  var galBtns = Array.prototype.slice.call(document.querySelectorAll('#gal button'));
+  var dlg = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var idx = 0;
+  function show(i){
+    idx = (i + galBtns.length) % galBtns.length;
+    var img = galBtns[idx].querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lbCap.textContent = galBtns[idx].getAttribute('data-cap') || img.alt;
+  }
+  galBtns.forEach(function(b, i){
+    b.addEventListener('click', function(){ show(i); if (dlg.showModal) dlg.showModal(); });
+  });
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(idx-1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(idx+1); });
+  document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', function(e){
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(idx-1);
+    if (e.key === 'ArrowRight') show(idx+1);
+  });
+
+  /* --- Saisons --- */
+  var seasons = {
+    printemps: {
+      img: 'assets/google-vue.jpg',
+      alt: 'Le chalet et son jardin au printemps',
+      title: 'Le jardin refleurit',
+      text: "Le balcon se couvre de fleurs, les vélos ressortent pour les chemins de halage du canal de la Sarre, et les premières soirées se prolongent sur la terrasse couverte. C'est aussi la saison des balades en forêt, juste au bout de l'impasse.",
+      list: ['Balades à vélo sur les chemins de halage', 'Marché paysan de Rémelfing et produits du terroir', 'Jacuzzi en fin de journée, au grand air']
+    },
+    ete: {
+      img: 'assets/hero-terrasse.jpg',
+      alt: 'La terrasse et la grande table du chalet en été',
+      title: "Les grandes tablées dehors",
+      text: "Barbecue au bois, pizzas au feu et repas à quinze sur la terrasse : l'été au chalet se vit dehors, entre boulodrome, badminton et baignade aux Saarland Therme tout proches.",
+      list: ['Barbecue bois et four à pizzas sur la terrasse', 'Tournois de pétanque et de badminton au jardin', 'Saarland Therme et leurs bassins extérieurs à 8 min']
+    },
+    automne: {
+      img: 'assets/billard.jpg',
+      alt: "La salle de jeux du chalet, pour les soirées d'automne",
+      title: 'La forêt rousse, le billard au chaud',
+      text: "La forêt en lisière du chalet prend ses couleurs, les champignons appellent les promeneurs, et les soirées se finissent autour du billard ou d'une raclette bien méritée.",
+      list: ['Balades en forêt aux couleurs d\u2019automne', 'Raclette et flammekueche entre amis', 'Musées de la faïence à Sarreguemines, à 4 min']
+    },
+    hiver: {
+      img: 'assets/cuisine.jpg',
+      alt: 'La cuisine du chalet, prête pour les repas de fête',
+      title: 'Cheminée, jacuzzi et vapeur',
+      text: "Le feu crépite dans la cheminée, le jacuzzi fume sous l'auvent et le sauna infrarouge réchauffe les randonneurs. L'hiver est la saison des retrouvailles au chaud, à quinze autour de la grande table.",
+      list: ['Jacuzzi abrité et sauna infrarouge', 'Soirées cheminée, fondue et jeux de société', 'Sarrebruck et ses marchés, à une vingtaine de minutes']
+    }
+  };
+  var sImg = document.getElementById('season-img');
+  var sTitle = document.getElementById('season-title');
+  var sText = document.getElementById('season-text');
+  var sList = document.getElementById('season-list');
+  document.querySelectorAll('.season-tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.season-tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      var s = seasons[t.getAttribute('data-season')];
+      if (!s) return;
+      sImg.src = s.img; sImg.alt = s.alt;
+      sTitle.textContent = s.title;
+      sText.textContent = s.text;
+      sList.innerHTML = '';
+      s.list.forEach(function(item){
+        var li = document.createElement('li');
+        li.textContent = item;
+        sList.appendChild(li);
+      });
+    });
+  });
+
+  /* --- Composer le séjour --- */
+  var guests = 10, nights = 3, mood = 'famille';
+  var gOut = document.getElementById('guests-out');
+  var nOut = document.getElementById('nights-out');
+  var summary = document.getElementById('summary');
+  var moods = {
+    famille: "Réunion de famille multi-générations : les grands-parents au calme dans les chambres, les enfants au billard et au badminton, tout le monde réuni autour de la grande table.",
+    amis: "Week-end entre amis : tournois de billard et de pétanque, raclette ou pizzas au feu de bois, et jacuzzi sous l'auvent pour finir la journée.",
+    detente: "Séjour détente : jacuzzi 6 places et sauna infrarouge au chalet, journée aux Saarland Therme à 8 minutes, et hamac au jardin entre deux siestes.",
+    nature: "Séjour nature : 7 vélos à disposition pour les 200 km de chemins de halage du canal de la Sarre, sentiers du Club Vosgien depuis la forêt voisine."
+  };
+  function render(){
+    gOut.textContent = guests;
+    nOut.textContent = nights;
+    var occ = guests >= 13 ? "Le chalet sera bien rempli — c'est exactement son format." :
+              guests >= 7 ? "Un beau groupe, avec de la place pour que chacun respire." :
+                            "Un petit groupe : vous profiterez des 175 m² en version grand luxe.";
+    summary.innerHTML = "<b>Votre séjour type :</b> " + guests + " voyageur" + (guests > 1 ? "s" : "") +
+      ", " + nights + " nuit" + (nights > 1 ? "s" : "") + " au Chalet Edelweiss. " + occ + " " + moods[mood] +
+      "<br /><br />Appelez Bernhard au <b>06 37 12 59 50</b> pour vérifier vos dates et connaître le tarif de votre séjour.";
+  }
+  document.getElementById('g-minus').addEventListener('click', function(){ if (guests > 1) guests--; render(); });
+  document.getElementById('g-plus').addEventListener('click', function(){ if (guests < 15) guests++; render(); });
+  document.getElementById('n-minus').addEventListener('click', function(){ if (nights > 2) nights--; render(); });
+  document.getElementById('n-plus').addEventListener('click', function(){ if (nights < 30) nights++; render(); });
+  document.querySelectorAll('#mood-chips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('#mood-chips .chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      mood = c.getAttribute('data-mood');
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
