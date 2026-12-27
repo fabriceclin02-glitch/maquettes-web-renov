@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meublé Schmitz — Duplex 110 m² au centre de Vittel</title>
+<meta name="description" content="Meublé Schmitz Sébastien : duplex de 110 m² refait à neuf, 3 chambres, jusqu'à 6 personnes, en plein centre-ville de Vittel, à deux pas du parc thermal. Réservation en direct : 06 14 82 91 28.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f2; --bg2:#e9efe7; --card:#ffffff; --ink:#1c2a23; --ink2:#4c5d53;
+  --pine:#17352a; --pine2:#1f4a3a; --copper:#b07d4f; --copper2:#96683d;
+  --line:#d8e0d5; --chip:#eef3ec; --gold:#c9a35f;
+  --shadow:0 18px 45px rgba(23,53,42,.13);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1713; --bg2:#132019; --card:#17251e; --ink:#e9f0ea; --ink2:#a9bcb0;
+    --pine:#0a1f17; --pine2:#143327; --copper:#c99a67; --copper2:#d9ab77;
+    --line:#26382e; --chip:#1b2c23; --shadow:0 18px 45px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:'Marcellus',serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:.5em}
+.lead{color:var(--ink2);font-size:1.08rem;max-width:62ch}
+section{padding:84px 0}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper2);font-weight:600;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-call{background:var(--copper);color:#fff}
+.btn-call:hover{background:var(--copper2)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
+.btn-dark{background:var(--pine);color:#fff}
+.btn-dark:hover{background:var(--pine2)}
+.btn-line{background:transparent;border-color:var(--line);color:var(--ink)}
+header.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:66px}
+.brand{font-family:'Marcellus',serif;font-size:1.25rem;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:'Outfit',sans-serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper2)}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:.95rem;color:var(--ink2);min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:var(--chip)}
+.nav-call{margin-left:8px;min-height:44px;padding:10px 18px;font-size:.95rem}
+@media(max-width:860px){.nav-links{display:none}}
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--pine)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,19,.38) 0%,rgba(10,26,19,.18) 42%,rgba(10,26,19,.82) 100%)}
+.hero-in{position:relative;z-index:2;padding:110px 20px 64px;max-width:1180px;margin:0 auto}
+.hero .tag{color:#e8c491}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:14ch}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:56ch;margin:18px 0 26px;color:#eef4ee}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);padding:9px 16px;border-radius:999px;font-size:.92rem;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:22px;font-size:.85rem;color:rgba(255,255,255,.75)}
+.band{background:var(--pine);color:#dcebe2}
+.band .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;padding-top:20px;padding-bottom:20px;font-size:.95rem}
+.band b{color:#fff;font-weight:600}
+.band .dot{width:6px;height:6px;border-radius:50%;background:var(--copper);flex:none}
+.rooms{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:38px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.room img{width:100%;height:100%;object-fit:cover}
+.room .txt{padding:24px}
+.room h3{font-size:1.35rem;margin-bottom:8px}
+.room p{color:var(--ink2);font-size:.98rem}
+.room.wide{grid-column:span 7;display:grid;grid-template-rows:300px auto}
+.room.side{grid-column:span 5;display:grid;grid-template-rows:300px auto}
+.room.third{grid-column:span 4;display:grid;grid-template-rows:230px auto}
+@media(max-width:900px){.room.wide,.room.side,.room.third{grid-column:span 12}}
+.config{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:30px}
+@media(max-width:860px){.config-grid{grid-template-columns:1fr}}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{flex:1;min-width:130px;min-height:64px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;padding:12px}
+.seg button small{display:block;font-weight:400;color:var(--ink2);font-size:.82rem;margin-top:2px}
+.seg button.on{border-color:var(--copper);background:color-mix(in srgb, var(--copper) 12%, var(--card))}
+.config-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.config-card h3{font-size:1.4rem;margin-bottom:10px}
+.config-card ul{list-style:none;margin-top:14px}
+.config-card li{padding:9px 0;border-top:1px dashed var(--line);color:var(--ink2);display:flex;gap:10px}
+.config-card li::before{content:"—";color:var(--copper)}
+.equip{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:34px}
+.equip div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:500;display:flex;gap:12px;align-items:center}
+.equip svg{flex:none;color:var(--copper2)}
+.src-note{margin-top:16px;font-size:.85rem;color:var(--ink2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.filters button{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
+.filters button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.gal figure{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--line)}
+.gal img{width:100%;height:230px;object-fit:cover;transition:transform .4s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(8,20,14,.78));color:#fff;font-size:.9rem;font-weight:500}
+.gal .amb{position:absolute;top:10px;left:10px;background:rgba(10,26,19,.72);color:#ffe1ae;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:600}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media(max-width:900px){.profiles{grid-template-columns:1fr}}
+.profile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.profile h3{font-size:1.3rem;margin-bottom:10px}
+.profile p{color:var(--ink2);font-size:.98rem}
+.around{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start;margin-top:34px}
+@media(max-width:900px){.around{grid-template-columns:1fr}}
+.around img.r{border-radius:20px;width:100%;height:300px;object-fit:cover;border:1px solid var(--line)}
+.around .stack{display:grid;gap:14px}
+.walk{list-style:none}
+.walk li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.walk li span:last-child{color:var(--copper2);font-weight:600;white-space:nowrap}
+.tarifs{background:var(--pine);color:#e7f0e9}
+.tarifs h2{color:#fff}
+.tarifs .lead{color:#bcd2c2}
+.tarif-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;align-items:start}
+@media(max-width:900px){.tarif-grid{grid-template-columns:1fr}}
+.inclus{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px}
+.inclus h3{color:#fff;font-size:1.3rem;margin-bottom:14px}
+.inclus li{list-style:none;padding:9px 0;border-top:1px dashed rgba(255,255,255,.18);display:flex;gap:10px}
+.inclus li::before{content:"✓";color:var(--gold);font-weight:700}
+.form-card{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.form-card h3{font-size:1.3rem;margin-bottom:6px}
+.form-card p{color:var(--ink2);font-size:.95rem;margin-bottom:16px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.frow{grid-template-columns:1fr}}
+label.f{display:block;font-size:.85rem;font-weight:600;margin-bottom:12px}
+label.f input,label.f select{width:100%;margin-top:6px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:1rem;background:var(--bg);color:var(--ink)}
+.msg-out{background:var(--chip);border:1px dashed var(--copper);border-radius:14px;padding:16px;font-size:.95rem;white-space:pre-wrap;margin:6px 0 14px;min-height:74px}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.form-actions .btn{min-height:48px;padding:12px 20px;font-size:.95rem}
+.avis-band{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+@media(max-width:900px){.avis-band{grid-template-columns:1fr}}
+.avis-band .cell{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.avis-band h3{font-size:1.15rem;margin-bottom:8px}
+.avis-band p{color:var(--ink2);font-size:.95rem}
+.faq{max-width:820px;margin-top:30px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:18px 20px;font-weight:600;min-height:52px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 20px 18px;color:var(--ink2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:32px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.contact-card a.big{font-family:'Marcellus',serif;font-size:clamp(1.5rem,4vw,2rem);color:var(--copper2);text-decoration:none}
+.contact-card .row{padding:12px 0;border-top:1px dashed var(--line)}
+.contact-card .row:first-of-type{border-top:none}
+.contact-card .k{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.wr{background:var(--bg2);border-top:1px solid var(--line)}
+.wr-box{max-width:860px;margin:0 auto;text-align:center}
+.wr-box h2{margin-bottom:14px}
+.wr-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;text-align:left}
+@media(max-width:700px){.wr-cards{grid-template-columns:1fr}}
+.wr-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.wr-card .price{font-family:'Marcellus',serif;font-size:2.1rem;color:var(--copper2)}
+.wr-card .price small{font-size:1rem;color:var(--ink2);font-family:'Outfit',sans-serif}
+.wr-card p{color:var(--ink2);font-size:.97rem;margin:10px 0 20px}
+.wr-card .btn{width:100%;justify-content:center}
+footer{padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),0px));text-align:center;color:var(--ink2);font-size:.9rem}
+footer .sig{font-family:'Marcellus',serif;font-size:1.05rem;color:var(--ink)}
+.lb{position:fixed;inset:0;background:rgba(6,14,10,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:min(1100px,94vw);max-height:76vh;border-radius:14px;object-fit:contain}
+.lb p{color:#fff;margin-top:14px;font-size:.95rem}
+.lb button{position:absolute;min-width:48px;min-height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+.lb .x{top:16px;right:16px}
+.lb .prev{left:14px;top:50%}
+.lb .next{right:14px;top:50%}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Meublé Schmitz<small>Vittel · Vosges</small></a>
+    <nav class="nav-links">
+      <a href="#duplex">Le duplex</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#autour">Vittel &amp; alentours</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-call nav-call" href="tel:+33614829128">06 14 82 91 28</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img class="bg" src="assets/piece-de-vie.jpg" alt="La grande pièce de vie du duplex : cuisine ouverte, table pour six et escalier en bois vers les chambres">
+  <div class="hero-in">
+    <span class="tag">Location de vacances · Vittel</span>
+    <h1>Un duplex de 110 m², au cœur de Vittel</h1>
+    <p class="sub">Refait à neuf, en plein centre-ville et tout près de l'église, le meublé de Sébastien Schmitz accueille jusqu'à 6 personnes — curistes, familles et golfeurs — à quelques minutes à pied du parc thermal, des thermes et des golfs.</p>
+    <div class="chips">
+      <span>110 m² en duplex</span><span>3 grandes chambres</span><span>Jusqu'à 6 personnes</span>
+      <span>Linge &amp; ménage inclus</span><span>Commerces à 100 m</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-call" href="tel:+33614829128">Appeler Sébastien</a>
+      <a class="btn btn-ghost" href="#tarifs">Demander une disponibilité</a>
+    </div>
+    <p class="hero-note">Réservation en direct, sans commission de plateforme — photo réelle du logement, issue de sa fiche touristique officielle.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <span><b>45 rue de la Division Leclerc</b>, 88800 Vittel</span><span class="dot"></span>
+    <span>Fiche touristique officielle (DATAtourisme / Tourisme Lorraine)</span><span class="dot"></span>
+    <span>Aussi présent sur <b>Booking.com</b> et <b>Vrbo</b></span><span class="dot"></span>
+    <span>Arrivée dès 15 h · Départ avant 10 h</span>
+  </div>
+</div>
+
+<section id="duplex">
+  <div class="wrap">
+    <span class="tag">Le lieu</span>
+    <h2>Posez vos valises, tout est prêt</h2>
+    <p class="lead">« Logement spacieux et confortable en duplex de 110 m², refait à neuf, en plein centre-ville de Vittel tout près de l'église. Dans un rayon de 100 mètres, vous trouverez toutes les commodités. » — c'est la présentation de Sébastien lui-même, sur sa fiche officielle. Voici le duplex pièce par pièce, en photos réelles.</p>
+
+    <div class="rooms">
+      <article class="room wide">
+        <img src="assets/piece-de-vie.jpg" alt="Pièce de vie : cuisine équipée ouverte, grande table et salon, escalier en bois">
+        <div class="txt"><h3>La pièce de vie</h3>
+        <p>Une grande pièce de vie qui réunit salon et cuisine ouverte : table pour six convives, coin salon avec télévision, et l'escalier en bois qui mène aux chambres. C'est ici que se vivent les repas de cure, les petits-déjeuners en famille et les soirées après le golf.</p></div>
+      </article>
+      <article class="room side">
+        <img src="assets/salon.jpg" alt="Le salon vu vers la cuisine, fenêtre donnant sur l'église de Vittel">
+        <div class="txt"><h3>Le salon, vue sur l'église</h3>
+        <p>Canapé profond, lumière naturelle et, par la fenêtre, l'église de Vittel — le repère du centre-ville, à quelques pas de la porte.</p></div>
+      </article>
+      <article class="room third">
+        <img src="assets/chambre-principale.jpg" alt="Chambre principale : grand lit, lampes de chevet et portes en bois massif">
+        <div class="txt"><h3>La chambre principale</h3>
+        <p>Grand lit, chevets éclairés et belles portes en bois massif : la chambre des nuits calmes, après une journée aux thermes.</p></div>
+      </article>
+      <article class="room third">
+        <img src="assets/chambre-douche.jpg" alt="Chambre avec coin douche, bureau et télévision">
+        <div class="txt"><h3>La chambre avec coin douche</h3>
+        <p>Son coin douche intégré, un bureau et la télévision : pensée pour les curistes en séjour de trois semaines comme pour les télétravailleurs de passage.</p></div>
+      </article>
+      <article class="room third">
+        <img src="assets/chambre-familiale.jpg" alt="Chambre familiale aux lits jumeaux, avec baby-foot">
+        <div class="txt"><h3>La chambre familiale</h3>
+        <p>Deux lits, de l'espace pour jouer… et un baby-foot. Les enfants — et les grands — s'y retrouvent après les balades au parc thermal.</p></div>
+      </article>
+      <article class="room side">
+        <img src="assets/salle-de-bain.jpg" alt="Salle de bain refaite à neuf : double vasque, baignoire et douche">
+        <div class="txt"><h3>La salle de bain</h3>
+        <p>Refaite à neuf : double vasque, baignoire et douche, carrelage effet marbre. Le logement compte en plus 2 toilettes séparées — appréciable à six.</p></div>
+      </article>
+      <article class="room wide">
+        <img src="assets/veranda.jpg" alt="La véranda du duplex et sa vue sur la cour intérieure et l'église de Vittel">
+        <div class="txt"><h3>La véranda &amp; la cour intérieure</h3>
+        <p>La véranda baignée de soleil ouvre sur la cour intérieure — les annonces du logement la décrivent « vue cour intérieure et rue calme » — avec l'église de Vittel en toile de fond. Entrée privée, logement insonorisé : le calme du centre-ville.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="config">
+  <div class="wrap">
+    <span class="tag">Sur mesure</span>
+    <h2>1, 2 ou 3 chambres, selon votre groupe</h2>
+    <p class="lead">C'est la particularité du meublé, écrite dans sa fiche officielle : « Selon le nombre de personnes, vous aurez accès à 1, 2 ou 3 chambres. » Choisissez votre configuration :</p>
+    <div class="config-grid">
+      <div>
+        <div class="seg" role="group" aria-label="Choisir le nombre de voyageurs">
+          <button type="button" data-cfg="2" class="on">1 à 2 personnes<small>1 chambre ouverte</small></button>
+          <button type="button" data-cfg="4">3 à 4 personnes<small>2 chambres ouvertes</small></button>
+          <button type="button" data-cfg="6">5 à 6 personnes<small>3 chambres ouvertes</small></button>
+        </div>
+        <p class="src-note">Dans tous les cas : la pièce de vie, la cuisine, la salle de bain et les 2 toilettes sont entièrement à vous — le logement se loue en entier, jamais en partie partagée.</p>
+      </div>
+      <div class="config-card" id="cfgCard">
+        <h3 id="cfgTitle">Pour 1 à 2 personnes</h3>
+        <p id="cfgText" style="color:var(--ink2)">Le format cure ou escapade à deux : une chambre ouverte, tout le duplex pour vous, et le tarif ajusté au nombre de chambres utilisées.</p>
+        <ul id="cfgList">
+          <li>1 chambre ouverte (principale)</li>
+          <li>Linge de lit et de table inclus</li>
+          <li>Ménage de fin de séjour inclus (hors cuisine)</li>
+          <li>Idéal cure de 3 semaines aux Thermes de Vittel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Équipements</span>
+    <h2>Tout est inclus, rien à apporter</h2>
+    <div class="equip" id="equip"></div>
+    <p class="src-note">Équipements repris de la fiche touristique officielle du meublé et de ses annonces publiques (Booking.com, Vrbo). *Animaux acceptés : mention de l'annonce Booking.com, à confirmer lors de la réservation. Le tarif comprend le linge de lit, le linge de table et le ménage de fin de séjour, hors cuisine.</p>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">En images</span>
+    <h2>Le duplex et Vittel, en photos</h2>
+    <p class="lead">Les photos du logement sont celles de sa fiche touristique officielle. Les vues de Vittel sont signalées « ambiance » : elles montrent la station que vous découvrirez, pas le logement.</p>
+    <div class="filters">
+      <button type="button" data-f="all" class="on">Tout</button>
+      <button type="button" data-f="duplex">Le duplex</button>
+      <button type="button" data-f="ambiance">Ambiance Vittel</button>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">Pour qui ?</span>
+    <h2>« Idéal pour les curistes, les familles et les golfeurs »</h2>
+    <p class="lead">C'est le titre même de l'annonce de Sébastien sur Vrbo. Trois façons de vivre le duplex :</p>
+    <div class="profiles">
+      <article class="profile"><h3>En cure à Vittel</h3>
+      <p>Trois semaines de cure passent vite quand on rentre « chez soi » le soir : cuisine complète pour vos repas, lave-linge privatif, chambre avec coin douche, et les thermes accessibles à pied par le parc. La configuration 1 chambre garde le tarif doux pour un séjour long.</p></article>
+      <article class="profile"><h3>En famille</h3>
+      <p>Jusqu'à 6 personnes, 3 chambres, un baby-foot, une grande table pour les repas et le parc thermal comme jardin. Les commerces sont à 100 mètres : boulangerie le matin, marché, fromagerie — le centre-ville fait le reste.</p></article>
+      <article class="profile"><h3>En escapade golf</h3>
+      <p>Les golfs de Vittel Ermitage et du Hazeau sont à proximité immédiate (1,7 km pour l'Ermitage, selon Booking). Base idéale pour un week-end parcours, avec le casino et les restaurants du centre-ville pour l'après-partie.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="autour" style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">Vittel &amp; alentours</span>
+    <h2>Tout se fait à pied</h2>
+    <div class="around">
+      <div class="stack">
+        <img class="r" src="assets/ambiance-pavillon.jpg" alt="Photo d'ambiance : la galerie thermale dans le parc de Vittel">
+        <img class="r" src="assets/ambiance-roseraie.jpg" alt="Photo d'ambiance : la roseraie du parc thermal de Vittel">
+      </div>
+      <div>
+        <h3 class="serif" style="font-size:1.4rem;margin-bottom:12px">À moins de 100 mètres de la porte</h3>
+        <p style="color:var(--ink2);margin-bottom:8px">La liste est celle de l'annonce officielle du meublé — dans un rayon de 100 mètres, vous trouverez :</p>
+        <ul class="walk">
+          <li><span>Boulangerie &amp; charcuterie</span><span>100 m</span></li>
+          <li><span>Boucherie &amp; fromagerie</span><span>100 m</span></li>
+          <li><span>Pharmacie</span><span>100 m</span></li>
+          <li><span>Restaurants &amp; bars</span><span>100 m</span></li>
+          <li><span>Bureau de tabac &amp; marché</span><span>100 m</span></li>
+          <li><span>Église de Vittel</span><span>à deux pas</span></li>
+        </ul>
+        <h3 class="serif" style="font-size:1.4rem;margin:22px 0 12px">Et pour vos journées</h3>
+        <ul class="walk">
+          <li><span>Le parc thermal — balades à pied ou à vélo</span><span>à pied</span></li>
+          <li><span>Les Thermes de Vittel &amp; le Vittel Spa</span><span>à pied</span></li>
+          <li><span>Golf de Vittel Ermitage (18 trous)</span><span>1,7 km</span></li>
+          <li><span>Le casino de Vittel</span><span>centre-ville</span></li>
+          <li><span>Contrexéville, la station voisine</span><span>≈ 10 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <span class="tag" style="color:#e8c491">Tarifs &amp; réservation</span>
+    <h2>En direct, sans commission</h2>
+    <p class="lead">Sébastien ne publie pas de grille tarifaire fixe : le prix dépend de vos dates, de la durée et du nombre de chambres ouvertes. En réservant en direct, vous évitez les frais de service des plateformes — et tout ce qui suit est déjà compris.</p>
+    <div class="tarif-grid">
+      <div class="inclus">
+        <h3>Compris dans le tarif</h3>
+        <ul>
+          <li>Linge de lit fourni</li>
+          <li>Linge de table fourni</li>
+          <li>Ménage de fin de séjour (hors cuisine)</li>
+          <li>Wi-Fi dans tout le logement</li>
+          <li>Accès à 1, 2 ou 3 chambres selon votre groupe</li>
+        </ul>
+        <p style="margin-top:16px;font-size:.92rem;color:#bcd2c2">Repère : sur Booking.com et Vrbo, la nuitée s'affichait autour de 85 à 110 € selon les dates (constaté en décembre 2026) — en direct, demandez votre prix à Sébastien.</p>
+      </div>
+      <div class="form-card">
+        <h3>Demander une disponibilité</h3>
+        <p>Remplissez, le message se prépare tout seul : il ne reste qu'à l'envoyer par SMS ou par e-mail.</p>
+        <div class="frow">
+          <label class="f">Arrivée<input type="date" id="dIn"></label>
+          <label class="f">Départ<input type="date" id="dOut"></label>
+        </div>
+        <div class="frow">
+          <label class="f">Voyageurs
+            <select id="dPers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </label>
+          <label class="f">Votre prénom<input type="text" id="dName" placeholder="Ex. : Marie"></label>
+        </div>
+        <div class="msg-out" id="msgOut"></div>
+        <div class="form-actions">
+          <a class="btn btn-call" id="smsBtn" href="#">Envoyer par SMS</a>
+          <a class="btn btn-line" id="mailBtn" href="#">Envoyer par e-mail</a>
+          <button class="btn btn-line" type="button" id="copyBtn">Copier le message</button>
+        </div>
+        <p id="copyOk" style="margin-top:10px;color:var(--copper2);font-weight:600;display:none">Message copié ✓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Avis des voyageurs</span>
+    <h2>Ce que l'on sait — et ce que l'on ne sait pas encore</h2>
+    <p class="lead">Aucun avis Google public n'existe à ce jour pour le meublé, et nous n'en inventerons pas. Les voyageurs le trouvent et le notent sur les plateformes où il est annoncé :</p>
+    <div class="avis-band">
+      <div class="cell"><h3>Booking.com</h3><p>Le duplex y est annoncé sous le nom « Duplex Vittel Centre Ville », avec ses notes de voyageurs et ses équipements détaillés.</p></div>
+      <div class="cell"><h3>Vrbo / Abritel</h3><p>L'annonce « Appartement en centre ville. Idéal pour les curistes, les familles et golfeurs » y présente le duplex et sa description complète.</p></div>
+      <div class="cell"><h3>En direct, ici</h3><p>Après votre séjour, votre avis pourra rejoindre cette page — c'est l'un des rôles de ce site : donner au meublé une vitrine à lui, au-delà des plateformes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">Questions fréquentes</span>
+    <h2>Avant de réserver</h2>
+    <div class="faq">
+      <details><summary>Comment réserver ?</summary><p>En direct auprès de Sébastien, par téléphone au 06 14 82 91 28, par SMS, par e-mail à sebastienschmitz888@gmail.com, ou via les plateformes Booking.com et Vrbo où le duplex est aussi annoncé.</p></details>
+      <details><summary>Quels sont les horaires d'arrivée et de départ ?</summary><p>Arrivée à partir de 15 h, départ avant 10 h (horaires publiés sur Booking.com).</p></details>
+      <details><summary>Le linge et le ménage sont-ils compris ?</summary><p>Oui : le tarif comprend le linge de lit, le linge de table et le ménage de fin de séjour — à l'exception de la cuisine, comme précisé dans la fiche officielle du meublé.</p></details>
+      <details><summary>Nous sommes deux : devons-nous payer pour 6 ?</summary><p>Non. Selon le nombre de personnes, vous avez accès à 1, 2 ou 3 chambres — le tarif s'ajuste à la configuration ouverte. Demandez votre prix à Sébastien.</p></details>
+      <details><summary>Les animaux sont-ils acceptés ?</summary><p>L'annonce Booking.com du duplex indique « animaux acceptés ». Confirmez-le simplement lors de votre demande, en précisant l'animal.</p></details>
+      <details><summary>Où se trouve exactement le meublé ?</summary><p>Au 45 rue de la Division Leclerc, 88800 Vittel — en plein centre-ville, tout près de l'église, avec toutes les commodités dans un rayon de 100 mètres et le parc thermal à pied.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">Contact</span>
+    <h2>Parlez directement à Sébastien</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="row"><div class="k">Téléphone &amp; SMS</div><a class="big" href="tel:+33614829128">06 14 82 91 28</a></div>
+        <div class="row"><div class="k">E-mail</div><a href="mailto:sebastienschmitz888@gmail.com" style="font-weight:600;color:var(--copper2)">sebastienschmitz888@gmail.com</a></div>
+        <div class="row"><div class="k">Adresse du meublé</div><p>45 rue de la Division Leclerc<br>88800 Vittel (Vosges)</p></div>
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-call" href="tel:+33614829128">Appeler</a>
+          <a class="btn btn-line" href="https://wa.me/33614829128" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <img src="assets/ambiance-parc.jpg" alt="Photo d'ambiance : le parc thermal de Vittel et son grand bâtiment historique" style="border-radius:14px;width:100%;height:250px;object-fit:cover">
+        <p style="margin-top:14px;color:var(--ink2);font-size:.95rem">Vittel, station thermale des Vosges célèbre pour son eau minérale : parc thermal, thermes, golfs, casino et hippodrome — et Contrexéville à une dizaine de minutes. <em>Photo d'ambiance du parc thermal.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wr">
+  <div class="wrap wr-box">
+    <span class="tag">Web Rénov — pour le propriétaire</span>
+    <h2>Sébastien, ce site peut être le vôtre</h2>
+    <p class="lead" style="margin:0 auto">Vous avez ouvert notre première maquette ; voici notre deuxième proposition : le site complet de votre meublé, avec vos vraies photos, vos textes officiels et la réservation en direct. Deux étapes, deux liens distincts — la création d'abord, l'abonnement ensuite, seulement si vous le souhaitez.</p>
+    <div class="wr-cards">
+      <div class="wr-card">
+        <div class="price">299,90 € <small>— création du site</small></div>
+        <p>Campagne standard Web Rénov : construction complète du site (design, textes, photos, référencement local Google, boutons d'appel et de réservation), mise en ligne et nom de domaine configuré.</p>
+        <a class="btn btn-call" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site</a>
+      </div>
+      <div class="wr-card">
+        <div class="price">59,90 €<small>/mois — abonnement</small></div>
+        <p>Hébergement, maintenance, mises à jour du site (tarifs, photos, saisons), sauvegardes et assistance. Sans engagement de durée, résiliable à tout moment.</p>
+        <a class="btn btn-dark" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Meublé Schmitz — Vittel</p>
+    <p>45 rue de la Division Leclerc, 88800 Vittel · 06 14 82 91 28 · sebastienschmitz888@gmail.com</p>
+    <p style="margin-top:10px">Site conçu par <b>Web Rénov par Clipia</b> — proposition n° 2, en attente de validation.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo en plein écran">
+  <button class="x" id="lbX" aria-label="Fermer">✕</button>
+  <button class="prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" src="assets/piece-de-vie.jpg" alt="">
+  <p id="lbCap"></p>
+  <button class="next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+var EQUIP = [
+ ["M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10","Jusqu'à 6 personnes"],
+ ["M4 5h16M4 12h16M4 19h16","Linge de lit & de table inclus"],
+ ["M12 3v3m0 12v3M5 8c2-2 5-3 7-3s5 1 7 3c-2 2-5 3-7 3s-5-1-7-3zm0 8c2 2 5 3 7 3s5-1 7-3","Wi-Fi gratuit"],
+ ["M7 4h10v4H7zM5 12h14v8H5z","Lave-vaisselle"],
+ ["M6 3h12v18H6zM10 7h4","Lave-linge privatif"],
+ ["M4 8h16v9H4zM8 8V5h8v3","Télévision"],
+ ["M12 21s-7-4.6-7-11a7 7 0 1114 0c0 6.4-7 11-7 11z","Baby-foot"],
+ ["M3 21h18M5 21V8l7-5 7 5v13","Terrasse / véranda"],
+ ["M9 21V5a2 2 0 012-2h2a2 2 0 012 2v16M3 21h18","Entrée privée"],
+ ["M4 12a8 8 0 0116 0 8 8 0 01-16 0z","Cour intérieure calme"],
+ ["M6 18a3 3 0 106 0c0-2 3-3 3-6a9 9 0 10-12 0c0 3 3 4 3 6z","Animaux acceptés*"],
+ ["M5 4h14M7 4v16M17 4v16","Douche à l'italienne"]
+];
+document.getElementById('equip').innerHTML = EQUIP.map(function(e){
+  return '<div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+e[0]+'"/></svg>'+e[1]+'</div>';
+}).join('');
+
+var CFG = {
+ "2":{t:"Pour 1 à 2 personnes",x:"Le format cure ou escapade à deux : une chambre ouverte, tout le duplex pour vous, et le tarif ajusté au nombre de chambres utilisées.",l:["1 chambre ouverte (principale)","Linge de lit et de table inclus","Ménage de fin de séjour inclus (hors cuisine)","Idéal cure de 3 semaines aux Thermes de Vittel"]},
+ "4":{t:"Pour 3 à 4 personnes",x:"Le format famille ou amis : deux chambres ouvertes, la pièce de vie pour se retrouver, le parc thermal comme terrain de jeu.",l:["2 chambres ouvertes","Linge de lit et de table inclus","Ménage de fin de séjour inclus (hors cuisine)","Parfait week-end golf ou cure accompagnée"]},
+ "6":{t:"Pour 5 à 6 personnes",x:"Le duplex au complet : trois grandes chambres, six couchages, la grande table pour six et le baby-foot pour les soirées.",l:["3 chambres ouvertes — capacité maximale","Linge de lit et de table inclus","Ménage de fin de séjour inclus (hors cuisine)","Idéal famille nombreuse ou groupe de golfeurs"]}
+};
+document.querySelectorAll('.seg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var c = CFG[b.getAttribute('data-cfg')];
+    document.getElementById('cfgTitle').textContent = c.t;
+    document.getElementById('cfgText').textContent = c.x;
+    document.getElementById('cfgList').innerHTML = c.l.map(function(i){return '<li>'+i+'</li>'}).join('');
+    document.getElementById('dPers').value = b.getAttribute('data-cfg');
+    buildMsg();
+  });
+});
+
+var PHOTOS = [
+ {s:"assets/piece-de-vie.jpg", c:"La pièce de vie — cuisine, table pour six, salon", t:"duplex"},
+ {s:"assets/salon.jpg", c:"Le salon, vue vers la cuisine et l'église", t:"duplex"},
+ {s:"assets/chambre-principale.jpg", c:"La chambre principale", t:"duplex"},
+ {s:"assets/chambre-douche.jpg", c:"La chambre avec coin douche et bureau", t:"duplex"},
+ {s:"assets/chambre-familiale.jpg", c:"La chambre familiale et son baby-foot", t:"duplex"},
+ {s:"assets/salle-de-bain.jpg", c:"La salle de bain — double vasque, baignoire et douche", t:"duplex"},
+ {s:"assets/veranda.jpg", c:"La véranda — vue sur la cour et l'église de Vittel", t:"duplex"},
+ {s:"assets/ambiance-pavillon.jpg", c:"La galerie thermale, dans le parc de Vittel", t:"ambiance"},
+ {s:"assets/ambiance-roseraie.jpg", c:"La roseraie du parc thermal de Vittel", t:"ambiance"},
+ {s:"assets/ambiance-parc.jpg", c:"Le parc thermal de Vittel en automne", t:"ambiance"}
+];
+var gal = document.getElementById('gal'), current = [];
+function renderGal(f){
+  current = PHOTOS.filter(function(p){return f==='all'||p.t===f});
+  gal.innerHTML = current.map(function(p,i){
+    return '<figure data-i="'+i+'"><img src="'+p.s+'" alt="'+p.c+'" loading="lazy">'+(p.t==='ambiance'?'<span class="amb">Ambiance Vittel</span>':'')+'<figcaption>'+p.c+'</figcaption></figure>';
+  }).join('');
+  gal.querySelectorAll('figure').forEach(function(fig){
+    fig.addEventListener('click',function(){ openLb(parseInt(fig.getAttribute('data-i'),10)); });
+  });
+}
+renderGal('all');
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); renderGal(b.getAttribute('data-f'));
+  });
+});
+var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), idx=0;
+function openLb(i){ idx=i; showLb(); lb.classList.add('open'); }
+function showLb(){ lbImg.src=current[idx].s; lbImg.alt=current[idx].c; lbCap.textContent=current[idx].c+(current[idx].t==='ambiance'?' — photo d\u2019ambiance':''); }
+document.getElementById('lbX').addEventListener('click',function(){lb.classList.remove('open')});
+document.getElementById('lbPrev').addEventListener('click',function(){idx=(idx-1+current.length)%current.length;showLb()});
+document.getElementById('lbNext').addEventListener('click',function(){idx=(idx+1)%current.length;showLb()});
+lb.addEventListener('click',function(e){ if(e.target===lb) lb.classList.remove('open'); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+
+var dIn=document.getElementById('dIn'), dOut=document.getElementById('dOut'), dPers=document.getElementById('dPers'), dName=document.getElementById('dName');
+function fmt(d){ if(!d) return '…'; var p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function buildMsg(){
+  var n = dName.value.trim();
+  var msg = "Bonjour Sébastien,\nJe souhaite réserver votre duplex à Vittel du "+fmt(dIn.value)+" au "+fmt(dOut.value)+", pour "+dPers.value+" personne(s). Est-il disponible, et à quel tarif ?\nMerci d'avance"+(n ? ",\n"+n : "")+" — message envoyé depuis votre site.";
+  document.getElementById('msgOut').textContent = msg;
+  document.getElementById('smsBtn').href = "sms:+33614829128?&body="+encodeURIComponent(msg);
+  document.getElementById('mailBtn').href = "mailto:sebastienschmitz888@gmail.com?subject="+encodeURIComponent("Demande de disponibilité — Meublé Schmitz, Vittel")+"&body="+encodeURIComponent(msg);
+  return msg;
+}
+[dIn,dOut,dPers,dName].forEach(function(el){ el.addEventListener('input',buildMsg); el.addEventListener('change',buildMsg); });
+buildMsg();
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var t = buildMsg();
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ document.getElementById('copyOk').style.display='block'; }); }
+});
+</script>
+</body>
+</html>
