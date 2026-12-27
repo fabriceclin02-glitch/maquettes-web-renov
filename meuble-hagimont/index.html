@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Meublé Hagimont à Contrexéville (Vosges) — meublé de tourisme pour vos cures thermales, week-ends et vacances, à deux pas du parc thermal, de la Galerie thermale et des Lacs de la Folie. Réservation directe : 06 87 54 63 63." />
+<link rel="icon" href="data:," />
+<title>Meublé Hagimont — Contrexéville · Location meublée cure &amp; vacances dans les Vosges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, a.btn, a.chip { min-height: 2.25rem; }
+  :root{
+    --ink:#132f2b; --ink-2:#2c4741; --paper:#f2f6f3; --paper-2:#e6efe9;
+    --eau:#0e7569; --eau-2:#0a5a51; --mosaic:#2b6ca8; --gold:#c19a3f;
+    --line:rgba(19,47,43,.15); --card:#fdfefd;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", "Segoe UI", system-ui, sans-serif;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(19,47,43,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e3efe9; --ink-2:#c2d6cd; --paper:#101c1a; --paper-2:#182825;
+      --eau:#3cb3a2; --eau-2:#5cc4b4; --mosaic:#7aa8d4; --gold:#d9b45f;
+      --line:rgba(227,239,233,.16); --card:#182723;
+      --shadow:0 18px 50px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.65; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  img{max-width:100%; display:block}
+  a{color:var(--eau-2)}
+  @media (prefers-color-scheme: dark){ a{color:var(--eau)} }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.08; margin:0}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  .kicker{font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--eau); font-weight:600; margin:0 0 .7rem}
+  .lead{font-size:1.13rem; color:var(--ink-2)}
+  section{padding:84px 0}
+  .sec-head{max-width:740px; margin-bottom:38px}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3rem)}
+  .sec-head p{margin:.8rem 0 0}
+
+  header.site{position:sticky; top:0; z-index:60; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:18px; padding:10px 0; position:relative}
+  .brand{font-family:var(--serif); font-size:1.3rem; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.05; margin-right:auto}
+  .brand small{display:block; font-family:var(--sans); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--eau); font-weight:500}
+  nav.links{display:flex; gap:4px; flex-wrap:wrap}
+  nav.links a{color:var(--ink); text-decoration:none; font-size:.95rem; padding:8px 10px; border-radius:99px; display:inline-flex; align-items:center}
+  nav.links a:hover{background:var(--paper-2)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:99px; padding:.72rem 1.35rem;
+    font-family:var(--sans); font-weight:600; font-size:1rem; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease; text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn-eau{background:var(--eau); color:#fff}
+  .btn-eau:hover{background:var(--eau-2)}
+  .btn-ghost{border-color:var(--ink); color:var(--ink); background:transparent}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper)}
+  .btn-light{background:#fff; color:#132f2b}
+  .btn-outline-light{border-color:rgba(255,255,255,.85); color:#fff; background:transparent}
+  .burger{display:none; background:none; border:1px solid var(--line); border-radius:10px; width:44px; height:44px; font-size:1.3rem; color:var(--ink); cursor:pointer}
+  @media (max-width:940px){
+    nav.links{display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 20px 16px; flex-direction:column; align-items:stretch}
+    nav.links.open{display:flex}
+    nav.links a{padding:12px 10px; border-bottom:1px solid var(--line)}
+    .burger{display:block}
+    .nav .btn-call{display:none}
+  }
+
+  .hero{position:relative; min-height:92svh; display:flex; align-items:flex-end; color:#fff; overflow:hidden}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,30,27,.22) 0%, rgba(8,30,27,.04) 38%, rgba(8,30,27,.82) 100%)}
+  .hero-in{position:relative; z-index:2; padding:120px 0 54px; width:100%}
+  .hero .kicker{color:#a9e3d6}
+  .hero h1{font-size:clamp(2.8rem,7.2vw,5.1rem); max-width:16ch; text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero h1 em{font-style:italic; color:#bfe6da}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem); max-width:58ch; margin:1.1rem 0 1.6rem; color:rgba(255,255,255,.95)}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:26px}
+  .chip{display:inline-flex; align-items:center; gap:.4rem; padding:.42rem .9rem; border-radius:99px; font-size:.88rem; font-weight:500;
+    background:rgba(10,32,28,.55); border:1px solid rgba(255,255,255,.35); color:#fff; backdrop-filter:blur(6px)}
+  .hero-note{margin-top:14px; font-size:.9rem; color:rgba(255,255,255,.88)}
+
+  .band{background:var(--ink); color:var(--paper)}
+  @media (prefers-color-scheme: dark){ .band{background:#0a1513} }
+  .band .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-top:34px; padding-bottom:34px}
+  .stat b{font-family:var(--serif); font-size:clamp(1.9rem,4vw,2.7rem); display:block; line-height:1; color:#a9e3d6}
+  .stat span{font-size:.92rem; opacity:.88}
+  @media (max-width:760px){ .band .wrap{grid-template-columns:1fr 1fr} }
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center}
+  @media (max-width:880px){ .split{grid-template-columns:1fr} }
+  .photo{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+  .photo img{width:100%; height:100%; object-fit:cover}
+  figure{margin:0}
+  figcaption{font-size:.85rem; color:var(--ink-2); opacity:.85; margin-top:.5rem}
+  .duo{display:grid; grid-template-columns:1.25fr 1fr; gap:20px}
+  .duo .photo.tall img{aspect-ratio:4/4.4}
+  .duo .stack{display:grid; gap:20px}
+  .duo .stack img{aspect-ratio:4/2.55}
+  @media (max-width:760px){ .duo{grid-template-columns:1fr} .duo .photo.tall img{aspect-ratio:4/3} }
+
+  .steps{display:grid; gap:14px; margin-top:26px}
+  .step{display:flex; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .step .n{font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--eau); line-height:1; min-width:2.2rem}
+  .step h3{font-size:1.25rem; margin-bottom:.2rem}
+  .step p{margin:0; font-size:.98rem; color:var(--ink-2)}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:900px){ .cards{grid-template-columns:1fr 1fr} }
+  @media (max-width:600px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .card h3{font-size:1.45rem; margin-bottom:.45rem}
+  .card p{margin:0; color:var(--ink-2); font-size:.99rem}
+  .card .tag{display:inline-block; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--mosaic); margin-bottom:.6rem}
+  .card .ic{font-size:1.7rem; display:block; margin-bottom:.5rem}
+
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px}
+  .filters button{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:.5rem 1.1rem; font-family:var(--sans); font-weight:500; font-size:.95rem; cursor:pointer; min-height:2.5rem}
+  .filters button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .gal{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .gal{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .gal{grid-template-columns:1fr} }
+  .gal figure{border-radius:var(--radius); overflow:hidden; position:relative; cursor:zoom-in; background:var(--paper-2)}
+  .gal img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .5s ease}
+  .gal figure:hover img{transform:scale(1.04)}
+  .gal figcaption{position:absolute; left:0; right:0; bottom:0; margin:0; padding:2rem .95rem .8rem; color:#fff; font-size:.9rem; opacity:1;
+    background:linear-gradient(180deg, transparent, rgba(9,28,25,.85))}
+  .gal figcaption b{display:block; font-family:var(--serif); font-size:1.08rem}
+  .gal [hidden]{display:none}
+
+  dialog#lightbox{border:none; padding:0; background:transparent; max-width:min(94vw,1000px); width:100%}
+  dialog#lightbox::backdrop{background:rgba(7,20,17,.9)}
+  dialog#lightbox img{width:100%; border-radius:14px; max-height:78svh; object-fit:contain; background:#000}
+  dialog#lightbox p{color:#fff; text-align:center; margin:.8rem 0 0; font-size:.98rem}
+  .lb-close{position:absolute; top:10px; right:10px; width:44px; height:44px; border-radius:99px; border:none; background:rgba(0,0,0,.6); color:#fff; font-size:1.3rem; cursor:pointer}
+
+  .dark-sec{background:linear-gradient(160deg, #0d2b27, #11453d); color:#eaf4f0}
+  .dark-sec .lead, .dark-sec p{color:#cfe4dc}
+  .dark-sec .kicker{color:#a9e3d6}
+  .dark-sec figcaption{color:#bcd6cd}
+
+  .tarif{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+  .tarif table{width:100%; border-collapse:collapse; margin-top:14px; font-size:.99rem}
+  .tarif th,.tarif td{text-align:left; padding:.65rem .4rem; border-bottom:1px solid var(--line)}
+  .tarif th{font-family:var(--serif); font-size:1.15rem}
+  .tarif td:last-child,.tarif th:last-child{text-align:right; white-space:nowrap; font-weight:600}
+
+  .infos{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:700px){ .infos{grid-template-columns:1fr} }
+  .info{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+  .info h3{font-size:1.3rem; margin-bottom:.3rem}
+  .info p{margin:0; color:var(--ink-2); font-size:.98rem}
+  details{border:1px solid var(--line); border-radius:14px; background:var(--card); margin-bottom:12px; overflow:hidden}
+  summary{cursor:pointer; padding:18px 22px; font-weight:600; font-size:1.05rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:3.2rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-family:var(--serif); font-size:1.6rem; color:var(--eau)}
+  details[open ] summary::after{content:"–"}
+  details .body{padding:0 22px 20px; color:var(--ink-2)}
+
+  .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:44px}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr} }
+  .big-tel{font-family:var(--serif); font-size:clamp(2rem,5vw,3rem); color:var(--ink); text-decoration:none; display:inline-block; line-height:1.1}
+  .big-tel:hover{color:var(--eau)}
+  .contact-lines p{margin:.35rem 0}
+  .sources{font-size:.88rem; color:var(--ink-2); opacity:.85; border-top:1px solid var(--line); padding-top:18px; margin-top:34px}
+  .sources a{color:inherit; text-decoration:underline}
+
+  .offer{background:linear-gradient(150deg, #0b2420 0%, #11453d 55%, #1a6a5c 100%); color:#fff; border-radius:26px; padding:clamp(28px,5vw,54px); position:relative; overflow:hidden}
+  .offer h2{font-size:clamp(1.9rem,4.5vw,2.9rem); max-width:22ch}
+  .offer p{color:rgba(255,255,255,.88); max-width:62ch}
+  .offer .kicker{color:#a9e3d6}
+  .offer-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px}
+  @media (max-width:700px){ .offer-grid{grid-template-columns:1fr} }
+  .offer-card{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.22); border-radius:18px; padding:24px}
+  .offer-card .price{font-family:var(--serif); font-size:2.3rem; line-height:1; margin:.3rem 0 .5rem}
+  .offer-card .price small{font-size:1rem; font-family:var(--sans)}
+  .offer-card p{font-size:.95rem; margin:0 0 1.1rem}
+  .offer-card .btn{width:100%}
+  .offer .fine{font-size:.85rem; color:rgba(255,255,255,.68); margin-top:20px}
+  footer.site{padding:34px 0 110px; text-align:center; color:var(--ink-2); font-size:.92rem}
+  footer.site .sig{font-family:var(--serif); font-size:1.15rem; color:var(--ink)}
+
+  .callbar{position:fixed; left:12px; right:12px; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:70; display:none; gap:10px}
+  .callbar a{flex:1; box-shadow:var(--shadow); white-space:nowrap; font-size:.95rem; padding:.72rem .6rem}
+  @media (max-width:760px){ .callbar{display:flex} .hero-in{padding-bottom:160px} .hero{min-height:100svh} }
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Meublé Hagimont<small>Contrexéville · Vosges · Station thermale</small></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="links" id="menu" aria-label="Navigation principale">
+      <a href="#meuble">Le meublé</a>
+      <a href="#cure">Séjour cure</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contrexeville">Contrexéville</a>
+      <a href="#tarifs">Tarifs &amp; réservation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-eau btn-call" href="tel:+33687546363">☎ 06 87 54 63 63</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <img class="bg" src="assets/hero-galerie.jpg" alt="La Galerie thermale et le Pavillon des Sources de Contrexéville, leurs colonnes à mosaïques bleues et leurs parterres fleuris" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="kicker">Contrexéville · Vosges · Grand Est</p>
+      <h1>Votre pied-à-terre <em>au cœur de la cure</em></h1>
+      <p class="sub">Le Meublé Hagimont vous accueille à Contrexéville, la station thermale des Vosges célèbre pour son eau et son art de vivre. Un meublé de tourisme loué en direct, pensé pour vos trois semaines de cure comme pour vos week-ends et vos vacances.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="tel:+33687546363">Réserver en direct — 06 87 54 63 63</a>
+        <a class="btn btn-outline-light" href="#galerie">Découvrir en photos</a>
+      </div>
+      <div class="chips">
+        <span class="chip">🏡 Meublé de tourisme</span>
+        <span class="chip">💧 Cure thermale · 3 semaines</span>
+        <span class="chip">📞 Réservation directe, sans plateforme</span>
+        <span class="chip">🌲 Vosges · Nature &amp; lacs</span>
+      </div>
+      <p class="hero-note">Contrexéville (88140) — Galerie thermale et Pavillon des Sources, le décor de vos matins de cure.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="band" role="region" aria-label="Contrexéville en chiffres">
+    <div class="wrap">
+      <div class="stat"><b>18 jours</b><span>de soins : le format de la cure thermale conventionnée</span></div>
+      <div class="stat"><b>4 ha</b><span>de parc thermal, au cœur de la station</span></div>
+      <div class="stat"><b>2 lacs</b><span>les Lacs de la Folie, pour vos après-midis au vert</span></div>
+      <div class="stat"><b>4 km</b><span>seulement séparent Contrexéville de Vittel, sa voisine thermale</span></div>
+    </div>
+  </div>
+
+  <!-- LE MEUBLÉ -->
+  <section id="meuble">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Le meublé</p>
+        <h2>Comme chez vous, le temps d'une cure ou d'un séjour</h2>
+        <p class="lead">Un meublé de tourisme, c'est la liberté d'un vrai logement : vous cuisinez à votre rythme — précieux quand la cure s'accompagne d'une attention à l'assiette —, vous vous reposez entre les soins, vous vivez Contrexéville de l'intérieur, plutôt que de la traverser.</p>
+      </div>
+      <div class="duo reveal">
+        <figure class="photo tall">
+          <img src="assets/salon-ambiance.webp" alt="Pièce de vie lumineuse d'un appartement meublé : canapé clair, coin repas en bois, grandes fenêtres (photo d'ambiance)" loading="lazy" />
+          <figcaption>Photo d'ambiance — l'esprit d'une pièce de vie de meublé : lumineuse, calme, prête à vivre.</figcaption>
+        </figure>
+        <div class="stack">
+          <figure class="photo">
+            <img src="assets/cuisine-ambiance.jpg" alt="Cuisine équipée moderne d'un appartement meublé, plan de travail bois et coin repas (photo d'ambiance)" loading="lazy" />
+            <figcaption>Photo d'ambiance — une vraie cuisine pour vos repas de cure, en toute autonomie.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/chambre-ambiance.jpg" alt="Chambre apaisante d'un hébergement thermal, grand lit fait, linge et serviettes pliés (photo d'ambiance)" loading="lazy" />
+            <figcaption>Photo d'ambiance — le repos, l'autre moitié de la cure.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="cards" style="margin-top:54px">
+        <article class="card reveal"><span class="ic" aria-hidden="true">🛋️</span><span class="tag">Espace de vie</span><h3>Pièce de vie &amp; coin repas</h3><p>Le cœur du meublé : un espace pour se détendre après les soins, lire, recevoir, prendre vos repas tranquillement — votre rythme, pas celui d'un hôtel.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true">🍳</span><span class="tag">Autonomie</span><h3>Cuisine équipée</h3><p>Cuisiner soi-même, c'est la force du meublé en cure : petits déjeuners avant les soins du matin, repas légers et équilibrés, courses au marché de la station.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true">🛏️</span><span class="tag">Repos</span><h3>Chambre &amp; salle d'eau</h3><p>Un vrai couchage et une salle d'eau rien qu'à vous : la cure fatigue autant qu'elle ressource, le logement doit être un lieu de récupération.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true">📅</span><span class="tag">Formats</span><h3>Cure, week-end, vacances</h3><p>Trois semaines de cure conventionnée, mini-séjour bien-être, week-end au vert ou vacances en famille dans les Vosges : le meublé s'adapte à votre projet.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true">🤝</span><span class="tag">Direct propriétaire</span><h3>Sans intermédiaire</h3><p>Vous réservez en direct, par téléphone : pas de frais de plateforme, un interlocuteur unique, et des conseils de quelqu'un qui connaît la station.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true">💶</span><span class="tag">Budget maîtrisé</span><h3>Le bon calcul sur 3 semaines</h3><p>Sur la durée d'une cure, un meublé loué en direct coûte bien moins cher qu'un hôtel — et vous gardez la main sur vos repas. Tarif confirmé à l'appel, sans surprise.</p></article>
+      </div>
+      <p style="margin-top:22px; font-size:.93rem; color:var(--ink-2)">Les photos d'intérieur de cette page sont des photos d'ambiance : elles illustrent le type de confort d'un meublé de cure. Pour le détail exact du logement — agencement, équipements, disponibilité — un appel suffit : <a href="tel:+33687546363"><strong>06 87 54 63 63</strong></a>.</p>
+    </div>
+  </section>
+
+  <!-- SÉJOUR CURE -->
+  <section id="cure" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="kicker">Séjour cure · Le parcours simple</p>
+          <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Votre cure à Contrexéville, en 3 temps</h2>
+          <p class="lead" style="margin-top:.8rem">Contrexéville accueille les curistes depuis le XVIII<sup>e</sup> siècle. Son eau, riche en minéraux, est réputée pour les cures « saveur minceur » et le confort urinaire et métabolique. Voici comment organiser votre séjour, sans stress.</p>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><h3>Réservez votre cure aux Thermes</h3><p>Cure conventionnée de 18 jours de soins, ou mini-cure santé de 6 jours : les Thermes de Contrexéville se réservent au <strong>03 29 08 03 24</strong>. Pensez aussi aux visites médicales obligatoires avant le début des soins.</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>Réservez votre meublé en direct</h3><p>Appelez le Meublé Hagimont au <strong>06 87 54 63 63</strong> dès que vos dates de cure sont calées — en saison thermale, les meublés partent tôt. Dates, durée, tarif : tout se confirme à l'appel.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>Vivez vos trois semaines</h3><p>Soins le matin, sieste, promenade sous la Galerie thermale, tour des Lacs de la Folie, marché, casino ou cinéma le soir : la station se vit à pied et en douceur.</p></div></div>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/parc-thermal.jpg" alt="Le Pavillon des Sources de Contrexéville vu depuis le parc thermal et son mini-golf, sous un ciel bleu" loading="lazy" />
+          <figcaption>Le parc thermal de Contrexéville et le Pavillon des Sources — photo réelle de la station.</figcaption>
+        </figure>
+      </div>
+
+      <div class="infos" style="margin-top:48px">
+        <div class="info reveal"><h3>💧 Les soins &amp; le SPA</h3><p>Pendant votre cure, les Thermes proposent aussi un espace thermoludique : piscine, sauna, hammam, bains bouillonnants extérieurs et salles de relaxation — l'accès SPA peut se réserver à la demi-journée ou en illimité sur les 3 semaines.</p></div>
+        <div class="info reveal"><h3>🥗 L'assiette « saveur minceur »</h3><p>Contrexéville est la station de la gastronomie « saveur minceur » : en meublé, vous prolongez l'équilibre à la maison, avec les commerces et le marché de la station pour vos courses.</p></div>
+        <div class="info reveal"><h3>🚶 Tout à pied, ou presque</h3><p>Parc thermal, galerie, commerces, restaurants, pharmacies, gare, casino, cinéma : le centre de Contrexéville se parcourt à pied — l'idéal quand on vient pour se remettre en forme.</p></div>
+        <div class="info reveal"><h3>🧾 Taxe de séjour</h3><p>Comme partout, une taxe de séjour s'applique par nuit et par personne ; pour les meublés de tourisme, elle se règle directement avec le propriétaire. Son montant dépend du classement du logement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Galerie photos</p>
+        <h2>Contrexéville, le meublé, les Vosges</h2>
+        <p>Les photos de Contrexéville et des Vosges sont réelles. Les intérieurs sont signalés « photo d'ambiance ». Cliquez sur une image pour l'agrandir.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer la galerie">
+        <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+        <button type="button" data-filter="station" aria-pressed="false">La station thermale</button>
+        <button type="button" data-filter="ambiance" aria-pressed="false">Ambiances du meublé</button>
+        <button type="button" data-filter="nature" aria-pressed="false">Nature &amp; Vosges</button>
+      </div>
+      <div class="gal" id="gal">
+        <figure data-cat="station" tabindex="0"><img src="assets/hero-galerie.jpg" alt="Galerie thermale et Pavillon des Sources de Contrexéville" loading="lazy" /><figcaption><b>La Galerie thermale</b>La colonnade aux mosaïques bleues et le Pavillon des Sources, emblèmes de Contrexéville.</figcaption></figure>
+        <figure data-cat="station" tabindex="0"><img src="assets/thermes-pavillon.jpg" alt="Le Pavillon des Sources et le kiosque à musique du parc thermal de Contrexéville" loading="lazy" /><figcaption><b>Pavillon des Sources &amp; kiosque</b>Le rendez-vous des curistes, au cœur du parc thermal.</figcaption></figure>
+        <figure data-cat="station" tabindex="0"><img src="assets/parc-thermal.jpg" alt="Le parc thermal de Contrexéville et son mini-golf devant les Thermes" loading="lazy" /><figcaption><b>Le parc thermal</b>Promenades, mini-golf et bancs à l'ombre, entre les soins.</figcaption></figure>
+        <figure data-cat="ambiance" tabindex="0"><img src="assets/salon-ambiance.webp" alt="Pièce de vie lumineuse d'un meublé (photo d'ambiance)" loading="lazy" /><figcaption><b>La pièce de vie</b>Photo d'ambiance — l'esprit cosy et lumineux d'un meublé de séjour.</figcaption></figure>
+        <figure data-cat="ambiance" tabindex="0"><img src="assets/cuisine-ambiance.jpg" alt="Cuisine équipée d'un meublé (photo d'ambiance)" loading="lazy" /><figcaption><b>La cuisine</b>Photo d'ambiance — cuisiner léger, à votre rythme de cure.</figcaption></figure>
+        <figure data-cat="ambiance" tabindex="0"><img src="assets/chambre-ambiance.jpg" alt="Chambre d'un hébergement thermal (photo d'ambiance)" loading="lazy" /><figcaption><b>La chambre</b>Photo d'ambiance — le calme et le repos entre deux journées de soins.</figcaption></figure>
+        <figure data-cat="nature" tabindex="0"><img src="assets/lacs-folie.jpg" alt="Les Lacs de la Folie à Contrexéville, leurs pédalos et leurs berges arborées" loading="lazy" /><figcaption><b>Les Lacs de la Folie</b>Baignade, pédalos et promenade au bord de l'eau, à Contrexéville.</figcaption></figure>
+        <figure data-cat="nature" tabindex="0"><img src="assets/vosges-nature.jpg" alt="Panorama des Vosges : crêtes boisées de sapins sous un ciel d'été" loading="lazy" /><figcaption><b>Les Vosges autour</b>Forêts de sapins et crêtes à perte de vue, pour vos jours sans soins.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lightbox" aria-label="Photo agrandie">
+    <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCap"></p>
+  </dialog>
+
+  <!-- CONTREXÉVILLE -->
+  <section id="contrexeville" class="dark-sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">À découvrir sur place</p>
+        <h2>Contrexéville, bien plus qu'une cure</h2>
+        <p>Une station à taille humaine, un parc magnifique, des lacs, et les Vosges tout autour : vos journées libres sont aussi remplies que vos matinées de soins.</p>
+      </div>
+      <div class="split">
+        <figure class="photo reveal">
+          <img src="assets/lacs-folie.jpg" alt="Panorama des Lacs de la Folie à Contrexéville, eau calme et pédalos" loading="lazy" />
+          <figcaption>Les Lacs de la Folie — photo réelle, Contrex Tourisme (© J. Baudoin).</figcaption>
+        </figure>
+        <div class="reveal">
+          <div class="steps" style="margin-top:0">
+            <div class="step" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18)"><span class="n">✦</span><div><h3>La Galerie thermale &amp; le Pavillon des Sources</h3><p style="color:#cfe4dc">Flâner sous la colonnade, boire l'eau à la source, écouter un concert au kiosque : le rituel quotidien des curistes depuis la Belle Époque.</p></div></div>
+            <div class="step" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18)"><span class="n">✦</span><div><h3>Les Lacs de la Folie</h3><p style="color:#cfe4dc">Le plan d'eau de la station : baignade et plage en été, pédalos, promenade ombragée tout autour — le bol d'air des après-midis.</p></div></div>
+            <div class="step" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18)"><span class="n">✦</span><div><h3>Casino, cinéma &amp; centre-ville</h3><p style="color:#cfe4dc">Le casino de Contrexéville, le cinéma, les restaurants et les commerces animent la station en soirée, à quelques minutes à pied du parc.</p></div></div>
+            <div class="step" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18)"><span class="n">✦</span><div><h3>Vittel &amp; les Vosges</h3><p style="color:#cfe4dc">À 4 km, Vittel et son parc thermal ; plus loin, les forêts, les crêtes et les lacs des Vosges pour vos excursions des jours de repos.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS & RÉSERVATION -->
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Tarifs &amp; réservation</p>
+        <h2>Un tarif clair, confirmé en direct</h2>
+        <p class="lead">Le Meublé Hagimont se loue en direct : le tarif dépend de la durée et de la saison, et il vous est confirmé lors de l'appel — sans frais de plateforme ni intermédiaire.</p>
+      </div>
+      <div class="split" style="align-items:start">
+        <div class="tarif reveal">
+          <h3 style="font-size:1.6rem">Repères de prix à Contrexéville</h3>
+          <p style="color:var(--ink-2); font-size:.97rem">À titre de repère, voici ce qu'affichaient des meublés partenaires des Thermes dans leur livret hébergements 2024 — pour situer le budget d'un séjour dans la station :</p>
+          <table>
+            <tr><th>Durée</th><th>Repères station (2024)</th></tr>
+            <tr><td>1 nuit</td><td>dès 69,90 €</td></tr>
+            <tr><td>6 ou 7 nuits</td><td>280 € à 300 €</td></tr>
+            <tr><td>13 ou 14 nuits</td><td>520 € à 570 €</td></tr>
+            <tr><td>20 ou 21 nuits (cure)</td><td>680 € à 770 €</td></tr>
+          </table>
+          <p style="color:var(--ink-2); font-size:.9rem; margin-top:14px">Repères issus du livret « Nos hébergements partenaires 2024 » des Thermes de Contrexéville (meublés partenaires, hors taxe de séjour). Le tarif du Meublé Hagimont vous est donné en direct au <a href="tel:+33687546363"><strong>06 87 54 63 63</strong></a>.</p>
+        </div>
+        <div class="reveal">
+          <h3 style="font-size:1.8rem; margin-bottom:.6rem">Comment réserver ?</h3>
+          <div class="steps" style="margin-top:14px">
+            <div class="step"><span class="n">1</span><div><h3>Appelez</h3><p>Un seul numéro : <a href="tel:+33687546363"><strong>06 87 54 63 63</strong></a>. Dites vos dates — de cure, de week-end ou de vacances.</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>Confirmez</h3><p>Disponibilité, tarif du séjour et modalités d'arrivée : tout est réglé ensemble, simplement, avec votre hôte.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>Profitez</h3><p>Il ne reste qu'à poser vos valises et à entrer dans le rythme doux de la station thermale.</p></div></div>
+          </div>
+          <div class="hero-cta" style="margin-top:22px">
+            <a class="btn btn-eau" href="tel:+33687546363">☎ Appeler le 06 87 54 63 63</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.8rem; margin:52px 0 18px">Questions fréquentes</h3>
+      <details><summary>Peut-on louer pour une cure complète de 3 semaines ?</summary><div class="body">Oui, c'est le format le plus courant à Contrexéville : la cure conventionnée compte 18 jours de soins, soit un séjour d'environ 3 semaines. Réservez votre meublé dès que vos dates de cure sont confirmées aux Thermes (03 29 08 03 24) — en saison, la demande est forte.</div></details>
+      <details><summary>Les courts séjours sont-ils possibles ?</summary><div class="body">Oui : week-ends, mini-cures de 6 jours et vacances dans les Vosges sont aussi les bienvenus. La disponibilité se vérifie simplement par téléphone au 06 87 54 63 63.</div></details>
+      <details><summary>Pourquoi réserver en direct plutôt que sur une plateforme ?</summary><div class="body">Parce que vous parlez directement à votre hôte : pas de frais de service de plateforme, des réponses précises sur le logement et la station, et un tarif confirmé sans intermédiaire.</div></details>
+      <details><summary>Que faire sur place en dehors des soins ?</summary><div class="body">Le parc thermal et sa galerie, les Lacs de la Folie (baignade, pédalos, promenade), le casino, le cinéma, le marché — et, à 4 km, Vittel ; plus loin, les forêts et les crêtes des Vosges pour vos jours de repos.</div></details>
+      <details><summary>Comment connaître le tarif exact de mon séjour ?</summary><div class="body">Le tarif dépend de la durée, de la saison et du nombre de personnes : il vous est confirmé en direct lors de l'appel au 06 87 54 63 63, avant tout engagement. La taxe de séjour, réglée au propriétaire, s'ajoute selon le tarif en vigueur dans la commune.</div></details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="kicker">Contact &amp; réservation</p>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.7rem); margin-bottom:14px">Un coup de fil, et votre séjour commence</h2>
+          <a class="big-tel" href="tel:+33687546363">06 87 54 63 63</a>
+          <div class="contact-lines">
+            <p>🏡 <strong>Meublé Hagimont</strong> — meublé de tourisme</p>
+            <p>📍 <strong>88140 Contrexéville</strong>, Vosges, Grand Est — station thermale, à 4 km de Vittel</p>
+            <p>💧 Cure : Thermes de Contrexéville, <a href="tel:+33329080324">03 29 08 03 24</a></p>
+          </div>
+          <div class="hero-cta" style="margin-top:22px">
+            <a class="btn btn-eau" href="tel:+33687546363">☎ Appeler maintenant</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Contrex%C3%A9ville+88140+parc+thermal" target="_blank" rel="noopener">🗺️ Voir Contrexéville sur la carte</a>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/thermes-pavillon.jpg" alt="Le Pavillon des Sources et le kiosque à musique de Contrexéville sous un ciel bleu" loading="lazy" />
+          <figcaption>Le Pavillon des Sources et le kiosque à musique, au cœur du parc thermal de Contrexéville.</figcaption>
+        </figure>
+      </div>
+
+      <p class="sources">Sources des informations de cette page : Thermes de Contrexéville — livret « Nos hébergements partenaires 2024 » et bulletin de réservation des cures 2024 (<a href="https://www.thermes-contrexeville.fr/contenu/uploads/2023/12/Livret-hebergements-2024.pdf" target="_blank" rel="noopener">thermes-contrexeville.fr</a>) ; Contrex Tourisme (<a href="https://www.contrextourisme.com/experiences-a-vivre/flaner-sous-la-galerie-thermale/" target="_blank" rel="noopener">contrextourisme.com</a>). Photos de Contrexéville : vues réelles de la station (Galerie thermale et Lacs de la Folie © J. Baudoin / Contrex Tourisme) ; les photos signalées « d'ambiance » illustrent l'intérieur type d'un meublé de séjour et ne sont pas des photos du logement.</p>
+    </div>
+  </section>
+
+  <!-- WEB RÉNOV OFFER -->
+  <section id="web-renov" style="padding-top:20px">
+    <div class="wrap">
+      <div class="offer reveal">
+        <p class="kicker">Pour le Meublé Hagimont</p>
+        <h2>Ce site peut devenir le vôtre — pour de vrai, en ligne, à votre nom</h2>
+        <p>Vous regardez la <strong>version 2</strong> de votre nouveau site : le meublé, le séjour cure en 3 temps, la galerie photos, Contrexéville à découvrir, les tarifs repères et la réservation directe par téléphone — tout y est, prêt à recevoir vos curistes et vos vacanciers. Deux étapes suffisent pour le mettre en ligne définitivement.</p>
+        <div class="offer-grid">
+          <div class="offer-card">
+            <span style="letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; font-weight:600; color:#a9e3d6">Étape 1 · Création du site</span>
+            <div class="price">299,90 € <small>paiement unique</small></div>
+            <p>Mise en ligne du site, vos textes et vos photos, réglages et finitions par Web Rénov.</p>
+            <a class="btn btn-light" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+          </div>
+          <div class="offer-card">
+            <span style="letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; font-weight:600; color:#a9e3d6">Étape 2 · Abonnement</span>
+            <div class="price">59,90 €<small> / mois</small></div>
+            <p>Hébergement, nom de domaine, mises à jour de vos disponibilités et tarifs, assistance.</p>
+            <a class="btn btn-light" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+          </div>
+        </div>
+        <p class="fine">Paiement sécurisé par Stripe. Les deux étapes sont indépendantes : vous pouvez commander la création dès aujourd'hui et activer l'abonnement ensuite. Une question ? Web Rénov par Clipia — 07 51 88 06 50. TVA non applicable, art. 293 B du CGI.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="sig">Meublé Hagimont — 88140 Contrexéville · 06 87 54 63 63</p>
+    <p>Site réalisé par <strong>Web Rénov par Clipia</strong> · Location meublée pour cures thermales, week-ends et vacances dans les Vosges.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-eau" href="tel:+33687546363">☎ Appeler</a>
+  <a class="btn btn-ghost" style="background:var(--paper)" href="#tarifs">Tarifs &amp; réservation</a>
+</div>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }});
+
+  var btns=document.querySelectorAll('.filters button');
+  var figs=document.querySelectorAll('#gal figure');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-filter');
+      figs.forEach(function(fig){ fig.hidden = !(f==='all' || fig.getAttribute('data-cat')===f); });
+    });
+  });
+
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  figs.forEach(function(fig){
+    function open(){
+      var img=fig.querySelector('img'), cap=fig.querySelector('figcaption');
+      lbImg.src=img.src; lbImg.alt=img.alt; lbCap.textContent=cap?cap.textContent.trim():'';
+      if(typeof lb.showModal==='function'){ lb.showModal(); } else { lb.setAttribute('open',''); }
+    }
+    fig.addEventListener('click',open);
+    fig.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); }});
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){ lb.close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb){ lb.close(); }});
+
+  var revealEls=document.querySelectorAll('.reveal');
+  function revealAll(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }});
+    },{threshold:.05, rootMargin:'0px 0px 120px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealAll();
+  }
+  // Safety net: content must never stay hidden (long pages, full-page captures, slow scroll)
+  setTimeout(revealAll, 1600);
+})();
+</script>
+</body>
+</html>
