@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Shed — Bar-brasserie à Lisieux · La Filature des Possibles</title>
+<meta name="description" content="Le Shed, bar-brasserie au cœur de La Filature des Possibles à Lisieux : petit-déjeuner, plat du jour le midi, snacking et sandwichs toute la journée, groupes et privatisations. 11 rue d'Orival — 02 58 47 03 85.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#fbf9f6; --surface:#ffffff; --surface2:#f3ede6;
+  --ink:#221a15; --ink2:#5d5148; --line:#e3d9cd;
+  --brick:#b23a1f; --brick-dark:#8f2c14; --brass:#c08a2d;
+  --dark:#1d1512; --dark2:#2a1e18; --on-dark:#f5ede4; --on-dark2:#cbb9a8;
+  --radius:18px;
+  --shadow:0 18px 40px rgba(34,20,10,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171110; --surface:#211a17; --surface2:#2a211d;
+    --ink:#f3e9df; --ink2:#c4b2a2; --line:#3d2f28;
+    --brick:#e0653f; --brick-dark:#e0653f; --brass:#d9a44a;
+    --shadow:0 18px 40px rgba(0,0,0,.5);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px}
+h1,h2,h3{font-family:'Bricolage Grotesque','Archivo',sans-serif;line-height:1.08;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:var(--brick)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);margin-bottom:14px}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;margin-bottom:16px}
+.lead{font-size:1.13rem;color:var(--ink2);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-brick{background:var(--brick);color:#fff}
+.btn-brick:hover{background:var(--brick-dark)}
+.btn-light{background:#fff;color:#221a15}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.45rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--brick)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--surface2)}
+.nav-call{margin-left:8px;min-height:44px;padding:10px 18px;font-size:.95rem}
+@media(max-width:860px){.nav-links{display:none}.nav-call{margin-left:auto}}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:#140d0a}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,9,5,.88) 30%,rgba(16,9,5,.45) 62%,rgba(16,9,5,.12))}
+.hero-in{position:relative;z-index:2;padding:110px 0 90px;max-width:720px}
+.hero .where{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:#f0b48a;margin-bottom:18px}
+.hero h1{font-size:clamp(3.2rem,9vw,6.2rem);font-weight:800;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:#f0835c}
+.hero p.sub{font-size:clamp(1.1rem,2.4vw,1.4rem);margin:20px 0 8px;color:#f7ead9;max-width:560px}
+.hero .rating{display:inline-flex;align-items:center;gap:10px;background:rgba(20,12,7,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;margin:18px 0 26px;font-weight:600;font-size:.95rem}
+.stars{color:#ffb340;letter-spacing:2px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:.95rem;color:#e9d9c8}
+.hero-meta b{color:#fff}
+
+/* Status strip */
+.strip{background:var(--dark);color:var(--on-dark)}
+.strip-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 0}
+.strip .item{display:flex;align-items:center;gap:10px;font-size:.97rem}
+.dot{width:11px;height:11px;border-radius:50%;background:#8a7a6d;flex:none}
+.dot.open{background:#4ade80;box-shadow:0 0 0 5px rgba(74,222,128,.18)}
+.strip b{color:#fff}
+
+/* Day timeline */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.day-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.day-card .hour{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.7rem;color:var(--brick)}
+.day-card h3{font-size:1.12rem;margin:8px 0 6px}
+.day-card p{color:var(--ink2);font-size:.96rem}
+@media(max-width:900px){.day{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.day{grid-template-columns:1fr}}
+
+/* Services */
+.services{background:var(--surface2)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.svc{background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.svc img{height:190px;width:100%;object-fit:cover}
+.svc .body{padding:24px}
+.svc h3{font-size:1.25rem;margin-bottom:8px}
+.svc p{color:var(--ink2);font-size:.97rem}
+.svc .from{margin-top:14px;font-weight:700;color:var(--brick);font-size:.92rem}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+
+/* Lieu */
+.lieu-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.lieu-grid img.main{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:100%;object-fit:cover;min-height:340px}
+.facts{display:grid;gap:14px;margin-top:26px}
+.fact{display:flex;gap:14px;align-items:flex-start}
+.fact .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--brass);font-size:1.3rem;line-height:1.2;flex:none;width:44px}
+.fact p{color:var(--ink2)}
+.fact p b{color:var(--ink)}
+@media(max-width:860px){.lieu-grid{grid-template-columns:1fr}}
+
+/* Gallery */
+.gal-filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 24px}
+.gal-filters button{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit}
+.gal-filters button.on{background:var(--brick);border-color:var(--brick);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery figure{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--surface2)}
+.gallery img{width:100%;height:230px;object-fit:cover;transition:transform .4s ease}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(10,5,2,.78));color:#fff;font-size:.85rem;font-weight:600}
+@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.gallery img{height:190px}}
+.gal-note{margin-top:16px;color:var(--ink2);font-size:.9rem}
+
+/* Events */
+.events{background:var(--dark);color:var(--on-dark)}
+.events h2{color:#fff}
+.events .lead{color:var(--on-dark2)}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.ev{background:var(--dark2);border:1px solid #453227;border-radius:var(--radius);padding:28px 24px}
+.ev .big{font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem;font-weight:800;color:#f0835c;line-height:1}
+.ev h3{color:#fff;font-size:1.15rem;margin:12px 0 8px}
+.ev p{color:var(--on-dark2);font-size:.96rem}
+.ev .src{margin-top:14px;font-size:.8rem;color:#9b8570}
+@media(max-width:900px){.ev-grid{grid-template-columns:1fr}}
+
+/* Reviews */
+.rev-head{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:36px}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;text-align:center}
+.score .num{font-family:'Bricolage Grotesque',sans-serif;font-size:2.6rem;font-weight:800;line-height:1}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.rev .stars{font-size:.95rem}
+.rev p{margin:12px 0 16px;font-size:.99rem}
+.rev .who{font-weight:700;font-size:.92rem}
+.rev .when{color:var(--ink2);font-size:.85rem}
+@media(max-width:900px){.rev-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rev-grid{grid-template-columns:1fr}}
+
+/* Booking */
+.booking{background:var(--surface2)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+form.book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:16px}
+form.book label{font-weight:600;font-size:.92rem;display:grid;gap:7px}
+form.book input,form.book select,form.book textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px;width:100%}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-out{background:var(--dark);color:var(--on-dark);border-radius:var(--radius);padding:28px}
+.book-out h3{color:#fff;margin-bottom:12px}
+.book-out pre{white-space:pre-wrap;font-family:inherit;font-size:.98rem;color:var(--on-dark);background:var(--dark2);border:1px solid #453227;border-radius:12px;padding:18px;min-height:170px}
+.book-out .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.book-out .hint{font-size:.87rem;color:var(--on-dark2);margin-top:12px}
+@media(max-width:860px){.book-grid{grid-template-columns:1fr}}
+
+/* Practical */
+.prac-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.hours{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hours td{padding:13px 18px;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours tr:last-child td{border-bottom:none}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{background:color-mix(in srgb,var(--brick) 10%,transparent);font-weight:700}
+.hours tr.closed td{color:var(--ink2)}
+.mapbox{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.mapbox iframe{width:100%;height:380px;border:0;display:block}
+.contact-lines{display:grid;gap:12px;margin-top:22px}
+.contact-lines a,.contact-lines div{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink);text-decoration:none;font-weight:600;min-height:52px}
+.contact-lines a:hover{border-color:var(--brick)}
+@media(max-width:860px){.prac-grid{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:18px 20px;min-height:52px;display:flex;align-items:center}
+details p{padding:0 20px 18px;color:var(--ink2)}
+
+/* Web Rénov */
+.web-renov{background:linear-gradient(140deg,#141c2e,#1d2c4d 55%,#274b73);color:#eaf1fb}
+.web-renov h2{color:#fff}
+.web-renov .lead{color:#bcd0ea}
+.wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.wr-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:30px}
+.wr-card .price{font-family:'Bricolage Grotesque',sans-serif;font-size:2.5rem;font-weight:800;color:#fff;line-height:1.1}
+.wr-card .price small{font-size:1rem;color:#bcd0ea;font-weight:600}
+.wr-card h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
+.wr-card p{color:#bcd0ea;font-size:.97rem;margin:10px 0 22px}
+.wr-card .btn{width:100%;justify-content:center}
+.btn-order{background:#ffb340;color:#231303}
+.btn-order:hover{background:#ffa51f}
+.btn-sub{background:#fff;color:#16233c}
+@media(max-width:760px){.wr-grid{grid-template-columns:1fr}}
+.signature{margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.92rem;color:#9fb6d6}
+.signature b{color:#fff}
+
+footer.site{background:var(--dark);color:var(--on-dark2);padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),0px));font-size:.92rem}
+footer.site .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer.site a{color:var(--on-dark)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(8,4,2,.93);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1000px,94vw);max-height:76vh;border-radius:12px;object-fit:contain}
+.lightbox p{color:#f5ede4;margin-top:16px;font-weight:600;text-align:center}
+.lightbox button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;cursor:pointer}
+.call-fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),0px));z-index:80;background:var(--brick);color:#fff;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:var(--shadow);display:none;min-height:52px;align-items:center;gap:8px}
+@media(max-width:860px){.call-fab{display:inline-flex}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">LE <span>SHED</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#journee">La journée</a>
+      <a href="#carte">La carte</a>
+      <a href="#lieu">Le lieu</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#evenements">Groupes</a>
+      <a href="#avis">Avis</a>
+      <a href="#pratique">Infos pratiques</a>
+    </nav>
+    <a class="btn btn-brick nav-call" href="tel:+33258470385">02 58 47 03 85</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <img class="bg" src="assets/hero.jpg" alt="L'entrée du Shed : grande arche vitrée dans la brique de La Filature des Possibles, à Lisieux">
+  <div class="wrap hero-in">
+    <p class="where">Bar · Brasserie · Lisieux — La Filature des Possibles</p>
+    <h1>Le <em>Shed</em></h1>
+    <p class="sub">La brasserie du tiers-lieu de Lisieux, à deux pas de la gare : petit-déjeuner dès 8 h 30, vraie cuisine de brasserie le midi, sandwichs et snacking toute la journée.</p>
+    <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4,8/5 — 138 avis Google</div>
+    <div class="hero-ctas">
+      <a class="btn btn-brick" href="tel:+33258470385">Réserver une table</a>
+      <a class="btn btn-outline-light" href="#pratique">Nous trouver</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>11 rue d'Orival</b> · 14100 Lisieux</span>
+      <span><b>Lun – Ven</b> · 8 h 30 – 17 h</span>
+      <span><b>Parking facile</b> sur place</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="item"><span class="dot" id="statusDot"></span><span id="statusText">Horaires : lundi au vendredi, 8 h 30 – 17 h</span></div>
+    <div class="item">Aujourd'hui : <b id="todayHours">8 h 30 – 17 h</b></div>
+    <div class="item">Plat du jour &amp; formule du midi : <b>par téléphone</b></div>
+  </div>
+</div>
+
+<!-- JOURNÉE -->
+<section id="journee">
+  <div class="wrap">
+    <span class="tag">Du matin au goûter</span>
+    <h2>Une journée au Shed</h2>
+    <p class="lead">Le Shed vit au rythme de La Filature des Possibles : on y petit-déjeune avant le train, on y déjeune entre collègues, on y repasse pour un café gourmand avant de repartir.</p>
+    <div class="day">
+      <div class="day-card">
+        <div class="hour">8 h 30</div>
+        <h3>Le petit-déjeuner</h3>
+        <p>Formule petit-déjeuner dès l'ouverture : boissons chaudes, jus, muffins et cookies pour bien démarrer la journée — ou la réunion du matin.</p>
+      </div>
+      <div class="day-card">
+        <div class="hour">12 h</div>
+        <h3>Le déjeuner brasserie</h3>
+        <p>Service classique de brasserie le midi : plat du jour traditionnel, cuisine faite maison, généreuse et servie sans traîner.</p>
+      </div>
+      <div class="day-card">
+        <div class="hour">Toute la journée</div>
+        <h3>Snacking &amp; sandwichs</h3>
+        <p>Une offre snacking et des sandwichs servis en continu : la pause qu'il faut, à l'heure qu'on veut, entre deux rendez-vous à la Filature.</p>
+      </div>
+      <div class="day-card">
+        <div class="hour">Le goûter</div>
+        <h3>Bar &amp; café gourmand</h3>
+        <p>Le bar reste ouvert jusqu'à 17 h : café gourmand « très gourmand » selon les habitués, cocktail du chef, terrasse calme dès les beaux jours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE / SERVICES -->
+<section class="services" id="carte">
+  <div class="wrap">
+    <span class="tag">La carte</span>
+    <h2>Ce qu'on sert, du matin au soir</h2>
+    <p class="lead">Une carte de brasserie courte et travaillée, qui change avec le plat du jour. Les plats cités ci-dessous sont ceux que les clients racontent dans leurs avis publics.</p>
+    <div class="svc-grid">
+      <article class="svc">
+        <img src="assets/photo9.jpg" alt="Le café gourmand du Shed, servi sur un plateau en bois avec ses mignardises" loading="lazy">
+        <div class="body">
+          <h3>Petit-déjeuner &amp; café gourmand</h3>
+          <p>Formule du matin, boissons chaudes et le café gourmand de la maison, servi avec ses mignardises — macaron, fondant, verrine — le petit rituel de la Filature.</p>
+          <p class="from">Dès 8 h 30, du lundi au vendredi</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img src="assets/photo10.jpg" alt="Poulet rôti et son accompagnement, servi au Shed" loading="lazy">
+        <div class="body">
+          <h3>Le déjeuner de brasserie</h3>
+          <p>Plat du jour traditionnel et cuisine maison : poulet rôti, tajine d'agneau « parfaite » selon un habitué, suprême de poulet sauce foie gras, couscous poulet-chorizo… Des assiettes copieuses, un service rapide.</p>
+          <p class="from">Service du midi, à la carte et menu adulte</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img src="assets/photo8.jpg" alt="Noix de Saint-Jacques snackées, présentées sur planche en bois" loading="lazy">
+        <div class="body">
+          <h3>Les assiettes de la mer</h3>
+          <p>Quand le marché s'y prête, la carte prend le large : noix de Saint-Jacques snackées, verrines fraîches et foie gras que des convives venus du Sud-Ouest ont trouvé « excellent ».</p>
+          <p class="from">Selon l'arrivage — demandez l'ardoise du jour</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img src="assets/photo6.jpg" alt="Grande salade composée au foie gras servie au Shed" loading="lazy">
+        <div class="body">
+          <h3>Salades &amp; snacking</h3>
+          <p>Grandes salades composées, sandwichs et offre snacking toute la journée : la solution des déjeuners sur le pouce comme des pauses qui s'étirent en terrasse.</p>
+          <p class="from">En continu, de l'ouverture à 17 h</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img src="assets/photo7.jpg" alt="Plat mijoté en cocotte, servi au Shed" loading="lazy">
+        <div class="body">
+          <h3>Plats mijotés &amp; cocottes</h3>
+          <p>Les plats qui mijotent et réconfortent : cocottes généreuses, viandes fondantes — « plat du jour traditionnel et excellent, viande fondante », écrit une cliente en décembre 2026.</p>
+          <p class="from">Selon le plat du jour du chef</p>
+        </div>
+      </article>
+      <article class="svc">
+        <img src="assets/photo12.jpg" alt="Verrine d'entrée et déjeuner en terrasse au Shed" loading="lazy">
+        <div class="body">
+          <h3>Le bar</h3>
+          <p>Cocktail du chef relevé à 5 € dans un avis client, vins au verre et boissons fraîches : le bar du Shed accompagne le déjeuner comme la fin de journée des résidents du tiers-lieu.</p>
+          <p class="from">Cocktail du chef : 5 € (prix relevé dans un avis Google)</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LIEU -->
+<section id="lieu">
+  <div class="wrap lieu-grid">
+    <img class="main" src="assets/photo1.jpg" alt="La façade en brique de La Filature des Possibles, ancienne filature aux toits en sheds, à Lisieux" loading="lazy">
+    <div>
+      <span class="tag">Le lieu</span>
+      <h2>Une ancienne filature devenue tiers-lieu</h2>
+      <p class="lead">Le Shed tient son nom des toits en « sheds » de l'ancienne filature. Réhabilitée en tiers-lieu — La Filature des Possibles —, elle accueille coworking, événements et… cette brasserie installée sous la grande verrière.</p>
+      <div class="facts">
+        <div class="fact"><span class="n">01</span><p><b>À deux pas de la gare de Lisieux.</b> L'adresse des voyageurs comme des Lexoviens : on y entre pour un café avant le train, on y reste pour déjeuner.</p></div>
+        <div class="fact"><span class="n">02</span><p><b>Un cadre « original et accueillant ».</b> Brique, bois, grandes baies : les avis saluent un lieu atypique, spacieux et chaleureux, loin des brasseries standardisées.</p></div>
+        <div class="fact"><span class="n">03</span><p><b>Une terrasse extérieure calme,</b> avec un fond de musique dès les beaux jours, et un parking facile juste devant.</p></div>
+        <div class="fact"><span class="n">04</span><p><b>Kim et Jérôme aux commandes.</b> Les deux gérants, cités par prénom dans des dizaines d'avis, accueillent « aux petits soins » — et répondent personnellement à chaque avis.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" style="padding-top:20px">
+  <div class="wrap">
+    <span class="tag">Galerie</span>
+    <h2>Le Shed en images</h2>
+    <p class="lead">Des photos prises par les clients et visiteurs, publiées sur la fiche Google de l'établissement.</p>
+    <div class="gal-filters" role="group" aria-label="Filtrer la galerie">
+      <button class="on" data-filter="all" type="button">Tout</button>
+      <button data-filter="lieu" type="button">Le lieu</button>
+      <button data-filter="assiettes" type="button">Les assiettes</button>
+      <button data-filter="evenements" type="button">Événements</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure data-cat="lieu"><img src="assets/hero.jpg" alt="L'entrée vitrée du Shed sous son arche de brique" loading="lazy"><figcaption>L'entrée du Shed</figcaption></figure>
+      <figure data-cat="lieu"><img src="assets/photo1.jpg" alt="Façade de La Filature des Possibles" loading="lazy"><figcaption>La Filature des Possibles</figcaption></figure>
+      <figure data-cat="lieu"><img src="assets/photo3.jpg" alt="Les espaces du tiers-lieu, fauteuils et grande hauteur sous verrière" loading="lazy"><figcaption>Le tiers-lieu</figcaption></figure>
+      <figure data-cat="lieu"><img src="assets/photo4.jpg" alt="Le kakemono de La Filature des Possibles à l'intérieur du lieu" loading="lazy"><figcaption>Bienvenue à la Filature</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo6.jpg" alt="Salade composée au foie gras" loading="lazy"><figcaption>Salade composée au foie gras</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo8.jpg" alt="Noix de Saint-Jacques snackées" loading="lazy"><figcaption>Saint-Jacques snackées</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo10.jpg" alt="Poulet rôti et lentilles" loading="lazy"><figcaption>Poulet rôti de la maison</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo7.jpg" alt="Plat mijoté en cocotte" loading="lazy"><figcaption>La cocotte du moment</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo9.jpg" alt="Café gourmand et ses mignardises" loading="lazy"><figcaption>Le café gourmand</figcaption></figure>
+      <figure data-cat="assiettes"><img src="assets/photo12.jpg" alt="Verrine d'entrée en terrasse" loading="lazy"><figcaption>Verrine fraîche en terrasse</figcaption></figure>
+      <figure data-cat="evenements"><img src="assets/photo5.jpg" alt="La grande halle de la Filature, prête pour un événement" loading="lazy"><figcaption>La grande halle événementielle</figcaption></figure>
+      <figure data-cat="evenements"><img src="assets/photo2.jpg" alt="Mange-debout dressés pour une réception au Shed" loading="lazy"><figcaption>Réception au Shed</figcaption></figure>
+    </div>
+    <p class="gal-note">Photos : clients et visiteurs, via la fiche Google de l'établissement (décembre 2026). Cliquez sur une photo pour l'agrandir.</p>
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section class="events" id="evenements">
+  <div class="wrap">
+    <span class="tag" style="color:#f0835c">Groupes &amp; privatisations</span>
+    <h2>Vos événements ont déjà eu lieu ici</h2>
+    <p class="lead">Anniversaires de mariage, repas d'équipe, grandes tablées : les avis publics du Shed racontent de vrais événements, organisés avec Kim et Jérôme.</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="big">60 ans</div>
+        <h3>Un anniversaire de mariage en privatisation</h3>
+        <p>36 convives pour des noces de diamant : repas du soir en lieu privatisé de 19 h à 1 h 30, puis brunch le dimanche de 10 h à 15 h. Foie gras « excellent », service sans attente, équipe « absolument adorable ».</p>
+        <p class="src">Raconté dans un avis Google public (septembre 2026)</p>
+      </div>
+      <div class="ev">
+        <div class="big">50 pers.</div>
+        <h3>Les grandes tablées</h3>
+        <p>« Recevoir un groupe de 50 personnes n'est pas toujours facile. Rien à redire sur le menu que vous nous avez proposé. Je recommande chaleureusement cet endroit. »</p>
+        <p class="src">Avis Google public (juin 2026)</p>
+      </div>
+      <div class="ev">
+        <div class="big">13 pers.</div>
+        <h3>Les repas d'équipe</h3>
+        <p>Réunion d'équipe organisée en amont avec la maison : « tout s'est super bien passé… un accueil chaleureux et dans la bonne humeur, un repas vraiment délicieux. » Le format des entreprises de la Filature et d'ailleurs.</p>
+        <p class="src">Avis Google public (juin 2026)</p>
+      </div>
+    </div>
+    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-light" href="tel:+33258470385">Parler de mon événement</a>
+      <a class="btn btn-outline-light" href="#reservation">Préparer ma demande</a>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="wrap">
+    <span class="tag">Avis clients</span>
+    <h2>Ce que Lisieux en dit</h2>
+    <div class="rev-head">
+      <div class="score"><div class="num">4,8<span style="font-size:1.2rem;color:var(--ink2)">/5</span></div><div class="stars">★★★★★</div><div style="color:var(--ink2);font-size:.9rem">138 avis Google</div></div>
+      <p class="lead" style="margin:0">Avis publics relevés sur la fiche Google de l'établissement. Kim et Jérôme répondent personnellement à chacun d'eux.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="rev"><span class="stars">★★★★★</span><p>« Plat du jour traditionnel et excellent. Viande fondante. Café gourmand très gourmand. Lieu original et accueillant. Parking facile. »</p><div class="who">Brigitte Costant</div><div class="when">Avis Google — décembre 2026</div></article>
+      <article class="rev"><span class="stars">★★★★★</span><p>« Passer un excellent repas à 4. La qualité de l'assiette et le goût au top. Très bon rapport qualité/prix. »</p><div class="who">Cédric Libessart</div><div class="when">Avis Google — novembre 2026</div></article>
+      <article class="rev"><span class="stars">★★★★★</span><p>« Découverte de ce restaurant avec des plats excellents, raffinés et très variés. Service au top. Ambiance très agréable. Bravo. »</p><div class="who">Manon Zante</div><div class="when">Avis Google — juin 2026</div></article>
+      <article class="rev"><span class="stars">★★★★★</span><p>« Un excellent moment passé au Shed. Tous les aspects sont de très bonnes qualités, cuisine, service, tout est réuni. La tajine d'agneau était parfaite. Un des meilleurs rapports qualité/prix de Lisieux. »</p><div class="who">Loïc Duval</div><div class="when">Avis Google — février 2026</div></article>
+      <article class="rev"><span class="stars">★★★★★</span><p>« Super restaurant à Lisieux. Le restaurant se trouve dans une ancienne usine aménagée et le lieu est vraiment très atypique ! La nourriture est fraîche et délicieuse et le service impeccable. »</p><div class="who">Emma G</div><div class="when">Avis Google — novembre 2025</div></article>
+      <article class="rev"><span class="stars">★★★★★</span><p>« Un accueil au top et un cadre très agréable. Nous avons profité de la terrasse extérieure qui est très calme. Des produits frais et très bien cuisinés. Nous recommandons et reviendrons. »</p><div class="who">Losy14</div><div class="when">Avis Google — avril 2025</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section class="booking" id="reservation">
+  <div class="wrap">
+    <span class="tag">Réservation</span>
+    <h2>Préparez votre table en 30 secondes</h2>
+    <p class="lead" style="margin-bottom:36px">Composez votre demande ici : elle se transforme en message prêt à lire au téléphone, ou à copier pour l'envoyer comme vous voulez.</p>
+    <div class="book-grid">
+      <form class="book" id="bookForm">
+        <div class="row">
+          <label>Date
+            <input type="date" id="bkDate" required>
+          </label>
+          <label>Heure
+            <select id="bkTime">
+              <option>8 h 30 — petit-déjeuner</option>
+              <option>10 h — pause café</option>
+              <option selected>12 h — déjeuner</option>
+              <option>12 h 30 — déjeuner</option>
+              <option>13 h — déjeuner</option>
+              <option>15 h — goûter</option>
+              <option>Autre horaire (à préciser)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Nombre de personnes
+            <input type="number" id="bkGuests" min="1" max="80" value="2" required>
+          </label>
+          <label>Votre nom
+            <input type="text" id="bkName" placeholder="Ex. : Marie Dupont" required>
+          </label>
+        </div>
+        <label>Précisions (occasion, terrasse, groupe, allergies…)
+          <textarea id="bkNote" rows="3" placeholder="Ex. : repas d'équipe, une table calme si possible"></textarea>
+        </label>
+        <button type="submit" class="btn btn-brick" style="justify-content:center">Composer mon message</button>
+      </form>
+      <div class="book-out">
+        <h3>Votre message de réservation</h3>
+        <pre id="bkOut">Choisissez une date et cliquez sur « Composer mon message » : votre demande apparaîtra ici, prête à être lue au 02 58 47 03 85 ou copiée.</pre>
+        <div class="actions">
+          <a class="btn btn-light" href="tel:+33258470385">Appeler le Shed</a>
+          <button class="btn btn-outline-light" id="bkCopy" type="button">Copier le message</button>
+        </div>
+        <p class="hint" id="bkHint">La réservation se confirme toujours par téléphone, directement avec l'équipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRATIQUE -->
+<section id="pratique">
+  <div class="wrap">
+    <span class="tag">Infos pratiques</span>
+    <h2>Horaires, adresse, contact</h2>
+    <div class="prac-grid" style="margin-top:34px">
+      <div>
+        <table class="hours" id="hoursTable" aria-label="Horaires d'ouverture">
+          <tr data-day="1"><td>Lundi</td><td>8 h 30 – 17 h</td></tr>
+          <tr data-day="2"><td>Mardi</td><td>8 h 30 – 17 h</td></tr>
+          <tr data-day="3"><td>Mercredi</td><td>8 h 30 – 17 h</td></tr>
+          <tr data-day="4"><td>Jeudi</td><td>8 h 30 – 17 h</td></tr>
+          <tr data-day="5"><td>Vendredi</td><td>8 h 30 – 17 h</td></tr>
+          <tr data-day="6" class="closed"><td>Samedi</td><td>Fermé</td></tr>
+          <tr data-day="0" class="closed"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <div class="contact-lines">
+          <a href="tel:+33258470385">Téléphone — 02 58 47 03 85</a>
+          <a href="tel:+33609164654">Ligne publiée par l'Office de Tourisme — 06 09 16 46 54</a>
+          <div>11 rue d'Orival, 14100 Lisieux — La Filature des Possibles, près de la gare</div>
+        </div>
+      </div>
+      <div class="mapbox">
+        <iframe title="Carte — Le Shed, 11 rue d'Orival, Lisieux" src="https://www.openstreetmap.org/export/embed.html?bbox=0.2153016,49.1268504,0.2433016,49.1468504&layer=mapnik&marker=49.1368504,0.2293016" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <span class="tag">Questions fréquentes</span>
+    <h2>Avant de venir</h2>
+    <div class="faq" style="margin-top:30px">
+      <details><summary>Faut-il réserver pour déjeuner ?</summary><p>Ce n'est pas obligatoire, mais c'est conseillé — surtout pour les groupes et les repas d'équipe. Un appel au 02 58 47 03 85 suffit, l'équipe confirme immédiatement.</p></details>
+      <details><summary>Le Shed est-il ouvert le week-end ?</summary><p>En semaine uniquement : du lundi au vendredi, de 8 h 30 à 17 h. Le lieu peut en revanche être privatisé pour vos événements — y compris en soirée et le dimanche, comme pour le brunch des 60 ans de mariage raconté dans les avis.</p></details>
+      <details><summary>Peut-on privatiser le Shed ?</summary><p>Oui : anniversaires, mariages, repas d'entreprise jusqu'à une cinquantaine de convives, avec ou sans brunch le lendemain. Appelez Kim et Jérôme pour construire le menu avec eux.</p></details>
+      <details><summary>Où se garer ?</summary><p>Un parking facile est signalé par les clients juste à côté de La Filature des Possibles. Le Shed est aussi à quelques minutes à pied de la gare de Lisieux.</p></details>
+      <details><summary>Que sert-on en dehors du déjeuner ?</summary><p>Le petit-déjeuner dès 8 h 30, puis sandwichs et snacking toute la journée, et le bar jusqu'à 17 h — café gourmand compris.</p></details>
+    </div>
+    <p style="margin-top:26px;color:var(--ink2);font-size:.9rem">Sources publiques de cette page : <a href="https://tourisme.lisieux-normandie.fr/offres/le-shed-lisieux-fr-5376225/" target="_blank" rel="noopener">Office de Tourisme Lisieux Normandie</a> · <a href="https://brasserie.tel/f/le-shed-lisieux-6278801/" target="_blank" rel="noopener">fiche établissement et avis Google</a>. Horaires et prestations relevés en décembre 2026.</p>
+  </div>
+</section>
+
+<!-- WEB RÉNOV -->
+<section class="web-renov" id="web-renov">
+  <div class="wrap">
+    <span class="tag" style="color:#ffb340">Pour le propriétaire du Shed</span>
+    <h2>Ce site peut devenir le vôtre</h2>
+    <p class="lead">Vous regardez la deuxième proposition de Web Rénov : un site complet, vivant, à l'image de votre brasserie — vos photos, vos avis, vos événements. Deux étapes, sans engagement caché.</p>
+    <div class="wr-grid">
+      <div class="wr-card">
+        <h3>1 · Je commande mon site</h3>
+        <div class="price">299,90 € <small>création — campagne standard, paiement unique</small></div>
+        <p>Mise en ligne de ce site avec votre nom de domaine, vos photos définitives, vos cartes et vos horaires. Vous validez chaque page avant publication.</p>
+        <a class="btn btn-order" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      </div>
+      <div class="wr-card">
+        <h3>2 · Je prends mon abonnement</h3>
+        <div class="price">59,90 €<small>/mois — hébergement, mises à jour, tranquillité</small></div>
+        <p>Hébergement, nom de domaine, mises à jour de la carte et des horaires, petites modifications incluses : votre site reste vivant, vous restez en cuisine.</p>
+        <a class="btn btn-sub" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+    </div>
+    <div class="signature">
+      <span><b>Web Rénov</b> par Clipia</span>
+      <span>Proposition n° 2 — préparée pour Le Shed, Lisieux</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Le Shed — 11 rue d'Orival, 14100 Lisieux · <a href="tel:+33258470385">02 58 47 03 85</a></span>
+    <span>Site de démonstration Web Rénov par Clipia — informations issues des pages publiques de l'établissement.</span>
+  </div>
+</footer>
+
+<a class="call-fab" href="tel:+33258470385">Appeler le Shed</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button id="lbClose" aria-label="Fermer" type="button">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  // --- Open-now status (Europe/Paris, Mon–Fri 8:30–17:00) ---
+  try{
+    var now = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    var day = now.getDay();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var openDay = day>=1 && day<=5;
+    var isOpen = openDay && mins>=510 && mins<1020;
+    var dot = document.getElementById('statusDot');
+    var txt = document.getElementById('statusText');
+    dot.classList.toggle('open', isOpen);
+    if(isOpen){ txt.textContent = 'Ouvert en ce moment — jusqu\u2019à 17 h'; }
+    else if(openDay && mins<510){ txt.textContent = 'Fermé — ouvre aujourd\u2019hui à 8 h 30'; }
+    else if(day===0 || day===6 || (day===5 && mins>=1020)){ txt.textContent = 'Fermé — réouverture lundi à 8 h 30'; }
+    else { txt.textContent = 'Fermé — réouverture demain à 8 h 30'; }
+    document.getElementById('todayHours').textContent = openDay ? '8 h 30 – 17 h' : 'Fermé';
+    var rows = document.querySelectorAll('#hoursTable tr');
+    for(var i=0;i<rows.length;i++){ if(parseInt(rows[i].getAttribute('data-day'),10)===day) rows[i].classList.add('today'); }
+  }catch(e){}
+
+  // --- Gallery filter ---
+  var btns = document.querySelectorAll('.gal-filters button');
+  var figs = document.querySelectorAll('#gallery figure');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var f = b.getAttribute('data-filter');
+      figs.forEach(function(fig){
+        fig.style.display = (f==='all' || fig.getAttribute('data-cat')===f) ? '' : 'none';
+      });
+    });
+  });
+
+  // --- Lightbox ---
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  figs.forEach(function(fig){
+    fig.addEventListener('click', function(){
+      var img = fig.querySelector('img');
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbCap.textContent = fig.querySelector('figcaption').textContent;
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+
+  // --- Booking composer ---
+  var form = document.getElementById('bookForm');
+  var out = document.getElementById('bkOut');
+  var hint = document.getElementById('bkHint');
+  var lastMsg = '';
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = document.getElementById('bkDate').value;
+    var t = document.getElementById('bkTime').value;
+    var g = document.getElementById('bkGuests').value;
+    var n = document.getElementById('bkName').value.trim();
+    var note = document.getElementById('bkNote').value.trim();
+    var dateFr = d;
+    try{
+      dateFr = new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    }catch(err){}
+    lastMsg = 'Bonjour Le Shed,\n\nJe souhaite réserver une table :\n• Date : ' + dateFr + '\n• Horaire : ' + t + '\n• Personnes : ' + g + '\n• Nom : ' + n + (note ? '\n• Précisions : ' + note : '') + '\n\nMerci de me confirmer. À très vite !';
+    out.textContent = lastMsg;
+    hint.textContent = 'Message prêt : appelez le Shed pour le lire, ou copiez-le pour l\u2019envoyer par le canal de votre choix.';
+  });
+  document.getElementById('bkCopy').addEventListener('click', function(){
+    var btn = this;
+    var text = lastMsg || out.textContent;
+    function done(){ btn.textContent = 'Message copié ✓'; setTimeout(function(){ btn.textContent='Copier le message'; }, 2200); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+
+  // Min date = today
+  var dateInput = document.getElementById('bkDate');
+  var today = new Date();
+  var iso = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  dateInput.min = iso; dateInput.value = iso;
+})();
+</script>
+</body>
+</html>
