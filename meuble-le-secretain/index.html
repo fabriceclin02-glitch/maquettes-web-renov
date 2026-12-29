@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Le Secretain — meublé de tourisme classé 2 étoiles à Bourges. Studio en rez-de-chaussée au 7 bis rue du Secretain, à quelques pas du centre historique, de la cathédrale Saint-Étienne et des commerces. Accueil par Michel." />
+<link rel="icon" href="data:," />
+<title>Le Secretain — Meublé de tourisme 2 étoiles à Bourges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#edf0f5; --bg2:#e3e8f0; --surface:#ffffff; --surface2:#f6f8fb;
+  --ink:#152238; --muted:#54657f; --line:#d3dbe7;
+  --navy:#0d1b31; --navy2:#122741;
+  --gold:#a97c22; --gold-soft:#c9a24b;
+  --blue:#2b62b8; --blue-bright:#3d7bd6;
+  --on-navy:#eef3fb; --on-navy-muted:#a9bcd9;
+  --shadow:0 18px 44px rgba(13,27,49,.14);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#081120; --bg2:#0a1729; --surface:#0f1f38; --surface2:#122741;
+    --ink:#edf2fa; --muted:#9db1cf; --line:#22385c;
+    --navy:#060d1a; --navy2:#0b1a30;
+    --gold:#d9ab4e; --gold-soft:#e3bc66;
+    --blue:#6db3ff; --blue-bright:#8ac0ff;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Jost",system-ui,sans-serif; font-size:17px; line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+img{max-width:100%; display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; line-height:1.12; margin:0}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+section{padding:84px 0}
+.sec-head{max-width:760px; margin-bottom:38px}
+.sec-head .kicker{
+  display:inline-flex; align-items:center; gap:10px; font-size:.82rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px;
+}
+.sec-head .kicker::before{content:""; width:34px; height:1px; background:var(--gold)}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem); margin-bottom:12px}
+.sec-head p{color:var(--muted); margin:0; font-size:1.06rem}
+button,[role="button"],select,summary,input{font-family:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+
+/* ---------- Progress + nav ---------- */
+#progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--blue-bright),var(--gold-soft)); z-index:80}
+header.site{
+  position:sticky; top:0; z-index:70; backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex; align-items:center; gap:18px; padding-top:12px; padding-bottom:12px}
+.brand{font-family:"Cormorant Garamond",serif; font-size:1.55rem; font-weight:700; color:var(--ink); text-decoration:none; line-height:1; white-space:nowrap}
+.brand small{display:block; font-family:"Jost",sans-serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-top:3px}
+.nav nav{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+.nav nav a{
+  color:var(--ink); text-decoration:none; font-size:.95rem; padding:10px 12px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center;
+}
+.nav nav a:hover{background:var(--surface2)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:13px 24px; border-radius:999px; font-weight:600; font-size:1rem; text-decoration:none;
+  border:1px solid transparent; cursor:pointer; min-height:48px; transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold)); color:#fff; box-shadow:0 10px 26px rgba(169,124,34,.32)}
+.btn-blue{background:linear-gradient(135deg,var(--blue-bright),var(--blue)); color:#fff; box-shadow:0 10px 26px rgba(43,98,184,.3)}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-light{background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.35)}
+.btn-sm{padding:10px 18px; min-height:44px; font-size:.93rem}
+@media (max-width:860px){ .nav nav{display:none} }
+@media (max-width:640px){
+  header.site .btn{display:none}
+  .brand{font-size:1.35rem}
+  .nav{gap:10px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative; min-height:92svh; display:flex; align-items:flex-end; color:#fff; overflow:hidden; background:var(--navy)}
+.hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.34) 0%, rgba(6,13,26,.08) 38%, rgba(6,13,26,.82) 88%)}
+.hero-inner{position:relative; z-index:2; width:100%; padding-top:120px; padding-bottom:54px}
+.hero .stars{color:var(--gold-soft); font-size:1.15rem; letter-spacing:.35em}
+.hero h1{font-size:clamp(3.2rem,9vw,6.4rem); font-weight:700; letter-spacing:.01em; text-shadow:0 4px 34px rgba(0,0,0,.4)}
+.hero .tagline{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); color:#dbe7fa; max-width:640px; margin:10px 0 0}
+.hero-badges{display:flex; flex-wrap:wrap; gap:10px; margin:26px 0}
+.hero-badges span{
+  background:rgba(10,22,42,.55); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(8px);
+  padding:9px 16px; border-radius:999px; font-size:.92rem; display:inline-flex; align-items:center; min-height:40px;
+}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:6px}
+.hero-caption{position:absolute; right:16px; bottom:14px; z-index:3; font-size:.74rem; color:rgba(255,255,255,.75); background:rgba(6,13,26,.5); padding:5px 10px; border-radius:8px}
+
+/* ---------- Facts strip ---------- */
+.facts{background:var(--navy); color:var(--on-navy)}
+.facts .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0}
+.fact{padding:30px 22px; border-left:1px solid rgba(255,255,255,.12)}
+.fact:first-child{border-left:none}
+.fact b{font-family:"Cormorant Garamond",serif; font-size:2rem; display:block; color:var(--gold-soft); line-height:1.05}
+.fact span{color:var(--on-navy-muted); font-size:.94rem}
+@media (max-width:860px){ .facts .wrap{grid-template-columns:1fr 1fr} .fact{border-left:none; border-top:1px solid rgba(255,255,255,.12)} .fact:nth-child(-n+2){border-top:none} }
+
+/* ---------- Studio ---------- */
+.studio-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:start}
+@media (max-width:920px){ .studio-grid{grid-template-columns:1fr} }
+.photo-frame{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); position:relative}
+.photo-frame img{width:100%; height:100%; object-fit:cover; aspect-ratio:4/3}
+.photo-tag{
+  position:absolute; left:14px; bottom:14px; background:rgba(6,13,26,.72); color:#fff; font-size:.8rem;
+  padding:7px 12px; border-radius:8px; backdrop-filter:blur(6px);
+}
+.atouts{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px}
+@media (max-width:560px){ .atouts{grid-template-columns:1fr} }
+.atout{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px}
+.atout .ic{font-size:1.5rem; margin-bottom:8px}
+.atout h3{font-size:1.3rem; margin-bottom:5px}
+.atout p{margin:0; color:var(--muted); font-size:.96rem}
+.fiche{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:26px}
+.fiche h3{padding:18px 22px 4px; font-size:1.45rem}
+.fiche dl{margin:0; padding:8px 22px 20px}
+.fiche .row{display:flex; justify-content:space-between; gap:18px; padding:11px 0; border-bottom:1px dashed var(--line)}
+.fiche .row:last-child{border-bottom:none}
+.fiche dt{color:var(--muted); flex:0 0 auto}
+.fiche dd{margin:0; font-weight:500; text-align:right}
+.lead{font-size:1.13rem}
+.lead strong{color:var(--gold)}
+
+/* ---------- Timeline ---------- */
+.timeline-sec{background:var(--bg2)}
+.timeline{position:relative; max-width:820px}
+.timeline::before{content:""; position:absolute; left:19px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--blue-bright),var(--gold-soft))}
+.tstep{position:relative; padding:0 0 34px 64px}
+.tstep:last-child{padding-bottom:0}
+.tstep .dot{
+  position:absolute; left:0; top:2px; width:40px; height:40px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:1.05rem;
+}
+.tstep h3{font-size:1.5rem; margin-bottom:4px}
+.tstep .heure{color:var(--blue); font-weight:600; font-size:.86rem; letter-spacing:.1em; text-transform:uppercase}
+.tstep p{margin:4px 0 0; color:var(--muted)}
+
+/* ---------- Lieux ---------- */
+.lieux{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+@media (max-width:980px){ .lieux{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){ .lieux{grid-template-columns:1fr} }
+.lieu{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
+.lieu img{aspect-ratio:16/10; object-fit:cover; width:100%}
+.lieu .body{padding:22px; display:flex; flex-direction:column; gap:8px; flex:1}
+.lieu h3{font-size:1.55rem}
+.lieu p{margin:0; color:var(--muted); font-size:.98rem; flex:1}
+.lieu .dist{font-size:.86rem; font-weight:600; color:var(--gold); letter-spacing:.04em}
+
+/* ---------- Galerie ---------- */
+.galerie-sec{background:var(--navy); color:var(--on-navy)}
+.galerie-sec .sec-head p{color:var(--on-navy-muted)}
+.filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px}
+.filters button{
+  border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; border-radius:999px;
+  padding:10px 20px; cursor:pointer; font-size:.95rem; font-weight:500;
+}
+.filters button[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#fff}
+.grid-galerie{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media (max-width:980px){ .grid-galerie{grid-template-columns:1fr 1fr} }
+.gitem{position:relative; border-radius:14px; overflow:hidden; cursor:pointer; border:none; padding:0; background:none; text-align:left}
+.gitem img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .5s ease}
+.gitem:hover img{transform:scale(1.05)}
+.gitem figcaption{
+  position:absolute; left:0; right:0; bottom:0; padding:26px 14px 12px; color:#fff; font-size:.9rem;
+  background:linear-gradient(transparent, rgba(6,13,26,.85));
+}
+.gitem .amb{position:absolute; top:10px; left:10px; background:rgba(6,13,26,.68); color:#ffd98a; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 9px; border-radius:6px}
+.gitem[hidden]{display:none}
+
+/* Lightbox */
+.lightbox{position:fixed; inset:0; z-index:90; background:rgba(4,9,19,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1060px,94vw); max-height:76vh; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox p{color:#dbe7fa; margin:16px 0 0; text-align:center; max-width:640px}
+.lb-btns{position:absolute; top:14px; right:14px; display:flex; gap:10px}
+.lb-btns button, .lb-nav{
+  width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08);
+  color:#fff; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.lb-nav{position:absolute; top:50%; transform:translateY(-50%)}
+.lb-prev{left:14px} .lb-next{right:14px}
+
+/* ---------- Séjours ---------- */
+.sejours{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
+@media (max-width:760px){ .sejours{grid-template-columns:1fr} }
+.sejour{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+.sejour h3{font-size:1.6rem; margin-bottom:8px}
+.sejour p{margin:0; color:var(--muted)}
+.sejour .tag{display:inline-block; margin-bottom:12px; font-size:.8rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--blue)}
+
+/* ---------- Demande ---------- */
+.demande-sec{background:var(--bg2)}
+.demande-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start}
+@media (max-width:920px){ .demande-grid{grid-template-columns:1fr} }
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+.card h3{font-size:1.6rem; margin-bottom:10px}
+.card p{color:var(--muted)}
+.field{margin-bottom:16px}
+.field label{display:block; font-weight:600; font-size:.92rem; margin-bottom:6px}
+.field input,.field select{
+  width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+  background:var(--surface2); color:var(--ink); font-size:1rem;
+}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:520px){ .field-row{grid-template-columns:1fr} }
+#recap{
+  background:var(--surface2); border:1px dashed var(--line); border-radius:12px; padding:18px;
+  white-space:pre-wrap; font-size:.97rem; min-height:120px;
+}
+.copy-ok{color:var(--gold); font-weight:600; font-size:.92rem; min-height:1.4em; display:block; margin-top:8px}
+.tarif-note{border-left:3px solid var(--gold); padding:4px 0 4px 16px; margin:18px 0}
+.tarif-note p{margin:0}
+
+/* ---------- Presse / source ---------- */
+.presse{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:34px; display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:center}
+@media (max-width:700px){ .presse{grid-template-columns:1fr} }
+.presse .quote{font-family:"Cormorant Garamond",serif; font-size:4.6rem; line-height:.6; color:var(--gold-soft)}
+.presse blockquote{margin:0; font-family:"Cormorant Garamond",serif; font-size:clamp(1.35rem,2.6vw,1.7rem); font-style:italic; line-height:1.35}
+.presse cite{display:block; margin-top:12px; font-family:"Jost",sans-serif; font-style:normal; font-size:.95rem; color:var(--muted)}
+.no-avis{margin-top:22px; color:var(--muted); font-size:.97rem}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px}
+.faq details{background:var(--surface); border:1px solid var(--line); border-radius:14px; margin-bottom:12px; overflow:hidden}
+.faq summary{cursor:pointer; padding:18px 22px; font-weight:600; font-size:1.05rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; font-size:1.5rem; color:var(--gold); font-weight:400}
+.faq details[open ] summary::after{content:"–"}
+.faq .ans{padding:0 22px 20px; color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact-sec{background:var(--navy); color:var(--on-navy)}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+@media (max-width:860px){ .contact-grid{grid-template-columns:1fr} }
+.contact-card{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:30px}
+.contact-card h3{font-size:1.7rem; margin-bottom:12px; color:#fff}
+.contact-card p{color:var(--on-navy-muted)}
+.contact-card a{color:var(--gold-soft)}
+.contact-card .big{font-family:"Cormorant Garamond",serif; font-size:1.5rem; color:#fff; line-height:1.3}
+
+/* ---------- Web Rénov ---------- */
+.wr-sec{background:linear-gradient(160deg, var(--navy) 0%, var(--navy2) 60%, #1a1206 130%); color:var(--on-navy); border-top:4px solid var(--gold)}
+.wr-sec .sec-head h2{color:#fff}
+.wr-sec .sec-head p{color:var(--on-navy-muted)}
+.wr-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+@media (max-width:820px){ .wr-grid{grid-template-columns:1fr} }
+.wr-card{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16); border-radius:var(--radius); padding:32px; display:flex; flex-direction:column}
+.wr-card h3{color:#fff; font-size:1.8rem; margin-bottom:6px}
+.wr-card .price{font-family:"Cormorant Garamond",serif; font-size:2.6rem; color:var(--gold-soft); line-height:1.1}
+.wr-card .price small{font-size:1.1rem; color:var(--on-navy-muted)}
+.wr-card ul{margin:16px 0 24px; padding:0; list-style:none; color:var(--on-navy-muted); flex:1}
+.wr-card li{padding:7px 0 7px 26px; position:relative}
+.wr-card li::before{content:"✓"; position:absolute; left:0; color:var(--gold-soft); font-weight:700}
+.wr-card .btn{width:100%}
+footer.site{padding:34px 0 44px; background:var(--navy); color:var(--on-navy-muted); border-top:1px solid rgba(255,255,255,.1)}
+footer.site .wrap{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center}
+footer.site .sig{font-family:"Cormorant Garamond",serif; font-size:1.25rem; color:#fff}
+footer.site a{color:var(--gold-soft)}
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#haut">Le Secretain<small>Meublé de tourisme · Bourges</small></a>
+    <nav aria-label="Navigation principale">
+      <a href="#studio">Le studio</a>
+      <a href="#journee">Une journée</a>
+      <a href="#bourges">Bourges à pied</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#sejours">Séjours</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="#demande">Demander une disponibilité</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="haut" style="padding:0">
+  <img class="bg" src="assets/hero-cathedrale.jpg" alt="La cathédrale Saint-Étienne de Bourges et ses jardins, à quelques pas du Secretain" />
+  <div class="wrap hero-inner">
+    <div class="stars" aria-label="Meublé classé deux étoiles">★★</div>
+    <h1>Le Secretain</h1>
+    <p class="tagline">Un studio classé 2 étoiles au pied du centre historique de Bourges — la cathédrale, les ruelles à colombages et les commerces, à quelques pas de votre porte.</p>
+    <div class="hero-badges">
+      <span>🏠 Studio en rez-de-chaussée</span>
+      <span>📍 7 bis rue du Secretain, Bourges</span>
+      <span>⭐ Meublé de tourisme classé 2 étoiles</span>
+      <span>👋 Accueil par Michel</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#demande">Demander une disponibilité</a>
+      <a class="btn btn-light" href="#studio">Découvrir le studio</a>
+    </div>
+  </div>
+  <span class="hero-caption">Photo d'ambiance — la cathédrale de Bourges et le jardin de l'Archevêché</span>
+</section>
+
+<!-- ================= FAITS ================= -->
+<div class="facts" aria-label="Le Secretain en un coup d'œil">
+  <div class="wrap">
+    <div class="fact"><b>2 étoiles</b><span>Classement officiel « meublé de tourisme » — confort et équipements contrôlés</span></div>
+    <div class="fact"><b>Rez-de-chaussée</b><span>Studio au rez-de-chaussée d'un petit immeuble : on pose ses valises sans escalier</span></div>
+    <div class="fact"><b>À quelques pas</b><span>Du centre historique, de ses ruelles médiévales et des commerces de Bourges</span></div>
+    <div class="fact"><b>2028</b><span>Bourges, Capitale européenne de la culture — le Secretain est aux premières loges</span></div>
+  </div>
+</div>
+
+<!-- ================= LE STUDIO ================= -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Le studio</span>
+      <h2>Petit par la taille, grand par l'emplacement</h2>
+      <p>Le Secretain est un meublé de tourisme au format studio, installé au rez-de-chaussée d'un petit immeuble de la rue du Secretain, dans le centre de Bourges. Un pied-à-terre simple et bien placé, pensé pour visiter la ville à pied.</p>
+    </div>
+    <div class="studio-grid">
+      <div class="reveal">
+        <p class="lead">Ici, pas besoin de voiture une fois arrivé : <strong>le centre historique est à quelques pas</strong>, avec ses maisons à pans de bois, ses places animées et ses commerces. Le matin, on sort chercher le pain ; le soir, on suit le parcours bleu des Nuits Lumière jusqu'à la cathédrale illuminée.</p>
+        <p>Le logement est <strong>classé 2 étoiles</strong> au titre des meublés de tourisme : un classement officiel, attribué après visite, qui garantit un niveau de confort et d'équipement vérifié. Et derrière l'adresse, il y a un hôte : <strong>Michel vous accueille</strong> et connaît sa ville — la dimension personnelle qui change un séjour.</p>
+        <div class="atouts">
+          <div class="atout">
+            <div class="ic" aria-hidden="true">🧭</div>
+            <h3>Tout à pied</h3>
+            <p>Centre historique, cathédrale, palais Jacques Cœur et commerces se rejoignent en marchant, depuis la porte du studio.</p>
+          </div>
+          <div class="atout">
+            <div class="ic" aria-hidden="true">🪜</div>
+            <h3>Zéro escalier</h3>
+            <p>Le rez-de-chaussée facilite l'arrivée avec bagages et convient aux voyageurs qui préfèrent éviter les étages.</p>
+          </div>
+          <div class="atout">
+            <div class="ic" aria-hidden="true">⭐</div>
+            <h3>Classé 2 étoiles</h3>
+            <p>Le classement « meublé de tourisme » atteste d'équipements et d'un confort contrôlés par un organisme habilité.</p>
+          </div>
+          <div class="atout">
+            <div class="ic" aria-hidden="true">🤝</div>
+            <h3>Un hôte, pas une boîte à clés</h3>
+            <p>Michel accueille ses voyageurs en personne : conseils d'adresses, idées de visite et connaissance du quartier.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <figure class="photo-frame" style="margin:0">
+          <img src="assets/studio-ambiance.jpg" alt="Intérieur lumineux d'un studio meublé : coin nuit, canapé, table et cuisine équipée" loading="lazy" />
+          <figcaption class="photo-tag">Photo d'ambiance — l'intérieur du studio vous est présenté par Michel lors de votre demande</figcaption>
+        </figure>
+        <div class="fiche">
+          <h3>Fiche d'identité du meublé</h3>
+          <dl>
+            <div class="row"><dt>Nom</dt><dd>Meublé de tourisme « Le Secretain »</dd></div>
+            <div class="row"><dt>Adresse</dt><dd>7 bis rue du Secretain, 18000 Bourges</dd></div>
+            <div class="row"><dt>Type</dt><dd>Studio meublé, logement entier</dd></div>
+            <div class="row"><dt>Situation</dt><dd>Rez-de-chaussée d'un petit immeuble</dd></div>
+            <div class="row"><dt>Classement</dt><dd>2 étoiles — meublé de tourisme</dd></div>
+            <div class="row"><dt>Quartier</dt><dd>À quelques pas du centre historique et des commerces</dd></div>
+            <div class="row"><dt>Votre hôte</dt><dd>Michel</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UNE JOURNÉE ================= -->
+<section class="timeline-sec" id="journee">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Le séjour, heure par heure</span>
+      <h2>Une journée au Secretain</h2>
+      <p>Depuis le studio, Bourges se vit à pied, du premier café aux illuminations du soir. Voici à quoi ressemble une journée type de vos voyageurs.</p>
+    </div>
+    <div class="timeline">
+      <div class="tstep reveal">
+        <span class="dot" aria-hidden="true">☕</span>
+        <span class="heure">Matin — 8 h</span>
+        <h3>Le centre s'éveille</h3>
+        <p>Les commerces du centre historique ouvrent à quelques pas : boulangerie, café en terrasse, puis première flânerie dans les ruelles pavées bordées de maisons à colombages, comme la rue Bourbonnoux.</p>
+      </div>
+      <div class="tstep reveal">
+        <span class="dot" aria-hidden="true">⛪</span>
+        <span class="heure">Matinée — 10 h</span>
+        <h3>La cathédrale Saint-Étienne</h3>
+        <p>Chef-d'œuvre gothique inscrit au patrimoine mondial de l'UNESCO depuis 1992, célèbre pour ses cinq portails sculptés et ses vitraux du XIII<sup>e</sup> siècle. Le jardin de l'Archevêché, à ses pieds, offre la plus belle vue sur son chevet.</p>
+      </div>
+      <div class="tstep reveal">
+        <span class="dot" aria-hidden="true">🏰</span>
+        <span class="heure">Après-midi — 14 h</span>
+        <h3>Le palais Jacques Cœur</h3>
+        <p>L'hôtel particulier du grand argentier de Charles VII, joyau du gothique flamboyant, puis les musées du centre : l'hôtel Lallemant et ses arts décoratifs, le musée Estève, le Muséum d'histoire naturelle.</p>
+      </div>
+      <div class="tstep reveal">
+        <span class="dot" aria-hidden="true">🌿</span>
+        <span class="heure">Fin de journée — 17 h</span>
+        <h3>Les Marais de Bourges</h3>
+        <p>135 hectares de jardins maraîchers traversés de canaux, au pied de la vieille ville : on y marche entre les parcelles cultivées, à quelques minutes du centre, avec la cathédrale en toile de fond.</p>
+      </div>
+      <div class="tstep reveal">
+        <span class="dot" aria-hidden="true">🌙</span>
+        <span class="heure">Soir — à la nuit tombée</span>
+        <h3>Les Nuits Lumière</h3>
+        <p>Le parcours lumineux bleu de Bourges relie les monuments du centre historique : façades, ruelles et cathédrale se parent de lumière. La balade commence quasiment au pas de la porte du Secretain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOURGES À PIED ================= -->
+<section id="bourges">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Le quartier &amp; les environs</span>
+      <h2>Bourges à pied, depuis le Secretain</h2>
+      <p>Ville d'art et d'histoire, future Capitale européenne de la culture 2028, Bourges concentre ses trésors dans son centre — exactement là où se trouve le studio.</p>
+    </div>
+    <div class="lieux">
+      <article class="lieu reveal">
+        <img src="assets/cathedrale-galerie.jpg" alt="La cathédrale Saint-Étienne de Bourges vue depuis le jardin de l'Archevêché" loading="lazy" />
+        <div class="body">
+          <h3>Cathédrale Saint-Étienne</h3>
+          <p>L'une des plus belles cathédrales gothiques de France, patrimoine mondial de l'UNESCO. Sa particularité : pas de transept, une envolée de doubles arcs-boutants et des vitraux médiévaux d'une richesse rare.</p>
+          <span class="dist">DANS LE CENTRE HISTORIQUE</span>
+        </div>
+      </article>
+      <article class="lieu reveal">
+        <img src="assets/palais-jacques-coeur.jpg" alt="Le palais Jacques Cœur à Bourges, façade gothique flamboyante et sa statue" loading="lazy" />
+        <div class="body">
+          <h3>Palais Jacques Cœur</h3>
+          <p>La demeure du marchand le plus célèbre du XV<sup>e</sup> siècle, négociant devenu grand argentier du roi Charles VII. Tourelles, sculptures et devise « À vaillans cuers, riens impossible » gravée dans la pierre.</p>
+          <span class="dist">DANS LE CENTRE HISTORIQUE</span>
+        </div>
+      </article>
+      <article class="lieu reveal">
+        <img src="assets/rue-bourbonnoux.jpg" alt="La rue Bourbonnoux à Bourges et ses maisons à pans de bois colorées" loading="lazy" />
+        <div class="body">
+          <h3>Ruelles à colombages</h3>
+          <p>Bourges conserve des centaines de maisons à pans de bois des XV<sup>e</sup> et XVI<sup>e</sup> siècles. La rue Bourbonnoux et la place Gordaine, avec leurs cafés, sont le cœur battant de la vieille ville.</p>
+          <span class="dist">À QUELQUES PAS DU STUDIO</span>
+        </div>
+      </article>
+      <article class="lieu reveal">
+        <img src="assets/vitraux.jpg" alt="Les vitraux médiévaux de la cathédrale de Bourges baignés de lumière colorée" loading="lazy" />
+        <div class="body">
+          <h3>Les vitraux de la cathédrale</h3>
+          <p>Plus de 8 000 m² de verrières racontent la Bible en images de lumière. À voir aux heures où le soleil traverse les lancettes du chœur : la pierre devient bleue, rouge et or.</p>
+          <span class="dist">DANS LE CENTRE HISTORIQUE</span>
+        </div>
+      </article>
+      <article class="lieu reveal">
+        <img src="assets/marais.jpg" alt="Vue aérienne des Marais de Bourges, jardins et canaux avec la cathédrale à l'horizon" loading="lazy" />
+        <div class="body">
+          <h3>Les Marais de Bourges</h3>
+          <p>Un écrin de nature en pleine ville : jardins potagers, canaux et chemins de halage hérités des maraîchers d'autrefois. Le lieu préféré des Berruyers pour marcher, courir ou simplement respirer.</p>
+          <span class="dist">AU PIED DE LA VIEILLE VILLE</span>
+        </div>
+      </article>
+      <article class="lieu reveal">
+        <img src="assets/nuits-lumiere-rue.jpg" alt="Une ruelle de Bourges baignée de lumière bleue pendant les Nuits Lumière, cathédrale dorée au bout" loading="lazy" />
+        <div class="body">
+          <h3>Les Nuits Lumière</h3>
+          <p>Chaque soir de saison, un parcours scénographié en lumière bleue relie les monuments du centre. Une signature de Bourges, née ici en 1999, copiée depuis dans le monde entier.</p>
+          <span class="dist">LE PARCOURS TRAVERSE LE QUARTIER</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIE ================= -->
+<section class="galerie-sec" id="galerie" style="padding-top:84px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Galerie</span>
+      <h2>Bourges, telle que vos voyageurs la verront</h2>
+      <p>Le meublé ne diffuse pas de photos de son intérieur en ligne : la galerie montre donc les lieux réels qui entourent le studio — la ville que l'on découvre dès la porte franchie — ainsi qu'une photo d'ambiance du type d'intérieur proposé, signalée comme telle.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer la galerie">
+      <button type="button" data-filter="tous" aria-pressed="true">Tout</button>
+      <button type="button" data-filter="patrimoine" aria-pressed="false">Patrimoine</button>
+      <button type="button" data-filter="quartier" aria-pressed="false">Le quartier</button>
+      <button type="button" data-filter="nuit" aria-pressed="false">Bourges la nuit</button>
+      <button type="button" data-filter="ambiance" aria-pressed="false">Ambiance studio</button>
+    </div>
+    <div class="grid-galerie" id="gridGalerie">
+      <button type="button" class="gitem" data-cat="patrimoine" data-full="assets/hero-cathedrale.jpg" data-cap="La cathédrale Saint-Étienne et le jardin de l'Archevêché — Bourges">
+        <img src="assets/cathedrale-galerie.jpg" alt="La cathédrale de Bourges et ses jardins" loading="lazy" />
+        <figcaption>La cathédrale et ses jardins</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="patrimoine" data-full="assets/vitraux.jpg" data-cap="Les vitraux du XIIIe siècle de la cathédrale de Bourges">
+        <img src="assets/vitraux.jpg" alt="Vitraux médiévaux de la cathédrale de Bourges" loading="lazy" />
+        <figcaption>Les vitraux de la cathédrale</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="patrimoine" data-full="assets/palais-jacques-coeur.jpg" data-cap="Le palais Jacques Cœur, hôtel particulier du XVe siècle au cœur de Bourges">
+        <img src="assets/palais-jacques-coeur.jpg" alt="Le palais Jacques Cœur à Bourges" loading="lazy" />
+        <figcaption>Le palais Jacques Cœur</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="quartier" data-full="assets/rue-bourbonnoux.jpg" data-cap="La rue Bourbonnoux et ses maisons à pans de bois, dans le centre historique de Bourges">
+        <img src="assets/rue-bourbonnoux.jpg" alt="Maisons à colombages rue Bourbonnoux à Bourges" loading="lazy" />
+        <figcaption>Rue Bourbonnoux, maisons à colombages</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="quartier" data-full="assets/marais.jpg" data-cap="Les Marais de Bourges : 135 hectares de jardins et de canaux au pied de la vieille ville">
+        <img src="assets/marais.jpg" alt="Les Marais de Bourges vus du ciel" loading="lazy" />
+        <figcaption>Les Marais de Bourges</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="nuit" data-full="assets/nuits-lumiere-rue.jpg" data-cap="Les Nuits Lumière : une ruelle du centre baignée de bleu, la cathédrale dorée au bout">
+        <img src="assets/nuits-lumiere-rue.jpg" alt="Ruelle de Bourges en lumière bleue pendant les Nuits Lumière" loading="lazy" />
+        <figcaption>Nuits Lumière — la rue bleue</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="nuit" data-full="assets/nuits-lumiere-cathedrale.jpg" data-cap="La cathédrale de Bourges illuminée pendant les Nuits Lumière">
+        <img src="assets/nuits-lumiere-cathedrale.jpg" alt="La cathédrale de Bourges illuminée la nuit" loading="lazy" />
+        <figcaption>Nuits Lumière — la cathédrale</figcaption>
+      </button>
+      <button type="button" class="gitem" data-cat="ambiance" data-full="assets/studio-ambiance.jpg" data-cap="Photo d'ambiance : le type d'intérieur d'un studio meublé — coin nuit, salon, table et cuisine équipée. L'intérieur réel du Secretain est présenté par Michel lors de la demande.">
+        <span class="amb">Ambiance</span>
+        <img src="assets/studio-ambiance.jpg" alt="Photo d'ambiance d'un studio meublé lumineux" loading="lazy" />
+        <figcaption>Ambiance studio (photo d'illustration)</figcaption>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <div class="lb-btns"><button type="button" id="lbClose" aria-label="Fermer">✕</button></div>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" src="assets/cathedrale-galerie.jpg" alt="Photo de la galerie en plein écran" />
+  <p id="lbCap"></p>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<!-- ================= SÉJOURS ================= -->
+<section id="sejours">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Pour quels séjours ?</span>
+      <h2>Quatre bonnes raisons de poser ses valises au Secretain</h2>
+    </div>
+    <div class="sejours">
+      <article class="sejour reveal">
+        <span class="tag">Week-end patrimoine</span>
+        <h3>Deux jours, mille ans d'histoire</h3>
+        <p>Cathédrale UNESCO, palais Jacques Cœur, maisons à colombages, marais et Nuits Lumière : le programme d'un week-end entier tient dans le centre historique, sans jamais reprendre la voiture.</p>
+      </article>
+      <article class="sejour reveal">
+        <span class="tag">Printemps de Bourges</span>
+        <h3>Le festival, puis le calme</h3>
+        <p>Chaque printemps, le festival fait vibrer toute la ville. Dormir dans un studio de quartier, à quelques pas des scènes et des rues animées, c'est profiter de la fête… et retrouver le silence pour dormir.</p>
+      </article>
+      <article class="sejour reveal">
+        <span class="tag">Capitale culturelle 2028</span>
+        <h3>Bourges avant tout le monde</h3>
+        <p>Bourges sera Capitale européenne de la culture en 2028 : expositions, créations et événements essaiment déjà dans la ville. Le Secretain place vos voyageurs au cœur de ce bouillonnement.</p>
+      </article>
+      <article class="sejour reveal">
+        <span class="tag">Étape &amp; déplacement</span>
+        <h3>Une halte simple sur la route du Berry</h3>
+        <p>Rez-de-chaussée, logement entier, hôte joignable et de bon conseil : le studio convient aussi aux haltes professionnelles, aux visites de famille et aux étapes sur la Route Jacques Cœur.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMANDE / TARIFS ================= -->
+<section class="demande-sec" id="demande">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tarifs &amp; réservation</span>
+      <h2>Demander une disponibilité à Michel</h2>
+      <p>Le Secretain ne publie pas de grille tarifaire en ligne : le tarif dépend des dates et de la durée du séjour, et se confirme directement auprès de votre hôte. Préparez votre demande en quelques secondes :</p>
+    </div>
+    <div class="demande-grid">
+      <div class="card reveal">
+        <h3>Votre demande de séjour</h3>
+        <form id="demandeForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="dArrivee">Arrivée</label>
+              <input type="date" id="dArrivee" required />
+            </div>
+            <div class="field">
+              <label for="dDepart">Départ</label>
+              <input type="date" id="dDepart" required />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dVoyageurs">Voyageurs</label>
+              <select id="dVoyageurs">
+                <option value="1 personne">1 personne</option>
+                <option value="2 personnes" selected>2 personnes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dMotif">Motif du séjour</label>
+              <select id="dMotif">
+                <option value="un week-end patrimoine à Bourges">Week-end patrimoine</option>
+                <option value="le Printemps de Bourges">Printemps de Bourges</option>
+                <option value="un déplacement / une visite de famille">Déplacement / famille</option>
+                <option value="une étape dans le Berry">Étape dans le Berry</option>
+                <option value="un séjour à Bourges">Autre séjour</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dNom">Votre prénom (ou nom)</label>
+            <input type="text" id="dNom" placeholder="Ex. : Camille" autocomplete="name" />
+          </div>
+          <button class="btn btn-blue" type="submit" style="width:100%">Préparer ma demande</button>
+        </form>
+      </div>
+      <div class="card reveal">
+        <h3>Le message, prêt à envoyer</h3>
+        <div class="tarif-note">
+          <p><strong>Tarif :</strong> confirmé par Michel selon vos dates — aucune grille publique n'existe pour ce meublé, et cette page préfère vous le dire plutôt que d'afficher un prix inventé.</p>
+        </div>
+        <div id="recap" aria-live="polite">Choisissez vos dates, puis cliquez sur « Préparer ma demande » : votre texte de demande s'écrira ici, prêt à copier et à transmettre à Michel avec votre réservation.</div>
+        <button class="btn btn-gold" type="button" id="btnCopy" style="width:100%; margin-top:16px">Copier ma demande</button>
+        <span class="copy-ok" id="copyOk" role="status"></span>
+        <p style="margin-bottom:0">Astuce : précisez à Michel l'heure approximative de votre arrivée — le rez-de-chaussée rend l'accueil simple, même avec des bagages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESSE ================= -->
+<section id="presse" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Références publiques</span>
+      <h2>Le Secretain, dans la sélection des hébergements de Bourges</h2>
+    </div>
+    <div class="presse reveal">
+      <div class="quote" aria-hidden="true">“</div>
+      <div>
+        <blockquote>Le Meublé de tourisme « Le Secretain » constitue une option clairement orientée vers la découverte de Bourges. Situé 7 bis rue du Secretain, il est présenté comme un studio au rez-de-chaussée d'un petit immeuble, à quelques pas du centre historique et des commerces. Le logement bénéficie d'un classement deux étoiles.</blockquote>
+        <cite>— Le Mag Tourisme, « Les 10 meilleurs Airbnb à Bourges » · <a href="https://www.lemagtourisme.fr/meilleurs-airbnb-bourges/" target="_blank" rel="noopener">Lire la sélection</a></cite>
+      </div>
+    </div>
+    <p class="no-avis reveal">Avis voyageurs : ce meublé ne publie pas d'avis clients sur une plateforme publique à ce jour. Plutôt que d'en inventer, cette page s'appuie sur ce qui est vérifiable : le classement officiel 2 étoiles, l'adresse, et cette sélection de presse. Les premiers avis de vos voyageurs auront d'autant plus de valeur.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Avant de réserver</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Où se trouve exactement le Secretain ?</summary>
+        <div class="ans">Au 7 bis rue du Secretain, 18000 Bourges (Cher, Centre-Val de Loire), dans un petit immeuble du centre-ville, à quelques pas du centre historique et des commerces.</div>
+      </details>
+      <details>
+        <summary>Quel type de logement est-ce ?</summary>
+        <div class="ans">Un studio meublé entier, situé en rez-de-chaussée, classé 2 étoiles au titre des meublés de tourisme — un classement officiel qui garantit un niveau d'équipement et de confort contrôlé.</div>
+      </details>
+      <details>
+        <summary>Qui nous accueille sur place ?</summary>
+        <div class="ans">Michel, votre hôte. C'est lui qui accueille les voyageurs, remet les clés et partage ses conseils pour découvrir Bourges.</div>
+      </details>
+      <details>
+        <summary>Quels sont les tarifs ?</summary>
+        <div class="ans">Le meublé ne publie pas de grille tarifaire en ligne : le prix dépend des dates, de la durée et de la saison (un séjour pendant le Printemps de Bourges ne se tarife pas comme une nuit d'hiver). Utilisez le formulaire de demande ci-dessus : Michel vous confirme le tarif exact avant tout engagement.</div>
+      </details>
+      <details>
+        <summary>Que peut-on visiter à pied depuis le studio ?</summary>
+        <div class="ans">L'essentiel de Bourges : la cathédrale Saint-Étienne (UNESCO), le palais Jacques Cœur, les ruelles à colombages et la place Gordaine, les musées du centre, les Marais et, le soir venu, le parcours des Nuits Lumière.</div>
+      </details>
+      <details>
+        <summary>Le rez-de-chaussée, c'est un avantage ?</summary>
+        <div class="ans">Oui, pour beaucoup de voyageurs : pas d'escalier avec les valises, arrivée et départ simplifiés, et un accès facilité pour les personnes qui préfèrent éviter les étages.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Contact &amp; accès</span>
+      <h2>Nous trouver, nous écrire</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>L'adresse</h3>
+        <p class="big">Meublé Le Secretain<br />7 bis rue du Secretain<br />18000 Bourges — Cher, Centre-Val de Loire</p>
+        <p>Votre hôte : <strong style="color:#fff">Michel</strong>. Le meublé ne publie ni téléphone ni e-mail directs : les demandes passent par le formulaire de disponibilité de cette page et par les plateformes où le logement est référencé.</p>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=7+bis+rue+du+Secretain+18000+Bourges" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Repères depuis le studio</h3>
+        <p>🚶 <strong style="color:#fff">Centre historique &amp; commerces</strong> — à quelques pas, tout se fait à pied.</p>
+        <p>⛪ <strong style="color:#fff">Cathédrale Saint-Étienne</strong> — dans le centre historique, par les ruelles à colombages.</p>
+        <p>🌿 <strong style="color:#fff">Marais de Bourges</strong> — au pied de la vieille ville, pour la balade du matin ou du soir.</p>
+        <p>🌙 <strong style="color:#fff">Nuits Lumière</strong> — le parcours bleu traverse le quartier dès la nuit tombée.</p>
+        <a class="btn btn-light" href="#demande">Faire une demande de séjour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WEB RÉNOV ================= -->
+<section class="wr-sec" id="commande">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ce site vous plaît ?</span>
+      <h2>Ce site est la deuxième proposition Web Rénov pour Le Secretain</h2>
+      <p>Un site complet, vivant, qui raconte votre studio et donne envie de réserver — photos, galerie, parcours de visite, demande de disponibilité. Il peut devenir le vôtre, en ligne sous votre nom, avec vos vraies photos dès que vous les partagez.</p>
+    </div>
+    <div class="wr-grid">
+      <div class="wr-card reveal">
+        <h3>La création de votre site</h3>
+        <div class="price">299,90 € <small>— paiement unique, campagne standard</small></div>
+        <ul>
+          <li>Ce site complet, adapté à vos textes et vos photos</li>
+          <li>Mise en ligne et réglages de lancement inclus</li>
+          <li>Galerie, sections Bourges et demande de disponibilité</li>
+          <li>Optimisé téléphone, tablette et ordinateur</li>
+        </ul>
+        <a class="btn btn-gold" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      </div>
+      <div class="wr-card reveal">
+        <h3>L'abonnement tranquillité</h3>
+        <div class="price">59,90 €<small> /mois — hébergement &amp; suivi</small></div>
+        <ul>
+          <li>Hébergement et nom de domaine gérés pour vous</li>
+          <li>Mises à jour de vos textes, photos et tarifs</li>
+          <li>Suivi et petites évolutions chaque mois</li>
+          <li>Un interlocuteur unique : Web Rénov par Clipia</li>
+        </ul>
+        <a class="btn btn-blue" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="sig">Web Rénov par Clipia</span>
+    <span>Le Secretain — 7 bis rue du Secretain, 18000 Bourges · Meublé de tourisme classé 2 étoiles</span>
+    <span>Sources : <a href="https://www.lemagtourisme.fr/meilleurs-airbnb-bourges/" target="_blank" rel="noopener">Le Mag Tourisme</a> · Photos d'ambiance de Bourges signalées comme telles</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Progress bar */
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Reveal */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.05, rootMargin:'500px 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ if(io){ io.observe(el); } else { el.classList.add('in'); } });
+  /* Filet de sécurité : tout le contenu devient visible même sans défilement */
+  setTimeout(function(){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }, 1500);
+
+  /* Gallery filter */
+  var filterBtns = document.querySelectorAll('.filters button');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gitem'));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      items.forEach(function(it){ it.hidden = !(f === 'tous' || it.getAttribute('data-cat') === f); });
+    });
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById('lightbox'),
+      lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'),
+      current = 0;
+  function visibleItems(){ return items.filter(function(it){ return !it.hidden; }); }
+  function show(idx){
+    var vis = visibleItems(); if(!vis.length) return;
+    current = ((idx % vis.length) + vis.length) % vis.length;
+    var it = vis[current];
+    lbImg.src = it.getAttribute('data-full');
+    lbImg.alt = it.querySelector('img').alt;
+    lbCap.textContent = it.getAttribute('data-cap');
+  }
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      var vis = visibleItems();
+      show(vis.indexOf(it));
+      lb.classList.add('open');
+      document.getElementById('lbClose').focus();
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(current - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(current + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') show(current - 1);
+    if(e.key === 'ArrowRight') show(current + 1);
+  });
+
+  /* Demande de séjour */
+  var form = document.getElementById('demandeForm');
+  var recap = document.getElementById('recap');
+  var copyOk = document.getElementById('copyOk');
+  var lastText = '';
+  function fmtDate(v){
+    if(!v) return '';
+    var d = new Date(v + 'T12:00:00');
+    return d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = document.getElementById('dArrivee').value;
+    var d = document.getElementById('dDepart').value;
+    var voy = document.getElementById('dVoyageurs').value;
+    var motif = document.getElementById('dMotif').value;
+    var nom = document.getElementById('dNom').value.trim();
+    if(!a || !d){ recap.textContent = 'Choisissez une date d\u2019arrivée et une date de départ pour préparer votre demande.'; return; }
+    var nuits = Math.round((new Date(d) - new Date(a)) / 86400000);
+    if(nuits <= 0){ recap.textContent = 'La date de départ doit être après la date d\u2019arrivée — vérifiez vos dates, puis réessayez.'; return; }
+    lastText =
+      'Bonjour Michel,\n\n' +
+      'Je souhaite séjourner au Secretain (7 bis rue du Secretain, Bourges) pour ' + motif + '.\n' +
+      '• Arrivée : ' + fmtDate(a) + '\n' +
+      '• Départ : ' + fmtDate(d) + '\n' +
+      '• Durée : ' + nuits + ' nuit' + (nuits > 1 ? 's' : '') + '\n' +
+      '• Voyageurs : ' + voy + '\n\n' +
+      'Pouvez-vous me confirmer la disponibilité et le tarif pour ces dates ?\n' +
+      'Merci beaucoup !' + (nom ? '\n' + nom : '');
+    recap.textContent = lastText;
+    copyOk.textContent = '';
+  });
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var text = lastText || recap.textContent;
+    function done(){ copyOk.textContent = '✓ Demande copiée — vous pouvez la coller dans votre message à Michel.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
