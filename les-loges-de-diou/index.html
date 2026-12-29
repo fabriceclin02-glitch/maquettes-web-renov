@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Loges de Diou — Gîte, chambres d'hôtes & halte Van Life à Diou (Allier)</title>
+<meta name="description" content="À Diou, dans l'Allier, une ferme de Sologne bourbonnaise qui accueille trois façons de dormir : un gîte à colombages pour 7 personnes avec piscine, 3 chambres d'hôtes et une halte Van Life dès 12,50 €. À 12 km du PAL, au bord de la route de Sept-Fons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f4ec; --bg2:#efe9da; --card:#fffdf7; --ink:#22301f; --ink2:#4c5a45;
+  --line:#ddd5bf; --green:#2e4a2c; --green2:#3f6339; --terra:#b4552d; --terra2:#96431f;
+  --gold:#c99b3f; --night:#16241a; --night2:#1e3324;
+  --shadow:0 10px 30px rgba(34,48,31,.14);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131c14; --bg2:#182419; --card:#1c2a1e; --ink:#ece7d6; --ink2:#b9c2ab;
+    --line:#33452f; --green:#7fae74; --green2:#9cc491; --terra:#e08a5f; --terra2:#eda87e;
+    --gold:#dcb264; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+a{color:var(--terra)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:12px}
+.sec-head p{color:var(--ink2);font-size:1.06rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-call{background:var(--terra);color:#fff}
+.btn-call:hover{background:var(--terra2)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--green)}
+header.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{font-family:"Playfair Display",serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+nav.links a:hover{background:var(--bg2)}
+.nav-tel{margin-left:8px;background:var(--green);color:#fff !important}
+@media (prefers-color-scheme: dark){.nav-tel{background:var(--green2);color:#12240f !important}}
+@media(max-width:860px){nav.links a:not(.nav-tel){display:none}}
+@media(max-width:640px){
+  .nav-in{gap:10px}
+  .logo{font-size:1.02rem;white-space:normal;line-height:1.1}
+  .logo small{display:none}
+  nav.links{flex-wrap:nowrap;margin-left:auto}
+  .nav-tel{white-space:nowrap;padding:10px 14px;font-size:.88rem;margin-left:0}
+  .dist-list{padding:8px 18px}
+  .dist-list li{flex-wrap:wrap;gap:2px 12px}
+  table.prices th,table.prices td{padding:12px 13px;font-size:.92rem}
+  table.prices td:last-child{white-space:normal}
+  .pool-badge{font-size:.8rem}
+  .hero img.bg{height:118vh;min-height:660px}
+  .photo-badge{display:none}
+  .hero-note{display:block}
+}
+.hero-note{display:none;font-size:.78rem;color:#d8dcbf;margin-top:16px;font-weight:600}
+.hero{position:relative;padding:0;overflow:hidden;background:var(--night)}
+.hero img.bg{width:100%;height:min(88vh,760px);object-fit:cover;opacity:.92}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,24,15,.28) 0%,rgba(14,24,15,.06) 38%,rgba(14,24,15,.82) 100%)}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-content{padding:0 0 54px;color:#f5f1e2}
+.hero-content .tag{color:#eec27f}
+.hero-content h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero-content p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:56ch;margin:16px 0 26px;color:#efe9d4}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn-ghost{color:#f5f1e2;border-color:rgba(245,241,226,.55)}
+.hero-cta .btn-ghost:hover{border-color:#f5f1e2}
+.photo-badge{position:absolute;top:16px;right:16px;background:rgba(10,18,11,.72);color:#f0ead2;font-size:.74rem;font-weight:700;padding:7px 12px;border-radius:999px;letter-spacing:.04em;z-index:3;max-width:78vw;text-align:right}
+.pool-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,18,11,.66);border:1px solid rgba(240,234,210,.35);color:#f0ead2;border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:700;margin-bottom:18px;width:fit-content;max-width:100%}
+.pool-badge .dot{width:9px;height:9px;border-radius:50%;background:#8fd07a;box-shadow:0 0 0 4px rgba(143,208,122,.25);flex:none}
+.pool-badge.closed .dot{background:#e0a35f;box-shadow:0 0 0 4px rgba(224,163,95,.25)}
+.stats{background:var(--green);color:#f3eddc}
+@media (prefers-color-scheme: dark){.stats{background:var(--night2)}}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 0}
+.stat{text-align:center;padding:6px}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700}
+.stat span{font-size:.86rem;color:#d8dcbf;font-weight:600}
+@media(max-width:760px){.stats-in{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 22px;min-height:48px;font-weight:800;font-size:.98rem;cursor:pointer;font-family:inherit}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:var(--green2);color:#12240f;border-color:var(--green2)}}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start}
+@media(max-width:860px){.panel.on{grid-template-columns:1fr}}
+.panel figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.panel figure img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.fig-badge{position:absolute;left:12px;bottom:12px;background:rgba(10,18,11,.74);color:#f0ead2;font-size:.72rem;font-weight:700;padding:6px 11px;border-radius:999px}
+.panel h3{font-size:1.7rem;margin-bottom:10px}
+.panel .price{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--terra);font-weight:700;margin:6px 0 14px}
+.panel p{color:var(--ink2);margin-bottom:14px}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:16px 0 22px}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+.feats li{padding-left:26px;position:relative;font-size:.96rem}
+.feats li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:3px;background:var(--gold);transform:rotate(45deg)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.rooms{grid-template-columns:1fr}}
+.room{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.room h3{font-size:1.25rem;margin-bottom:8px}
+.room .floor{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:10px}
+.room p{color:var(--ink2);font-size:.96rem}
+.tarif-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:900px){.tarif-grid{grid-template-columns:1fr}}
+table.prices{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.prices th,table.prices td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:.97rem}
+table.prices tr:last-child th,table.prices tr:last-child td{border-bottom:none}
+table.prices td:last-child{font-weight:800;text-align:right;white-space:nowrap;color:var(--terra)}
+table.prices caption{text-align:left;font-family:"Playfair Display",serif;font-size:1.3rem;font-weight:700;padding:0 0 14px;caption-side:top}
+.src-note{font-size:.85rem;color:var(--ink2);margin-top:12px}
+.calc{background:var(--night);color:#f0ead2;border-radius:var(--radius);padding:30px}
+@media (prefers-color-scheme: dark){.calc{background:#0e1710;border:1px solid var(--line)}}
+.calc h3{font-size:1.45rem;margin-bottom:6px;color:#f5f1e2}
+.calc>p{color:#c9cfb4;font-size:.95rem;margin-bottom:8px}
+.calc label{display:block;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d9c98f;margin:16px 0 8px}
+.calc select,.calc input[type="number"]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #41543c;background:#22331f;color:#f5f1e2;font-size:1rem;font-family:inherit;min-height:50px}
+.calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc .opts{display:grid;gap:10px;margin-top:6px}
+.calc .opt{display:flex;align-items:center;gap:12px;background:#22331f;border:1px solid #41543c;border-radius:12px;padding:12px 14px;cursor:pointer;min-height:52px;text-transform:none;letter-spacing:0}
+.calc .opt input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.calc .opt span{flex:1;font-size:.95rem;color:#f0ead2}
+.calc .opt b{color:#eec27f}
+.calc-total{margin-top:22px;border-top:1px dashed #4b5f45;padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.calc-total .lbl{font-size:.9rem;color:#c9cfb4}
+.calc-total .val{font-family:"Playfair Display",serif;font-size:2rem;font-weight:700;color:#fff}
+.calc-total .detail{width:100%;font-size:.86rem;color:#aeb89b}
+.pool-band{background:var(--bg2)}
+.pool-in{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+@media(max-width:860px){.pool-in{grid-template-columns:1fr}}
+.pool-in figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.pool-in figure img{height:100%;min-height:320px;object-fit:cover;width:100%}
+.pool-specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.spec b{display:block;font-family:"Playfair Display",serif;font-size:1.3rem}
+.spec span{font-size:.86rem;color:var(--ink2)}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.places{grid-template-columns:1fr}}
+.place{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.place img{height:190px;width:100%;object-fit:cover}
+.place .body{padding:22px}
+.place .dist{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.place h3{font-size:1.25rem;margin:6px 0 8px}
+.place p{color:var(--ink2);font-size:.95rem}
+.dist-list{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 26px}
+.dist-list li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dist-list li:last-child{border-bottom:none}
+.dist-list b{color:var(--terra);white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gal figure{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(8,14,9,.78));color:#f0ead2;font-size:.78rem;font-weight:700}
+.gal .bdg{position:absolute;top:10px;left:10px;background:rgba(10,18,11,.74);color:#f0ead2;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;z-index:2}
+.gal .bdg.real{background:var(--gold);color:#241a05}
+.avis-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;max-width:820px}
+.avis-box h3{font-size:1.4rem;margin-bottom:10px}
+.avis-box p{color:var(--ink2)}
+.resa{background:var(--night);color:#f0ead2}
+@media (prefers-color-scheme: dark){.resa{background:#0e1710}}
+.resa-in{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:900px){.resa-in{grid-template-columns:1fr}}
+.resa h2{color:#f5f1e2;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:14px}
+.resa p{color:#c9cfb4}
+.resa .big-tel{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.7rem,4.5vw,2.4rem);color:#fff;text-decoration:none;margin:18px 0 6px}
+.resa form{display:grid;gap:14px}
+.resa label{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d9c98f}
+.resa input,.resa select,.resa textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #41543c;background:#22331f;color:#f5f1e2;font-size:1rem;font-family:inherit;min-height:50px;margin-top:6px}
+.resa textarea{min-height:96px;resize:vertical}
+.resa .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.resa .row2{grid-template-columns:1fr}}
+.sms-out{display:none;background:#22331f;border:1px solid #4b5f45;border-radius:14px;padding:18px}
+.sms-out.show{display:block}
+.sms-out pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;color:#f0ead2;background:#16241a;border-radius:10px;padding:14px;margin-bottom:14px}
+.sms-out .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-copy{background:transparent;border:2px solid #d9c98f;color:#f0ead2}
+.sources{font-size:.92rem;color:var(--ink2)}
+.sources li{margin-bottom:8px;margin-left:20px}
+.sources a{word-break:break-all}
+.wr{background:linear-gradient(160deg,#101d2b,#16283d 55%,#1d3a2e);color:#eef2e6}
+.wr h2{color:#fff;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:12px}
+.wr>p,.wr .wr-intro{color:#c3cfc0;max-width:64ch}
+.wr-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:820px){.wr-cards{grid-template-columns:1fr}}
+.wr-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:30px}
+.wr-card h3{color:#fff;font-size:1.35rem;margin-bottom:8px}
+.wr-card .prix{font-family:"Playfair Display",serif;font-size:2.1rem;color:#eec27f;font-weight:700}
+.wr-card .prix small{font-size:1rem;color:#c3cfc0;font-family:"Nunito Sans",sans-serif}
+.wr-card p{font-size:.95rem;margin:10px 0 22px;color:#c3cfc0}
+.wr-card .btn{width:100%}
+.btn-stripe{background:#eec27f;color:#241a05}
+.btn-stripe:hover{background:#dcb264}
+.btn-stripe2{background:#fff;color:#16283d}
+.wr-sign{margin-top:34px;text-align:center;font-family:"Playfair Display",serif;font-style:italic;font-size:1.15rem;color:#d8dcbf}
+footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--bg2);border-top:1px solid var(--line)}
+.foot{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.foot a{color:var(--ink);font-weight:700;text-decoration:none}
+.foot small{color:var(--ink2);display:block;margin-top:6px}
+.lb{position:fixed;inset:0;background:rgba(6,10,7,.94);display:none;align-items:center;justify-content:center;z-index:100;flex-direction:column;padding:20px}
+.lb.open{display:flex}
+.lb img{max-height:76vh;max-width:94vw;border-radius:12px;object-fit:contain}
+.lb p{color:#f0ead2;margin-top:16px;font-size:.95rem;text-align:center;max-width:60ch}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:18px;right:18px}
+.lb .prev{left:14px;top:50%;transform:translateY(-50%)}
+.lb .next{right:14px;top:50%;transform:translateY(-50%)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.gal img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Les Loges de Diou<small>Diou · Allier · Sologne bourbonnaise</small></a>
+    <nav class="links">
+      <a href="#hebergements">Hébergements</a>
+      <a href="#gite">Le gîte</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#piscine">Piscine</a>
+      <a href="#autour">Autour</a>
+      <a href="#galerie">Photos</a>
+      <a href="tel:+33686076042" class="nav-tel">06 86 07 60 42</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="bg" src="assets/ferme.jpg" alt="Maison à colombages de Sologne bourbonnaise avec terrasse en pierre et pelouse — photo d'ambiance">
+  <div class="hero-shade"></div>
+  <span class="photo-badge">Photo d'ambiance — les photos des Loges arriveront avec le site définitif</span>
+  <div class="hero-in">
+    <div class="wrap hero-content">
+      <div class="pool-badge" id="poolBadge"><span class="dot"></span><span id="poolBadgeTxt">Piscine chauffée : saison du 1er mai au 30 septembre</span></div>
+      <span class="tag">Ferme d'accueil · 23 route de Sept-Fons, Diou (03290)</span>
+      <h1>Trois façons de dormir à la ferme, en Sologne bourbonnaise</h1>
+      <p class="lede">Un gîte à colombages pour 7 personnes, trois chambres d'hôtes et une halte Van Life dès 12,50 € — le tout sur une même ferme de Diou, avec piscine chauffée l'été, à 12 km du parc Le PAL et à 2 km de la voie verte de l'EuroVelo 6.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+33686076042">Appeler le 06 86 07 60 42</a>
+        <a class="btn btn-ghost" href="#hebergements">Découvrir les hébergements</a>
+      </div>
+      <p class="hero-note">Photo d'ambiance — les photos des Loges arriveront avec le site définitif.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><b>3</b><span>formules d'hébergement sur la ferme</span></div>
+    <div class="stat"><b>7 pers.</b><span>dans le gîte — 3 chambres, 2 salles d'eau</span></div>
+    <div class="stat"><b>12,50 €</b><span>la nuit Van Life, tarif public de l'Office de Tourisme</span></div>
+    <div class="stat"><b>12 km</b><span>du parc Le PAL, 3 km de Dompierre-sur-Besbre</span></div>
+  </div>
+</div>
+
+<section id="hebergements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Les hébergements</span>
+      <h2>Choisissez votre façon de séjourner</h2>
+      <p>Les Loges de Diou réunissent, autour de la ferme des propriétaires, un gîte indépendant, trois chambres d'hôtes et une halte pour voyageurs en van. Cliquez sur chaque formule pour le détail.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Formules d'hébergement">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-gite">Le gîte · 7 personnes</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-chambres">Les 3 chambres d'hôtes</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-van">La halte Van Life · dès 12,50 €</button>
+    </div>
+
+    <div class="panel on" id="p-gite" role="tabpanel">
+      <figure>
+        <img src="assets/ferme.jpg" alt="Maison à colombages avec terrasse — photo d'ambiance">
+        <span class="fig-badge">Photo d'ambiance</span>
+      </figure>
+      <div>
+        <h3>Le gîte — maison authentique de Sologne</h3>
+        <p class="price">Tarif à la nuitée confirmé à l'appel</p>
+        <p>Maison indépendante à colombages, dans la ferme des propriétaires. Au rez-de-chaussée : cuisine équipée et séjour. À l'étage : trois chambres et deux salles d'eau. Dehors, le jardin, le mobilier de jardin et le barbecue — et l'après-midi, la piscine chauffée des propriétaires s'ouvre aux hôtes du gîte.</p>
+        <ul class="feats">
+          <li>3 chambres — 7 personnes</li>
+          <li>Chambre 1 : 1 lit double + 1 lit simple</li>
+          <li>Chambre 2 : 1 lit double</li>
+          <li>Chambre 3 : 2 lits simples</li>
+          <li>2 salles d'eau avec WC</li>
+          <li>Cuisine équipée, lave-vaisselle, four</li>
+          <li>Lave-linge, micro-ondes, TV / DVD</li>
+          <li>Poêle à granulés + chauffage électrique</li>
+          <li>Wi-Fi, parking privé gratuit</li>
+          <li>Draps et torchons fournis</li>
+          <li>Lit bébé sur demande</li>
+          <li>Arrivée 16 h — départ 10 h</li>
+        </ul>
+        <a class="btn btn-call" href="#reservation">Demander une disponibilité</a>
+      </div>
+    </div>
+
+    <div class="panel" id="p-chambres" role="tabpanel">
+      <figure>
+        <img src="assets/petitdej.webp" alt="Petit-déjeuner dressé sur une terrasse de maison d'hôtes — photo d'ambiance">
+        <span class="fig-badge">Photo d'ambiance</span>
+      </figure>
+      <div>
+        <h3>Les chambres d'hôtes — 3 chambres sur place</h3>
+        <p class="price">Tarif confirmé à l'appel</p>
+        <p>Pour une nuit d'étape ou un week-end, trois chambres d'hôtes sont installées sur la propriété, à côté du gîte. Vous partagez le calme de la ferme, le jardin et — en saison — la piscine, avec l'accueil direct des propriétaires qui vivent sur place.</p>
+        <ul class="feats">
+          <li>3 chambres d'hôtes sur la propriété</li>
+          <li>Propriétaires présents sur place</li>
+          <li>Jardin et terrasse partagés</li>
+          <li>Piscine chauffée en saison (1er mai – 30 sept.)</li>
+          <li>Parking sur place</li>
+          <li>Idéal étape EuroVelo 6 (voie verte à 2 km)</li>
+        </ul>
+        <a class="btn btn-call" href="#reservation">Demander une disponibilité</a>
+      </div>
+    </div>
+
+    <div class="panel" id="p-van" role="tabpanel">
+      <figure>
+        <img src="assets/van.webp" alt="Fourgon aménagé et tentes sous la Voie lactée — photo d'ambiance">
+        <span class="fig-badge">Photo d'ambiance</span>
+      </figure>
+      <div>
+        <h3>La halte Van Life — l'étape des voyageurs en van</h3>
+        <p class="price">dès 12,50 € la nuit</p>
+        <p>Référencée par l'Office de Tourisme de l'Allier comme « Halte camping Van Life », l'aire des Loges accueille vans et camping-cars de passage pour une nuit au calme, à la ferme, plutôt que sur un parking. Une étape nature entre Loire et canal, à 2 km de la voie verte.</p>
+        <ul class="feats">
+          <li>À partir de 12,50 € (tarif public OT de l'Allier)</li>
+          <li>Cadre de ferme, loin de la route</li>
+          <li>Étape EuroVelo 6 / voie verte à 2 km</li>
+          <li>Dompierre-sur-Besbre et ses commerces à 3 km</li>
+          <li>Accueil par les propriétaires, sur place</li>
+          <li>Réservation simple par téléphone</li>
+        </ul>
+        <a class="btn btn-call" href="tel:+33686076042">Réserver ma nuit : 06 86 07 60 42</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gite" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Le gîte en détail</span>
+      <h2>Une maison pensée pour les tribus</h2>
+      <p>Description issue de la fiche publique du gîte : une vraie maison de Sologne bourbonnaise, pas un appartement déguisé — on y vit dedans comme dehors.</p>
+    </div>
+    <div class="rooms">
+      <div class="room reveal">
+        <span class="floor">Rez-de-chaussée</span>
+        <h3>Cuisine &amp; séjour</h3>
+        <p>Cuisine équipée (lave-vaisselle, four, micro-ondes, congélateur), séjour pour se retrouver à 7, WC séparé, poêle à granulés pour les soirées fraîches et chauffage électrique dans toute la maison.</p>
+      </div>
+      <div class="room reveal">
+        <span class="floor">Étage</span>
+        <h3>3 chambres, 2 salles d'eau</h3>
+        <p>Une chambre familiale (lit double + lit simple), une chambre double et une chambre à deux lits simples. Deux salles d'eau avec WC : personne ne fait la queue le matin, même à 7.</p>
+      </div>
+      <div class="room reveal">
+        <span class="floor">Dehors</span>
+        <h3>Jardin, barbecue &amp; piscine</h3>
+        <p>Jardin privatif avec mobilier et barbecue, terrasse pour les longs repas d'été — et de 13 h à 17 h, accès à la piscine chauffée des propriétaires (11 m × 4,80 m), ouverte du 1er mai au 30 septembre.</p>
+      </div>
+    </div>
+    <figure class="reveal" style="margin-top:26px;border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow)">
+      <img src="assets/interieur.jpg" alt="Salon rustique avec cheminée en pierre et poutres apparentes — photo d'ambiance" style="width:100%;height:380px;object-fit:cover">
+      <span class="fig-badge">Photo d'ambiance — salon de gîte rural</span>
+    </figure>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Tarifs publics</span>
+      <h2>Ce qui est affiché publiquement, rien de plus</h2>
+      <p>Les Loges ne publient pas de grille complète en ligne : seuls la halte Van Life et les options du gîte ont des prix publics. Ils sont repris ici tels quels, avec leurs sources. Le tarif du gîte et des chambres se confirme au téléphone, selon vos dates.</p>
+    </div>
+    <div class="tarif-grid">
+      <div class="reveal">
+        <table class="prices">
+          <caption>Halte Van Life — tarif public</caption>
+          <tr><th>Nuit en van / camping-car, à la ferme</th><td>dès 12,50 €</td></tr>
+        </table>
+        <p class="src-note">Source : Office de Tourisme de l'Allier, rubrique aires de camping-cars — « Les LOGES de DIOU – Halte camping "VAN LIFE", Diou, à partir de 12,50 € ».</p>
+        <table class="prices" style="margin-top:30px">
+          <caption>Options du gîte — payables sur place</caption>
+          <tr><th>Ménage de fin de séjour (option)</th><td>60 €</td></tr>
+          <tr><th>Serviettes de toilette</th><td>8 € / pers.</td></tr>
+          <tr><th>Torchons</th><td>4 €</td></tr>
+          <tr><th>Personne supplémentaire</th><td>12 €</td></tr>
+          <tr><th>Draps et linge de maison</th><td>fournis</td></tr>
+          <tr><th>Chauffage et électricité (fin de séjour)</th><td>à régler sur place</td></tr>
+        </table>
+        <p class="src-note">Source : fiche publique du gîte des Loges de Diou (plateforme de location). Le prix de la nuitée du gîte et des chambres d'hôtes n'étant pas publié, il est confirmé à l'appel — aucun montant n'est inventé ici.</p>
+      </div>
+      <div class="calc reveal">
+        <h3>Estimez votre halte Van Life</h3>
+        <p>Base publique : 12,50 € la nuit. Composez votre étape et obtenez un repère de budget avant d'appeler.</p>
+        <label for="calcNights">Nombre de nuits</label>
+        <input type="number" id="calcNights" min="1" max="30" value="2">
+        <label for="calcVeh">Véhicules</label>
+        <select id="calcVeh">
+          <option value="1">1 van ou camping-car</option>
+          <option value="2">2 véhicules (on voyage à deux vans)</option>
+          <option value="3">3 véhicules</option>
+        </select>
+        <label>Envie de prolonger ?</label>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="optExtra"><span>Nuit supplémentaire « on reste un jour de plus »</span><b>+ 12,50 €</b></label>
+        </div>
+        <div class="calc-total">
+          <span class="lbl">Estimation de votre étape</span>
+          <span class="val" id="calcTotal">25,00 €</span>
+          <span class="detail" id="calcDetail">2 nuits × 1 véhicule × 12,50 € — tarif de base public, hors services éventuels sur place.</span>
+        </div>
+        <a class="btn btn-call" href="tel:+33686076042" style="margin-top:20px;width:100%">Confirmer par téléphone</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piscine" class="pool-band">
+  <div class="wrap pool-in">
+    <figure class="reveal">
+      <img src="assets/piscine.jpg" alt="Piscine extérieure d'une maison de campagne avec transats — photo d'ambiance">
+      <span class="fig-badge">Photo d'ambiance</span>
+    </figure>
+    <div class="reveal">
+      <span class="tag">La piscine</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:12px">L'après-midi, tout le monde à l'eau</h2>
+      <p style="color:var(--ink2)">La piscine des propriétaires s'ouvre aux hôtes du gîte chaque après-midi de la saison. Chauffée, elle est protégée par une couverture rigide à lamelles — et son format (11 m de long) permet de vraies longueurs, pas juste un trempage.</p>
+      <div class="pool-specs">
+        <div class="spec"><b>11 m × 4,80 m</b><span>dimensions du bassin</span></div>
+        <div class="spec"><b>0,90 → 1,60 m</b><span>profondeur progressive</span></div>
+        <div class="spec"><b>13 h – 17 h</b><span>accès des hôtes du gîte</span></div>
+        <div class="spec"><b>1er mai – 30 sept.</b><span>saison d'ouverture, piscine chauffée</span></div>
+      </div>
+      <p style="margin-top:18px;font-size:.92rem;color:var(--ink2)" id="poolSeasonTxt"></p>
+    </div>
+  </div>
+</section>
+
+<section id="autour">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Autour des Loges</span>
+      <h2>Le PAL, l'abbaye et la voie verte</h2>
+      <p>Diou est un village de l'Allier entre Loire et canal latéral, dans le canton de Dompierre-sur-Besbre. Trois sorties structurent un séjour aux Loges — distances issues de la fiche publique du gîte.</p>
+    </div>
+    <div class="places">
+      <article class="place reveal">
+        <img src="assets/lepal.jpg" alt="Montagnes russes Twist au parc Le PAL — photo du lieu réel">
+        <div class="body">
+          <span class="dist">12 km</span>
+          <h3>Le PAL</h3>
+          <p>Parc d'attractions et animalier unique en France, à Saint-Pourçain-sur-Besbre : la journée des enfants — et des parents — à un quart d'heure de route du gîte.</p>
+        </div>
+      </article>
+      <article class="place reveal">
+        <img src="assets/abbaye.jpg" alt="Abbaye Notre-Dame de Sept-Fons à Diou — photo du lieu réel">
+        <div class="body">
+          <span class="dist">Sur la commune</span>
+          <h3>L'abbaye de Sept-Fons</h3>
+          <p>Abbaye cistercienne trappiste fondée au XIIe siècle, toujours habitée par des moines, sur la route même des Loges. Sa boutique monastique est réputée pour ses produits de santé et ses confitures.</p>
+        </div>
+      </article>
+      <article class="place reveal">
+        <img src="assets/canal.jpg" alt="Voie verte le long d'un canal bordé d'arbres, cyclistes sur le chemin de halage — photo du lieu réel régional">
+        <div class="body">
+          <span class="dist">2 km</span>
+          <h3>La voie verte &amp; l'EuroVelo 6</h3>
+          <p>Le chemin de halage du canal latéral à la Loire passe à 2 km : l'itinéraire cyclable qui relie l'Atlantique à la mer Noire, parfait pour les étapes vélo comme pour les balades du soir.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="dist-list reveal">
+      <li><span>Dompierre-sur-Besbre — commerces, services, gare</span><b>3 km</b></li>
+      <li><span>Voie verte / EuroVelo 6 le long du canal</span><b>2 km</b></li>
+      <li><span>Parc Le PAL (attractions + zoo)</span><b>12 km</b></li>
+      <li><span>Bourbon-Lancy — ville thermale (Saône-et-Loire)</span><b>15 km</b></li>
+      <li><span>Moulins — capitale historique du Bourbonnais</span><b>30 km</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="galerie" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Galerie</span>
+      <h2>L'ambiance des lieux, en attendant les vraies photos</h2>
+      <p>Les Loges de Diou n'ont pas de galerie photo publique : les visuels d'ambiance ci-dessous sont légendés un par un et seront remplacés par les photos réelles de la ferme dès la mise en ligne du site définitif. Les photos des lieux voisins (Le PAL, abbaye de Sept-Fons, voie verte) montrent les endroits réels.</p>
+    </div>
+    <div class="gal" id="gal">
+      <figure data-cap="Maison à colombages de Sologne bourbonnaise — photo d'ambiance, en attendant les photos de la ferme des Loges."><span class="bdg">Ambiance</span><img src="assets/ferme.jpg" alt="Maison à colombages — ambiance"><figcaption>La ferme, esprit colombages</figcaption></figure>
+      <figure data-cap="Piscine de maison de campagne — photo d'ambiance. La piscine réelle des Loges mesure 11 m × 4,80 m et est chauffée."><span class="bdg">Ambiance</span><img src="assets/piscine.jpg" alt="Piscine extérieure — ambiance"><figcaption>La piscine, l'après-midi</figcaption></figure>
+      <figure data-cap="Nuit en van sous la Voie lactée — photo d'ambiance. La halte Van Life des Loges démarre à 12,50 € la nuit (tarif public OT de l'Allier)."><span class="bdg">Ambiance</span><img src="assets/van.webp" alt="Van sous les étoiles — ambiance"><figcaption>La halte Van Life, la nuit</figcaption></figure>
+      <figure data-cap="Petit-déjeuner en terrasse de maison d'hôtes — photo d'ambiance."><span class="bdg">Ambiance</span><img src="assets/petitdej.webp" alt="Petit-déjeuner en terrasse — ambiance"><figcaption>Les matins à la ferme</figcaption></figure>
+      <figure data-cap="Salon de gîte rural, cheminée et poutres — photo d'ambiance."><span class="bdg">Ambiance</span><img src="assets/interieur.jpg" alt="Salon rustique — ambiance"><figcaption>Le séjour, côté cheminée</figcaption></figure>
+      <figure data-cap="Abbaye Notre-Dame de Sept-Fons, à Diou — photo du lieu réel, voisin immédiat des Loges."><span class="bdg real">Lieu réel</span><img src="assets/abbaye.jpg" alt="Abbaye de Sept-Fons"><figcaption>L'abbaye de Sept-Fons</figcaption></figure>
+      <figure data-cap="Le Twist, au parc Le PAL de Saint-Pourçain-sur-Besbre, à 12 km des Loges — photo du lieu réel."><span class="bdg real">Lieu réel</span><img src="assets/lepal.jpg" alt="Parc Le PAL"><figcaption>Le PAL, à 12 km</figcaption></figure>
+      <figure data-cap="Voie verte le long du canal latéral à la Loire — photo du lieu réel régional, l'EuroVelo 6 passe à 2 km des Loges."><span class="bdg real">Lieu réel</span><img src="assets/canal.jpg" alt="Voie verte le long du canal"><figcaption>La voie verte, à 2 km</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Avis voyageurs</span>
+      <h2>Pas d'avis public à afficher — et c'est dit</h2>
+    </div>
+    <div class="avis-box reveal">
+      <h3>Aucun avis client public n'a été trouvé pour Les Loges de Diou</h3>
+      <p>Lors de la fabrication de cette page, aucune note ni aucun avis attribuable aux Loges de Diou n'apparaissait sur les plateformes publiques consultées (la fiche du gîte ne publie pas de note). Plutôt que d'inventer des témoignages, cette section reste franche : dès que le site définitif sera en ligne, les vrais avis des voyageurs — Google, plateformes de location — y prendront leur place automatiquement. En attendant, la meilleure preuve reste l'ancienneté du lieu sur les annuaires touristiques officiels de l'Allier.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reservation" class="resa">
+  <div class="wrap resa-in">
+    <div class="reveal">
+      <span class="tag" style="color:#eec27f">Réserver</span>
+      <h2>Un appel, et c'est calé</h2>
+      <p>Aux Loges, on réserve comme à la ferme : directement auprès des propriétaires, sans plateforme ni intermédiaire. Appelez, ou préparez votre demande ci-contre — le message part en SMS, prêt à être envoyé.</p>
+      <a class="big-tel" href="tel:+33686076042">06 86 07 60 42</a>
+      <p>Les Loges de Diou<br>23 route de Sept-Fons<br>03290 Diou — Allier, Auvergne-Rhône-Alpes</p>
+      <p style="margin-top:16px;font-size:.92rem">Arrivées au gîte à partir de 16 h, départs avant 10 h. Piscine ouverte du 1er mai au 30 septembre.</p>
+      <p style="margin-top:16px;font-size:.86rem;color:#aeb89b">Repère : un annuaire public affiche aussi le 07 88 23 83 11 pour Les Loges de Diou. Le numéro principal de cette page est celui de votre dossier ; les deux peuvent être essayés.</p>
+    </div>
+    <form id="resaForm" class="reveal">
+      <div>
+        <label for="fType">Je cherche</label>
+        <select id="fType">
+          <option>Le gîte (7 personnes)</option>
+          <option>Une chambre d'hôtes</option>
+          <option>Une nuit Van Life</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div><label for="fIn">Arrivée</label><input type="date" id="fIn"></div>
+        <div><label for="fOut">Départ</label><input type="date" id="fOut"></div>
+      </div>
+      <div class="row2">
+        <div><label for="fPers">Voyageurs</label><input type="number" id="fPers" min="1" max="12" value="2"></div>
+        <div><label for="fName">Votre nom</label><input type="text" id="fName" placeholder="Ex. : Famille Martin"></div>
+      </div>
+      <div>
+        <label for="fMsg">Un mot en plus (optionnel)</label>
+        <textarea id="fMsg" placeholder="Lit bébé, arrivée tardive, vélo à abriter…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-call">Préparer mon SMS de réservation</button>
+      <div class="sms-out" id="smsOut">
+        <pre id="smsText"></pre>
+        <div class="row">
+          <a class="btn btn-call" id="smsSend" href="#">Envoyer par SMS</a>
+          <button type="button" class="btn btn-copy" id="smsCopy">Copier le message</button>
+        </div>
+        <p id="copyOk" style="display:none;margin-top:10px;color:#b7e29a;font-weight:700">Message copié — vous pouvez le coller où vous voulez.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Identification &amp; sources</span>
+      <h2>Comment ce lieu a été identifié</h2>
+      <p>Cette page a été construite uniquement à partir de pages publiques réelles, recoupées entre elles. Voici les sources, pour que tout soit vérifiable.</p>
+    </div>
+    <ul class="sources reveal">
+      <li><b>Adresse et localisation</b> — annuaire public des lieux : « Les Loges de Diou, 23 route de Sept-Fons, Diou » (46.5345, 3.7305), classé « ferme ». <a href="https://meta.ai?place_id=3852991678330646" target="_blank" rel="noopener">meta.ai?place_id=3852991678330646</a></li>
+      <li><b>Halte Van Life et tarif 12,50 €</b> — Office de Tourisme de l'Allier, liste des aires de camping-cars : « Les LOGES de DIOU – Halte camping "VAN LIFE", Diou, à partir de 12,50 € ». <a href="https://www.allier-auvergne-tourisme.com/hebergements-allier/l-allier-en-camping-car/les-aires-de-camping-cars-823-1.html?type-hebergement=aires-de-camping-car&amp;m=dormir&amp;resultats=listing&amp;_page=2" target="_blank" rel="noopener">allier-auvergne-tourisme.com</a></li>
+      <li><b>Gîte (3 chambres, 7 pers.), piscine, équipements, options et distances</b> — fiche publique du gîte de Diou (maison à colombages près de la ferme des propriétaires, 3 chambres d'hôtes sur place, piscine 11 m × 4,80 m ouverte du 1er mai au 30 septembre, accès 13 h – 17 h, Le PAL 12 km, Dompierre-sur-Besbre 3 km, Moulins 30 km, voie verte et EuroVelo 6 à 2 km). <a href="https://www.airbnb.no/rooms/47899370" target="_blank" rel="noopener">airbnb.no/rooms/47899370</a></li>
+      <li><b>Téléphone principal</b> — 06 86 07 60 42 (dossier Web Rénov). Un annuaire public affiche également le 07 88 23 83 11 pour ce lieu.</li>
+      <li><b>Photos</b> — aucune photo publique des Loges n'est accessible : les visuels du lieu sont des photos d'ambiance légendées ; l'abbaye de Sept-Fons, Le PAL et la voie verte sont photographiés sur leurs lieux réels.</li>
+      <li><b>Avis</b> — aucun avis public attribuable aux Loges n'a été trouvé ; aucun n'est inventé sur cette page.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wr" id="commande">
+  <div class="wrap">
+    <span class="tag" style="color:#eec27f">Vous êtes Les Loges de Diou ?</span>
+    <h2>Cette version 2 est la vôtre, dès que vous le décidez</h2>
+    <p class="wr-intro">Vous aviez ouvert notre première maquette — voici la deuxième proposition : un site complet, vivant, construit sur vos vraies informations publiques (gîte, chambres d'hôtes, halte Van Life, piscine, tarifs affichés), prêt à recevoir vos vraies photos et vos demandes de réservation directes, sans commission de plateforme. Deux étapes simples, sans engagement caché.</p>
+    <div class="wr-cards">
+      <div class="wr-card">
+        <h3>1 · Je commande mon site</h3>
+        <div class="prix">299,90 € <small>paiement unique</small></div>
+        <p>Création complète du site : design, textes, galerie avec vos photos, demandes de réservation par SMS, mise en ligne. C'est la campagne standard Web Rénov.</p>
+        <a class="btn btn-stripe" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      </div>
+      <div class="wr-card">
+        <h3>2 · Je prends mon abonnement</h3>
+        <div class="prix">59,90 € <small>/ mois</small></div>
+        <p>Hébergement, nom de domaine, mises à jour (tarifs, photos, saisons), sécurité et petites modifications comprises : votre site reste vivant toute l'année, vous n'avez rien à gérer.</p>
+        <a class="btn btn-stripe2" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+    </div>
+    <p class="wr-sign">Web Rénov par Clipia</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" style="font-family:'Playfair Display',serif;font-size:1.2rem">Les Loges de Diou</a>
+      <small>Gîte · Chambres d'hôtes · Halte Van Life<br>23 route de Sept-Fons, 03290 Diou (Allier)</small>
+    </div>
+    <div>
+      <a href="tel:+33686076042">06 86 07 60 42</a>
+      <small>Réservations en direct, sans intermédiaire</small>
+    </div>
+    <div>
+      <small>Site de démonstration — version 2<br>Web Rénov par Clipia</small>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-label="Photo en plein écran">
+  <button class="x" id="lbClose" aria-label="Fermer">×</button>
+  <button class="prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" src="assets/ferme.jpg" alt="">
+  <p id="lbCap"></p>
+  <button class="next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Badge saison piscine */
+  var now=new Date(), y=now.getFullYear();
+  var start=new Date(y,4,1), end=new Date(y,8,30,23,59,59);
+  var open=now>=start&&now<=end;
+  var badge=document.getElementById('poolBadge'), txt=document.getElementById('poolBadgeTxt');
+  var season=document.getElementById('poolSeasonTxt');
+  function fmt(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});}
+  if(open){
+    txt.innerHTML="Piscine chauffée ouverte — saison en cours jusqu'au "+fmt(end);
+    if(season)season.textContent="Bonne nouvelle : nous sommes en pleine saison, la piscine est ouverte (accès hôtes du gîte de 13 h à 17 h).";
+  }else{
+    badge.classList.add('closed');
+    var nextS=now>end?new Date(y+1,4,1):start;
+    txt.innerHTML="Piscine chauffée : rouvre le "+fmt(nextS)+" (saison 1er mai – 30 septembre)";
+    if(season)season.textContent="Hors saison : la piscine rouvre le "+fmt(nextS)+". Le gîte, lui, accueille toute l'année — le poêle à granulés prend le relais.";
+  }
+  /* Onglets hébergements */
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+      document.getElementById(t.getAttribute('data-panel')).classList.add('on');
+    });
+  });
+  /* Estimateur Van Life */
+  var nights=document.getElementById('calcNights'), veh=document.getElementById('calcVeh'),
+      extra=document.getElementById('optExtra'), total=document.getElementById('calcTotal'),
+      detail=document.getElementById('calcDetail'), BASE=12.5;
+  function eur(n){return n.toFixed(2).replace('.',',')+" €";}
+  function calc(){
+    var n=Math.max(1,Math.min(30,parseInt(nights.value,10)||1));
+    var v=parseInt(veh.value,10)||1;
+    var t=n*v*BASE, parts=[n+" nuit"+(n>1?"s":"")+" × "+v+" véhicule"+(v>1?"s":"")+" × 12,50 €"];
+    if(extra.checked){t+=BASE;parts.push("1 nuit supplémentaire (+ 12,50 €)");}
+    total.textContent=eur(t);
+    detail.textContent=parts.join(" + ")+" — tarif de base public, hors services éventuels sur place.";
+  }
+  [nights,veh,extra].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+  calc();
+  /* Formulaire -> SMS */
+  var form=document.getElementById('resaForm');
+  function frDate(id){var v=document.getElementById(id).value;if(!v)return"";var p=v.split('-');return p[2]+"/"+p[1]+"/"+p[0];}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var type=document.getElementById('fType').value,
+        di=frDate('fIn'), do_=frDate('fOut'),
+        pers=document.getElementById('fPers').value||"2",
+        name=document.getElementById('fName').value.trim(),
+        msg=document.getElementById('fMsg').value.trim();
+    var lines=["Bonjour Les Loges de Diou,","Je souhaite réserver : "+type+"."];
+    if(di)lines.push("Arrivée : "+di+(do_?" — Départ : "+do_:""));
+    lines.push("Voyageurs : "+pers);
+    if(msg)lines.push("Précision : "+msg);
+    if(name)lines.push("Merci ! "+name);
+    var text=lines.join("\n");
+    document.getElementById('smsText').textContent=text;
+    document.getElementById('smsSend').href="sms:+33686076042?&body="+encodeURIComponent(text);
+    document.getElementById('smsOut').classList.add('show');
+    document.getElementById('copyOk').style.display='none';
+  });
+  document.getElementById('smsCopy').addEventListener('click',function(){
+    var text=document.getElementById('smsText').textContent;
+    function done(){document.getElementById('copyOk').style.display='block';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}
+    else{
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(err){}
+      document.body.removeChild(ta);done();
+    }
+  });
+  /* Galerie / lightbox */
+  var figs=Array.prototype.slice.call(document.querySelectorAll('#gal figure'));
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), idx=0;
+  function show(i){
+    idx=(i+figs.length)%figs.length;
+    var img=figs[idx].querySelector('img');
+    lbImg.src=img.src; lbImg.alt=img.alt;
+    lbCap.textContent=figs[idx].getAttribute('data-cap')||"";
+    lb.classList.add('open');
+  }
+  figs.forEach(function(f,i){f.addEventListener('click',function(){show(i);});});
+  document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open');});
+  document.getElementById('lbPrev').addEventListener('click',function(e){e.stopPropagation();show(idx-1);});
+  document.getElementById('lbNext').addEventListener('click',function(e){e.stopPropagation();show(idx+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')lb.classList.remove('open');
+    if(e.key==='ArrowLeft')show(idx-1);
+    if(e.key==='ArrowRight')show(idx+1);
+  });
+  /* Révélation douce */
+  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('vis');});
+  }
+})();
+</script>
+</body>
+</html>
