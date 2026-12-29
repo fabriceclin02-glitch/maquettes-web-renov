@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Atelier-Galerie du Rocher à Cotignac (Var) — l'atelier de Lucie Ter Mikelian, artiste peintre et graveuse, dans une maison troglodyte au pied du Rocher. Peinture, gravure, encre de Chine, expositions, Les Éphémères et chambre d'hôtes Chez Lucie. Visite sur rendez-vous : 04 94 59 69 52." />
+<link rel="icon" href="data:," />
+<title>Atelier-Galerie du Rocher — Cotignac · Lucie Ter Mikelian, peinture &amp; gravure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, a.btn, a.chip { min-height: 2.25rem; }
+  :root{
+    --ink:#1c1a17; --ink-2:#2a2721; --paper:#f7f3ec; --paper-2:#efe8db;
+    --stone:#8a7a63; --ocre:#b4652a; --ocre-2:#96501d; --sage:#5c6650;
+    --line:rgba(28,26,23,.14); --card:#fffdf8;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", "Segoe UI", system-ui, sans-serif;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(28,26,23,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#ece5d8; --ink-2:#d8cfbd; --paper:#171512; --paper-2:#201d18;
+      --stone:#b3a58d; --ocre:#d98d4e; --ocre-2:#e8a468; --sage:#9aa78d;
+      --line:rgba(236,229,216,.16); --card:#211e19;
+      --shadow:0 18px 50px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.65; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  img{max-width:100%; display:block}
+  a{color:var(--ocre-2)}
+  h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.08; margin:0}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  .kicker{font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ocre); font-weight:600; margin:0 0 .7rem}
+  .lead{font-size:1.13rem; color:var(--ink-2)}
+  section{padding:84px 0}
+  .sec-head{max-width:720px; margin-bottom:38px}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3rem)}
+  .sec-head p{margin:.8rem 0 0}
+
+  /* ---------- Header ---------- */
+  header.site{position:sticky; top:0; z-index:60; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:18px; padding:10px 0}
+  .brand{font-family:var(--serif); font-size:1.28rem; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.05; margin-right:auto}
+  .brand small{display:block; font-family:var(--sans); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--stone); font-weight:500}
+  nav.links{display:flex; gap:4px; flex-wrap:wrap}
+  nav.links a{color:var(--ink); text-decoration:none; font-size:.95rem; padding:8px 10px; border-radius:99px; display:inline-flex; align-items:center}
+  nav.links a:hover{background:var(--paper-2)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:99px; padding:.72rem 1.35rem;
+    font-family:var(--sans); font-weight:600; font-size:1rem; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-ocre{background:var(--ocre); color:#fff}
+  .btn-ocre:hover{background:var(--ocre-2)}
+  .btn-ghost{border-color:var(--ink); color:var(--ink); background:transparent}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper)}
+  .btn-light{background:#fff; color:#1c1a17}
+  .btn-outline-light{border-color:rgba(255,255,255,.85); color:#fff; background:transparent}
+  .burger{display:none; background:none; border:1px solid var(--line); border-radius:10px; width:44px; height:44px; font-size:1.3rem; color:var(--ink); cursor:pointer}
+  @media (max-width:900px){
+    nav.links{display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 20px 16px; flex-direction:column; align-items:stretch}
+    nav.links.open{display:flex}
+    nav.links a{padding:12px 10px; border-bottom:1px solid var(--line)}
+    .burger{display:block}
+    .nav .btn-call{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; min-height:92svh; display:flex; align-items:flex-end; color:#fff; overflow:hidden}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,13,9,.18) 0%, rgba(16,13,9,.05) 38%, rgba(16,13,9,.78) 100%)}
+  .hero-in{position:relative; z-index:2; padding:120px 0 54px; width:100%}
+  .hero .kicker{color:#f0c491}
+  .hero h1{font-size:clamp(2.9rem,8vw,5.6rem); max-width:12ch; text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:italic; color:#f3d3a7}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem); max-width:56ch; margin:1.1rem 0 1.6rem; color:rgba(255,255,255,.94)}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:26px}
+  .chip{display:inline-flex; align-items:center; gap:.4rem; padding:.42rem .9rem; border-radius:99px; font-size:.88rem; font-weight:500;
+    background:rgba(20,16,11,.55); border:1px solid rgba(255,255,255,.35); color:#fff; backdrop-filter:blur(6px)}
+  .hero-note{margin-top:14px; font-size:.9rem; color:rgba(255,255,255,.85)}
+
+  /* ---------- Stats band ---------- */
+  .band{background:var(--ink); color:var(--paper)}
+  @media (prefers-color-scheme: dark){ .band{background:#0f0e0c} }
+  .band .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-top:34px; padding-bottom:34px}
+  .stat b{font-family:var(--serif); font-size:clamp(1.9rem,4vw,2.7rem); display:block; line-height:1; color:#f3d3a7}
+  .stat span{font-size:.92rem; opacity:.85}
+  @media (max-width:760px){ .band .wrap{grid-template-columns:1fr 1fr} }
+
+  /* ---------- Layout helpers ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center}
+  @media (max-width:880px){ .split{grid-template-columns:1fr} }
+  .photo{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+  .photo img{width:100%; height:100%; object-fit:cover}
+  .photo figcaption{font-size:.85rem; color:var(--stone); padding:.55rem .2rem 0; box-shadow:none}
+  figure{margin:0}
+  figcaption{font-size:.85rem; color:var(--stone); margin-top:.5rem}
+  .duo{display:grid; grid-template-columns:1.25fr 1fr; gap:20px}
+  .duo .photo.tall img{aspect-ratio:4/4.6}
+  .duo .stack{display:grid; gap:20px}
+  .duo .stack img{aspect-ratio:4/2.6}
+  @media (max-width:760px){ .duo{grid-template-columns:1fr} .duo .photo.tall img{aspect-ratio:4/3} }
+
+  .steps{display:grid; gap:14px; margin-top:26px}
+  .step{display:flex; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .step .n{font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--ocre); line-height:1; min-width:2.2rem}
+  .step h3{font-size:1.25rem; margin-bottom:.2rem}
+  .step p{margin:0; font-size:.98rem; color:var(--ink-2)}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:900px){ .cards{grid-template-columns:1fr 1fr} }
+  @media (max-width:600px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+  .card h3{font-size:1.45rem; margin-bottom:.45rem}
+  .card p{margin:0; color:var(--ink-2); font-size:.99rem}
+  .card .tag{display:inline-block; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--sage); margin-bottom:.6rem}
+
+  /* ---------- Gallery ---------- */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px}
+  .filters button{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:.5rem 1.1rem; font-family:var(--sans); font-weight:500; font-size:.95rem; cursor:pointer; min-height:2.5rem}
+  .filters button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .gal{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .gal{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .gal{grid-template-columns:1fr} }
+  .gal figure{border-radius:var(--radius); overflow:hidden; position:relative; cursor:zoom-in; background:var(--paper-2)}
+  .gal img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .5s ease}
+  .gal figure:hover img{transform:scale(1.04)}
+  .gal figcaption{position:absolute; left:0; right:0; bottom:0; margin:0; padding:2rem .95rem .8rem; color:#fff; font-size:.9rem;
+    background:linear-gradient(180deg, transparent, rgba(14,11,8,.82))}
+  .gal figcaption b{display:block; font-family:var(--serif); font-size:1.08rem}
+  .gal [hidden]{display:none}
+
+  dialog#lightbox{border:none; padding:0; background:transparent; max-width:min(94vw,1000px); width:100%}
+  dialog#lightbox::backdrop{background:rgba(10,8,6,.88)}
+  dialog#lightbox img{width:100%; border-radius:14px; max-height:78svh; object-fit:contain; background:#000}
+  dialog#lightbox p{color:#fff; text-align:center; margin:.8rem 0 0; font-size:.98rem}
+  .lb-close{position:absolute; top:10px; right:10px; width:44px; height:44px; border-radius:99px; border:none; background:rgba(0,0,0,.6); color:#fff; font-size:1.3rem; cursor:pointer}
+
+  /* ---------- Events / timeline ---------- */
+  .event{display:grid; grid-template-columns:170px 1fr; gap:26px; padding:28px 0; border-top:1px solid var(--line)}
+  .event:first-of-type{border-top:none}
+  .event .when{font-family:var(--serif); font-size:1.35rem; color:var(--ocre-2); line-height:1.2}
+  .event .when small{display:block; font-family:var(--sans); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; color:var(--stone); margin-top:.35rem}
+  .event h3{font-size:1.6rem; margin-bottom:.35rem}
+  .event p{margin:0; color:var(--ink-2); max-width:65ch}
+  .event .meta{margin-top:.6rem; font-size:.93rem; color:var(--stone)}
+  @media (max-width:640px){ .event{grid-template-columns:1fr; gap:8px} }
+
+  .dark-sec{background:var(--ink); color:var(--paper)}
+  @media (prefers-color-scheme: dark){ .dark-sec{background:#100f0d} }
+  .dark-sec .lead, .dark-sec p{color:var(--ink-2)}
+  @media (prefers-color-scheme: dark){ .dark-sec .lead, .dark-sec p{color:#cfc6b2} }
+  .dark-sec .kicker{color:#f0c491}
+
+  /* ---------- Practical / FAQ ---------- */
+  .infos{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:700px){ .infos{grid-template-columns:1fr} }
+  .info{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+  .info h3{font-size:1.3rem; margin-bottom:.3rem}
+  .info p{margin:0; color:var(--ink-2); font-size:.98rem}
+  details{border:1px solid var(--line); border-radius:14px; background:var(--card); margin-bottom:12px; overflow:hidden}
+  summary{cursor:pointer; padding:18px 22px; font-weight:600; font-size:1.05rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:3.2rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-family:var(--serif); font-size:1.6rem; color:var(--ocre)}
+  details[open ] summary::after{content:"–"}
+  details .body{padding:0 22px 20px; color:var(--ink-2)}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:44px}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr} }
+  .big-tel{font-family:var(--serif); font-size:clamp(2rem,5vw,3rem); color:var(--ink); text-decoration:none; display:inline-block; line-height:1.1}
+  .big-tel:hover{color:var(--ocre-2)}
+  .contact-lines p{margin:.35rem 0}
+  .sources{font-size:.88rem; color:var(--stone); border-top:1px solid var(--line); padding-top:18px; margin-top:34px}
+  .sources a{color:var(--stone); text-decoration:underline}
+
+  /* ---------- Web Rénov offer ---------- */
+  .offer{background:linear-gradient(150deg, #241c14 0%, #3a2a18 55%, #59391a 100%); color:#fff; border-radius:26px; padding:clamp(28px,5vw,54px); position:relative; overflow:hidden}
+  .offer h2{font-size:clamp(1.9rem,4.5vw,2.9rem); max-width:22ch}
+  .offer p{color:rgba(255,255,255,.88); max-width:62ch}
+  .offer .kicker{color:#f0c491}
+  .offer-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px}
+  @media (max-width:700px){ .offer-grid{grid-template-columns:1fr} }
+  .offer-card{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.22); border-radius:18px; padding:24px}
+  .offer-card .price{font-family:var(--serif); font-size:2.3rem; line-height:1; margin:.3rem 0 .5rem}
+  .offer-card .price small{font-size:1rem; font-family:var(--sans)}
+  .offer-card p{font-size:.95rem; margin:0 0 1.1rem}
+  .offer-card .btn{width:100%}
+  .offer .fine{font-size:.85rem; color:rgba(255,255,255,.65); margin-top:20px}
+  footer.site{padding:34px 0 110px; text-align:center; color:var(--stone); font-size:.92rem}
+  footer.site .sig{font-family:var(--serif); font-size:1.15rem; color:var(--ink)}
+
+  .callbar{position:fixed; left:12px; right:12px; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:70; display:none; gap:10px}
+  .callbar a{flex:1; box-shadow:var(--shadow); white-space:nowrap; font-size:.95rem; padding:.72rem .6rem}
+  @media (max-width:760px){ .callbar{display:flex} .hero-in{padding-bottom:160px} .hero{min-height:100svh} }
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Atelier-Galerie du Rocher<small>Cotignac · Var · Provence Verte</small></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="links" id="menu" aria-label="Navigation principale">
+      <a href="#lieu">Le lieu</a>
+      <a href="#artiste">L'artiste</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#expositions">Expositions</a>
+      <a href="#ephemeres">Les Éphémères</a>
+      <a href="#chez-lucie">Chez Lucie</a>
+      <a href="#visite">Visite &amp; contact</a>
+    </nav>
+    <a class="btn btn-ocre btn-call" href="tel:+33494596952">☎ 04 94 59 69 52</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <img class="bg" src="assets/hero-rocher.webp" alt="Le Rocher de tuf de Cotignac et ses habitats troglodytes, surmonté des deux tours sarrasines" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="kicker">Cotignac · L'un des Plus Beaux Villages de France</p>
+      <h1>L'art, <em>à même la roche</em></h1>
+      <p class="sub">Au pied de la falaise de tuf de Cotignac, Lucie Ter Mikelian vous ouvre sa maison troglodyte : une galerie au rez-de-chaussée, un atelier au 3<sup>e</sup> étage, et des œuvres nées entre pierre, lumière et Provence.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="tel:+33494596952">Réserver ma visite — 04 94 59 69 52</a>
+        <a class="btn btn-outline-light" href="#galerie">Découvrir le lieu en photos</a>
+      </div>
+      <div class="chips">
+        <span class="chip">🏠 Maison troglodyte</span>
+        <span class="chip">🎨 Peinture · Gravure · Encre de Chine</span>
+        <span class="chip">📅 Visite uniquement sur rendez-vous</span>
+        <span class="chip">🎟️ Accès libre</span>
+      </div>
+      <p class="hero-note">3 rue du Rocher, 83570 Cotignac — au pied du Rocher, à quelques pas du centre du village.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="band" role="region" aria-label="Le Rocher en chiffres">
+    <div class="wrap">
+      <div class="stat"><b>80 m</b><span>de haut : la falaise de tuf qui abrite la maison</span></div>
+      <div class="stat"><b>400 m</b><span>de long : le Rocher, emblème de Cotignac</span></div>
+      <div class="stat"><b>3 niveaux</b><span>de la galerie à l'atelier, par l'escalier taillé dans la roche</span></div>
+      <div class="stat"><b>Depuis 2022</b><span>Les Éphémères, l'événement peinture de l'atelier</span></div>
+    </div>
+  </div>
+
+  <!-- LE LIEU -->
+  <section id="lieu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Le lieu</p>
+        <h2>Une maison creusée dans le Rocher</h2>
+        <p class="lead">Il y a des ateliers que l'on visite, et des lieux que l'on n'oublie pas. Celui-ci appartient à la seconde catégorie : une maison semi-troglodyte, encastrée dans la falaise de tuf façonnée autrefois par la rivière Cassole.</p>
+      </div>
+      <div class="duo reveal">
+        <figure class="photo tall">
+          <img src="assets/rue-rocher.webp" alt="Ruelle pavée au pied du Rocher de Cotignac, maisons adossées à la falaise de tuf" loading="lazy" />
+          <figcaption>La rue du Rocher, au pied de la falaise — la galerie se trouve au n° 3.</figcaption>
+        </figure>
+        <div class="stack">
+          <figure class="photo">
+            <img src="assets/troglodytes.jpg" alt="Habitats troglodytes creusés dans la falaise de tuf de Cotignac" loading="lazy" />
+            <figcaption>Les habitats troglodytes du Rocher, témoins de l'histoire du village.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/cotignac-falaise.webp" alt="Le village de Cotignac et ses toits provençaux au pied de la falaise du Rocher" loading="lazy" />
+            <figcaption>Cotignac, ses toits de tuiles et sa falaise, vus depuis le village.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:56px">
+        <div class="reveal">
+          <h3 style="font-size:1.9rem; margin-bottom:.6rem">La visite, étage par étage</h3>
+          <p>La découverte se fait <strong>uniquement sur rendez-vous</strong>, en petit comité — c'est ce qui fait tout son charme : Lucie vous accueille elle-même, vous raconte le lieu et vous présente ses œuvres, sans hâte.</p>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><h3>La galerie — rez-de-chaussée</h3><p>Les œuvres exposées : peintures, gravures et dessins à l'encre de Chine, dans la fraîcheur naturelle de la pierre.</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>L'escalier taillé dans la roche</h3><p>Un escalier d'origine, creusé à même le tuf, mène aux étages. Accès par groupes de 5 personnes maximum.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>L'atelier — 3<sup>e</sup> étage</h3><p>Là où tout se crée : chevalets, plaques de gravure, encres et toiles en cours. Le cœur battant de la maison.</p></div></div>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/troglodyte2.jpg" alt="Habitation troglodyte en pierre intégrée à la falaise de Cotignac, entourée de verdure" loading="lazy" />
+          <figcaption>Une habitation troglodyte du Rocher, intégrée à la falaise depuis des siècles.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'ARTISTE -->
+  <section id="artiste" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="split">
+        <figure class="photo reveal">
+          <img src="assets/gravure-ambiance.jpg" alt="Presse de gravure ancienne, plaque de cuivre et outils de graveur dans un atelier (photo d'ambiance)" loading="lazy" />
+          <figcaption>Photo d'ambiance — la presse et la plaque de cuivre, outils du graveur.</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="kicker">L'artiste</p>
+          <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Lucie Ter Mikelian</h2>
+          <p class="lead" style="margin-top:.8rem">Artiste pluridisciplinaire — peinture et gravure — et ancienne professeure d'art, Lucie a fait de sa maison troglodyte à la fois son atelier, sa galerie et sa chambre d'hôtes.</p>
+          <p>Son travail dialogue avec le lieu qui l'abrite : la roche, la lumière de Provence, les paysages du Var. Elle expose régulièrement à Cotignac — notamment au Carré des Arts — et ouvre son atelier aux visiteurs, aux groupes et aux curieux, toujours sur rendez-vous pour garder à chaque visite son caractère intime.</p>
+          <p>Retrouvez son actualité et ses vidéos de Cotignac sur Instagram : <a href="https://www.instagram.com/lucietermikelian/" target="_blank" rel="noopener">@lucietermikelian</a>.</p>
+          <div class="hero-cta" style="margin-top:20px">
+            <a class="btn btn-ocre" href="tel:+33683969023">Appeler Lucie — 06 83 96 90 23</a>
+            <a class="btn btn-ghost" href="mailto:lucie.termikelian@orange.fr">Lui écrire</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" style="margin-top:54px">
+        <article class="card reveal"><span class="tag">Technique</span><h3>Peinture à l'huile</h3><p>Des toiles inspirées par la Provence verte, ses villages et ses lumières — présentées lors de ses expositions à Cotignac, comme « Voyage dans l'ailleurs » au Carré des Arts.</p></article>
+        <article class="card reveal"><span class="tag">Technique</span><h3>Encre de Chine</h3><p>Des dessins au trait sûr, qui croquent l'architecture de Cotignac et son Rocher. Une reproduction d'un de ses dessins est offerte aux hôtes lors des soirées spéciales du village.</p></article>
+        <article class="card reveal"><span class="tag">Technique</span><h3>Gravure</h3><p>Le travail de la plaque, de l'encre et de la presse : des estampes originales, tirées à l'atelier même, au 3<sup>e</sup> étage de la maison troglodyte.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Galerie photos</p>
+        <h2>Le Rocher, le village, l'atelier</h2>
+        <p>Les photos du lieu et de Cotignac sont réelles. Cliquez sur une image pour l'agrandir.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer la galerie">
+        <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+        <button type="button" data-filter="lieu" aria-pressed="false">Le lieu &amp; le Rocher</button>
+        <button type="button" data-filter="village" aria-pressed="false">Cotignac</button>
+        <button type="button" data-filter="savoir" aria-pressed="false">Savoir-faire</button>
+      </div>
+      <div class="gal" id="gal">
+        <figure data-cat="lieu" tabindex="0"><img src="assets/hero-rocher.webp" alt="Le Rocher de Cotignac et ses habitats troglodytes" loading="lazy" /><figcaption><b>Le Rocher et ses tours</b>La falaise de tuf et les deux tours sarrasines qui veillent sur le village.</figcaption></figure>
+        <figure data-cat="lieu" tabindex="0"><img src="assets/troglodytes.jpg" alt="Habitats troglodytes dans la falaise de Cotignac" loading="lazy" /><figcaption><b>Les habitats troglodytes</b>Des maisons creusées dans la roche depuis le Moyen Âge.</figcaption></figure>
+        <figure data-cat="lieu" tabindex="0"><img src="assets/rue-rocher.webp" alt="Ruelle du Rocher à Cotignac au soleil couchant" loading="lazy" /><figcaption><b>Rue du Rocher</b>Là où se trouve l'atelier-galerie, au n° 3.</figcaption></figure>
+        <figure data-cat="village" tabindex="0"><img src="assets/cotignac-aerien.jpg" alt="Vue aérienne de Cotignac, ses toits et son Rocher" loading="lazy" /><figcaption><b>Cotignac vu du ciel</b>Le village blotti au pied de sa falaise, entre collines et vignes.</figcaption></figure>
+        <figure data-cat="village" tabindex="0"><img src="assets/cotignac-falaise.webp" alt="Toits de Cotignac au pied de la falaise" loading="lazy" /><figcaption><b>Au pied de la falaise</b>Les maisons provençales adossées au Rocher.</figcaption></figure>
+        <figure data-cat="village" tabindex="0"><img src="assets/provence-village.jpg" alt="Ruelle pavée fleurie d'un village provençal (photo d'ambiance)" loading="lazy" /><figcaption><b>Ambiance provençale</b>Photo d'ambiance — les ruelles fleuries de la Provence verte.</figcaption></figure>
+        <figure data-cat="savoir" tabindex="0"><img src="assets/gravure-ambiance.jpg" alt="Presse de gravure et plaque de cuivre (photo d'ambiance)" loading="lazy" /><figcaption><b>La gravure</b>Photo d'ambiance — presse, plaque de cuivre et encres de l'atelier du graveur.</figcaption></figure>
+        <figure data-cat="lieu" tabindex="0"><img src="assets/troglodyte2.jpg" alt="Habitation troglodyte intégrée à la falaise de Cotignac" loading="lazy" /><figcaption><b>La maison dans la roche</b>Une façade de pierre née de la falaise elle-même.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lightbox" aria-label="Photo agrandie">
+    <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCap"></p>
+  </dialog>
+
+  <!-- EXPOSITIONS -->
+  <section id="expositions" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Expositions &amp; rendez-vous</p>
+        <h2>Les temps forts de l'atelier</h2>
+        <p>Expositions collectives, petits formats pour les fêtes, ouvertures exceptionnelles : l'atelier vit au rythme de Cotignac.</p>
+      </div>
+
+      <article class="event reveal">
+        <div class="when">20 déc. 2026<small>11 h – 14 h · Gratuit</small></div>
+        <div>
+          <h3>Petits formats — l'exposition de Noël</h3>
+          <p>Lucie Mikelian, Michelle Moreau et Sandrine Edmond présentent peintures et photographies en petits formats : des œuvres pensées comme des cadeaux de fin d'année, à découvrir à l'Atelier-Galerie du Rocher. Boissons offertes aux visiteurs.</p>
+          <p class="meta">📍 Atelier-Galerie du Rocher, maison troglodyte de Lucie, Cotignac · 📞 06 83 96 90 23</p>
+        </div>
+      </article>
+
+      <article class="event reveal">
+        <div class="when">15 – 21 mai 2026<small>Carré des Arts · Cotignac</small></div>
+        <div>
+          <h3>« Voyage dans l'ailleurs »</h3>
+          <p>Exposition triangulaire au Carré des Arts (place Xavier Marin) : Lucie Mikelian — peintures à l'huile et dessins à l'encre de Chine — aux côtés de Michelle Moreau et Sandrine Edmond. Vernissage le 15 mai à 18 h, avec la participation musicale de Lionel Mollo à l'harmonica.</p>
+          <p class="meta">Horaires de l'exposition : tous les jours 10 h 30 – 12 h 30 et 14 h 30 – 17 h.</p>
+        </div>
+      </article>
+
+      <article class="event reveal">
+        <div class="when">Fêtes de Noël<small>Sur réservation uniquement</small></div>
+        <div>
+          <h3>Ouverture exceptionnelle de fin d'année</h3>
+          <p>En dehors de la saison (1<sup>er</sup> juin – 31 octobre), l'atelier-galerie ouvre exceptionnellement pendant les fêtes de Noël, uniquement sur réservation. Un coup de fil suffit pour convenir de votre visite.</p>
+          <p class="meta">📞 04 94 59 69 52 · 06 83 96 90 23</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LES ÉPHÉMÈRES -->
+  <section id="ephemeres" class="dark-sec">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="kicker">L'événement signature · Depuis 2022</p>
+          <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Les Éphémères de l'Atelier-Galerie du Rocher</h2>
+          <p class="lead" style="margin-top:.8rem">Un concours de peinture pas comme les autres : en équipe, vous créez une toile qui représente l'identité de votre groupe. La plus réussie remporte les Éphémères.</p>
+          <p>Selon le jour et le nombre de participants, l'atelier se déroule dans la pièce de réception de la galerie, dans la cour du jardin, ou en extérieur, devant la maison, face au Rocher. Familles, amis, entreprises : c'est une expérience créative et joyeuse, encadrée par une artiste qui a enseigné l'art pendant des années.</p>
+          <div class="hero-cta" style="margin-top:22px">
+            <a class="btn btn-light" href="tel:+33494596952">Organiser nos Éphémères</a>
+            <a class="btn btn-outline-light" href="mailto:lucie.termikelian@orange.fr">Demander le programme par e-mail</a>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/cotignac-aerien.jpg" alt="Vue aérienne de Cotignac et de son Rocher, cadre des Éphémères" loading="lazy" />
+          <figcaption style="color:#b9ae97">Le décor des Éphémères : Cotignac et son Rocher, vus du ciel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEZ LUCIE -->
+  <section id="chez-lucie">
+    <div class="wrap">
+      <div class="split">
+        <figure class="photo reveal">
+          <img src="assets/provence-village.jpg" alt="Ruelle pavée et fleurie d'un village provençal (photo d'ambiance)" loading="lazy" />
+          <figcaption>Photo d'ambiance — l'esprit des ruelles de Cotignac, à deux pas de la chambre d'hôtes.</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="kicker">Dormir dans la roche</p>
+          <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Chambre d'hôtes « Chez Lucie »</h2>
+          <p class="lead" style="margin-top:.8rem">Prolongez la visite : dormez dans la maison troglodyte, à l'étage, au calme de la pierre.</p>
+          <p>La chambre d'hôtes « Chez Lucie », labellisée <strong>Chambre d'hôtes Référence</strong>, accueille <strong>2 personnes</strong> au cœur du village, au pied du Rocher. Lucie, ancienne professeure d'art, y accueille ses hôtes avec le même soin qu'à la galerie — lors de la Nuit Romantique des Plus Beaux Villages de France, elle offrait à ses hôtes une reproduction d'un de ses dessins et une dégustation de spécialités locales.</p>
+          <p><strong>Repère tarifaire :</strong> l'offre « Nuit Romantique » 2 jours / 1 nuit pour 2 personnes était proposée à partir de 150 €. Tarifs et disponibilités actuels : directement auprès de Lucie.</p>
+          <div class="hero-cta" style="margin-top:20px">
+            <a class="btn btn-ocre" href="tel:+33683969023">Réserver — 06 83 96 90 23</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITE & INFOS PRATIQUES -->
+  <section id="visite" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Visite &amp; infos pratiques</p>
+        <h2>Préparer votre venue</h2>
+      </div>
+      <div class="infos">
+        <div class="info reveal"><h3>🗓️ Saison &amp; horaires</h3><p>Du 1<sup>er</sup> juin au 31 octobre, tous les jours, <strong>uniquement sur rendez-vous</strong>. Ouverture exceptionnelle pendant les fêtes de Noël, sur réservation uniquement. Accès libre (gratuit).</p></div>
+        <div class="info reveal"><h3>👥 Groupes de 5 maximum</h3><p>L'atelier du 3<sup>e</sup> étage se visite par groupes de 5 personnes, via l'escalier d'origine taillé à même la roche. Pensez à réserver votre créneau à l'avance.</p></div>
+        <div class="info reveal"><h3>♿ Accessibilité — à savoir</h3><p>Le lieu n'est pas accessible en fauteuil roulant : maison ancienne creusée dans la roche, escalier d'origine. La galerie du rez-de-chaussée reste le premier espace de découverte.</p></div>
+        <div class="info reveal"><h3>📶 Sur place</h3><p>Wi-Fi disponible. Animaux non acceptés. La maison se situe au pied du Rocher, à quelques pas des parkings et des cafés du centre de Cotignac.</p></div>
+      </div>
+
+      <h3 style="font-size:1.8rem; margin:52px 0 18px">Questions fréquentes</h3>
+      <details><summary>Faut-il réserver pour visiter la galerie ?</summary><div class="body">Oui — la visite se fait uniquement sur rendez-vous, toute la saison. Appelez le 04 94 59 69 52 ou le 06 83 96 90 23 pour convenir de votre venue. C'est ce qui permet à Lucie de vous accueillir personnellement.</div></details>
+      <details><summary>Combien coûte la visite ?</summary><div class="body">L'accès à l'atelier-galerie est libre (gratuit). Les œuvres exposées — peintures, gravures, dessins — sont proposées à la vente sur place ; les petits formats des expositions de fin d'année sont pensés comme des idées cadeaux.</div></details>
+      <details><summary>Peut-on acheter une œuvre ou commander un petit format ?</summary><div class="body">Oui, directement auprès de Lucie lors de votre visite, ou en la contactant par téléphone ou par e-mail (lucie.termikelian@orange.fr) pour connaître les œuvres disponibles.</div></details>
+      <details><summary>Comment se déroulent Les Éphémères ?</summary><div class="body">En équipe, vous créez une toile qui représente l'identité de votre groupe — dans la galerie, la cour du jardin ou devant la maison. L'événement existe depuis 2022 ; contactez Lucie pour organiser votre session (familles, groupes, entreprises).</div></details>
+      <details><summary>Peut-on dormir sur place ?</summary><div class="body">Oui : la chambre d'hôtes « Chez Lucie », labellisée Chambre d'hôtes Référence, accueille 2 personnes dans la maison troglodyte. Réservation directe au 06 83 96 90 23.</div></details>
+
+      <div class="contact-grid" style="margin-top:56px">
+        <div class="reveal">
+          <p class="kicker">Contact</p>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.7rem); margin-bottom:14px">Un coup de fil, et la roche s'ouvre</h2>
+          <a class="big-tel" href="tel:+33494596952">04 94 59 69 52</a>
+          <div class="contact-lines">
+            <p>📱 Mobile : <a href="tel:+33683969023"><strong>06 83 96 90 23</strong></a></p>
+            <p>✉️ E-mail : <a href="mailto:lucie.termikelian@orange.fr">lucie.termikelian@orange.fr</a></p>
+            <p>📍 Adresse : <strong>3 rue du Rocher, 83570 Cotignac</strong> (Var, Provence Verte)</p>
+            <p>📷 Instagram : <a href="https://www.instagram.com/lucietermikelian/" target="_blank" rel="noopener">@lucietermikelian</a></p>
+          </div>
+          <div class="hero-cta" style="margin-top:22px">
+            <a class="btn btn-ocre" href="tel:+33494596952">☎ Appeler maintenant</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Atelier-Galerie+du+Rocher+3+rue+du+Rocher+83570+Cotignac" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <img src="assets/cotignac-falaise.webp" alt="Cotignac et sa falaise de tuf sous le ciel de Provence" loading="lazy" />
+          <figcaption>Cotignac, l'un des Plus Beaux Villages de France depuis 2022.</figcaption>
+        </figure>
+      </div>
+
+      <p class="sources">Sources des informations de cette page : fiches officielles Provence Verte &amp; Verdon Tourisme et Provence-Alpes-Côte d'Azur Tourisme (<a href="https://www.la-provence-verte.net/activites/galerie-cotignac-atelier-galerie-du-rocher_3866.html" target="_blank" rel="noopener">la-provence-verte.net</a>), Les Plus Beaux Villages de France, mairie de Cotignac. Photos du lieu et de Cotignac : vues réelles du Rocher et du village ; les photos signalées « d'ambiance » illustrent le savoir-faire et l'esprit provençal.</p>
+    </div>
+  </section>
+
+  <!-- WEB RÉNOV OFFER -->
+  <section id="web-renov" style="padding-top:20px">
+    <div class="wrap">
+      <div class="offer reveal">
+        <p class="kicker">Pour l'Atelier-Galerie du Rocher</p>
+        <h2>Ce site peut devenir le vôtre — pour de vrai, en ligne, à votre nom</h2>
+        <p>Vous regardez la <strong>version 2</strong> de votre nouveau site : galerie photo, expositions, Les Éphémères, chambre d'hôtes et réservation de visite par téléphone — tout y est, prêt à recevoir vos visiteurs. Deux étapes suffisent pour le mettre en ligne définitivement.</p>
+        <div class="offer-grid">
+          <div class="offer-card">
+            <span style="letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; font-weight:600; color:#f0c491">Étape 1 · Création du site</span>
+            <div class="price">299,90 € <small>paiement unique</small></div>
+            <p>Mise en ligne du site, vos textes et vos photos, réglages et finitions par Web Rénov.</p>
+            <a class="btn btn-light" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+          </div>
+          <div class="offer-card">
+            <span style="letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; font-weight:600; color:#f0c491">Étape 2 · Abonnement</span>
+            <div class="price">59,90 €<small> / mois</small></div>
+            <p>Hébergement, nom de domaine, mises à jour de vos expositions et événements, assistance.</p>
+            <a class="btn btn-light" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+          </div>
+        </div>
+        <p class="fine">Paiement sécurisé par Stripe. Les deux étapes sont indépendantes : vous pouvez commander la création dès aujourd'hui et activer l'abonnement ensuite. Une question ? Web Rénov par Clipia — 07 51 88 06 50. TVA non applicable, art. 293 B du CGI.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="sig">Atelier-Galerie du Rocher — 3 rue du Rocher, 83570 Cotignac · 04 94 59 69 52</p>
+    <p>Site réalisé par <strong>Web Rénov par Clipia</strong> · Peinture, gravure et encre de Chine au pied du Rocher de Cotignac.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-ocre" href="tel:+33494596952">☎ Appeler</a>
+  <a class="btn btn-ghost" style="background:var(--paper)" href="#visite">Réserver une visite</a>
+</div>
+
+<script>
+(function(){
+  // Mobile menu
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }});
+
+  // Gallery filter
+  var btns=document.querySelectorAll('.filters button');
+  var figs=document.querySelectorAll('#gal figure');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-filter');
+      figs.forEach(function(fig){ fig.hidden = !(f==='all' || fig.getAttribute('data-cat')===f); });
+    });
+  });
+
+  // Lightbox
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  figs.forEach(function(fig){
+    function open(){
+      var img=fig.querySelector('img'), cap=fig.querySelector('figcaption');
+      lbImg.src=img.src; lbImg.alt=img.alt; lbCap.textContent=cap?cap.textContent.trim():'';
+      if(typeof lb.showModal==='function'){ lb.showModal(); } else { lb.setAttribute('open',''); }
+    }
+    fig.addEventListener('click',open);
+    fig.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); }});
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){ lb.close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb){ lb.close(); }});
+
+  // Reveal on scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
