@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Galerie Anima — Art contemporain à Lézat-sur-Lèze (Ariège)</title>
+<meta name="description" content="Galerie Anima, atelier d'art contemporain au 5 rue de l'Abbaye à Lézat-sur-Lèze : peintures, sculptures, photographies, céramiques. Expositions toute l'année, entrée libre le samedi et sur rendez-vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --bg2:#efece5; --card:#ffffff; --ink:#1b1814; --muted:#5d574d;
+  --line:#ddd6c9; --accent:#a34a24; --accent-ink:#ffffff; --gold:#8a6d1f;
+  --dark:#171410; --radius:18px;
+  --shadow:0 18px 44px rgba(27,24,20,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14120f; --bg2:#1d1a16; --card:#201d18; --ink:#f2ede3; --muted:#b8b0a1; --line:#3a352c; --accent:#d97e4a; --accent-ink:#171310; --gold:#c9a84c; --shadow:0 18px 44px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+button,[role="button"],select,summary,input,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.75rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:999px}
+.nav nav a:hover{background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px;border:1px solid var(--accent);cursor:pointer;min-height:3rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.dark{background:var(--dark);color:#f5f1e8;border-color:var(--dark)}
+@media (prefers-color-scheme: dark){.btn.dark{background:#f2ede3;color:#171410;border-color:#f2ede3}}
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(12,10,8,.88) 0%,rgba(12,10,8,.62) 52%,rgba(12,10,8,.18) 100%)}
+.hero-in{position:relative;z-index:2;padding:84px 0 64px;max-width:760px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:999px}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);margin:18px 0 6px;font-weight:600}
+.hero h1 em{color:#e8b07e;font-style:italic}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:620px;color:#f0e9dc}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:9px 13px;font-size:.88rem;font-weight:600}
+.credit{position:relative;z-index:2;font-size:.75rem;color:rgba(255,255,255,.75);padding-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 0;position:relative;z-index:5}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:2rem;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600}
+section{padding:64px 0 8px}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:8px 0 12px;font-weight:600}
+.lead{color:var(--muted);max-width:760px;font-size:1.05rem}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:1.55rem;margin:0 0 8px}
+.card p{color:var(--muted);margin:0}
+figure{margin:0}
+figure img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+.affiche{background:var(--dark);color:#f5f1e8;border-radius:26px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+@media (prefers-color-scheme: dark){.affiche{background:#26211a}}
+.affiche h2{color:#fff}
+.affiche p{color:#d9d2c4}
+.affiche .big{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.02;margin:6px 0 12px;color:#fff}
+.affiche img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.tag{display:inline-block;background:#a34a24;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.tl-item{position:relative;padding:0 0 26px 28px}
+.tl-item::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-item h3{font-size:1.5rem;margin:0}
+.tl-item .when{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.tl-item p{color:var(--muted);margin:4px 0 0;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.disc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.disc img{border-radius:var(--radius);width:100%;height:100%;min-height:280px;object-fit:cover}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gitem{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--line);background:var(--card)}
+.gitem img{width:100%;height:230px;object-fit:cover;transition:transform .5s}
+.gitem:hover img{transform:scale(1.05)}
+.gitem figcaption{padding:10px 12px;margin:0;font-weight:600;color:var(--ink);font-size:.86rem}
+.gitem figcaption small{display:block;color:var(--muted);font-weight:500}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left}
+.member .init{width:56px;height:56px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:12px}
+.member h3{font-size:1.4rem;margin:0}
+.member p{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.price{background:linear-gradient(135deg,var(--accent),#7c3418);color:#fff;border-radius:26px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.price h2{color:#fff;margin:0 0 8px}
+.price p{color:#f6ddd0;max-width:620px}
+.price .amount{font-family:"Cormorant Garamond",serif;font-size:4.4rem;line-height:1;text-align:center}
+.price .amount small{display:block;font-family:"Manrope",sans-serif;font-size:.9rem;font-weight:700}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:800;padding:12px 0}
+.faq p{color:var(--muted)}
+form.rdv{display:grid;gap:12px}
+form.rdv label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+form.rdv input,form.rdv select,form.rdv textarea{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);width:100%}
+.sms-out{display:none;background:var(--bg2);border:1px dashed var(--accent);border-radius:14px;padding:16px}
+footer{margin-top:70px;background:var(--dark);color:#e9e2d3;padding:52px 0 30px}
+@media (prefers-color-scheme: dark){footer{background:#0d0b09}}
+footer a{color:#e8b07e}
+.renov{background:#fff;color:#171410;border-radius:26px;padding:clamp(26px,4vw,46px);text-align:center;border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){.renov{background:#f4efe5}}
+.renov h2{color:#171410}
+.renov .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.renov .b1{background:#a34a24;color:#fff;border-color:#a34a24}
+.renov .b2{background:#171410;color:#fff;border-color:#171410}
+.sign{margin-top:20px;font-weight:700;color:#5d574d}
+.lightbox{position:fixed;inset:0;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:82vh;border-radius:14px}
+.lightbox .cap{color:#fff;text-align:center;margin-top:12px;font-weight:600}
+.lightbox button{position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:1.3rem;cursor:pointer}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid3,.disc,.affiche,.price{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}.team{grid-template-columns:1fr}.hero-in{padding:56px 0 48px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="#top">Galerie <span>Anima</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#affiche">À l'affiche</a><a href="#programme">Programme</a><a href="#disciplines">Disciplines</a><a href="#galerie">Galerie</a><a href="#equipe">L'équipe</a><a href="#pratique">Infos pratiques</a>
+  </nav>
+  <a class="btn" href="tel:+33678547567">06 78 54 75 67</a>
+</div></header>
+
+<div class="hero" id="top">
+  <img class="bg" src="assets/galerie2.jpg" alt="Intérieur d'une galerie d'art contemporain, toiles accrochées sur murs blancs — visuel d'ambiance">
+  <div class="wrap hero-in">
+    <span class="kicker">Atelier d'art contemporain · Lézat-sur-Lèze, Ariège</span>
+    <h1>L'art vivant, <em>rue de l'Abbaye</em>.</h1>
+    <p class="sub">Au cœur de Lézat-sur-Lèze, la Galerie Anima accueille toute l'année des expositions d'art contemporain — peintures, sculptures, photographies, céramiques — collectives ou individuelles, d'une durée moyenne de trois mois. Entrée libre.</p>
+    <div class="hero-cta">
+      <a class="btn" href="tel:+33678547567">Appeler la galerie</a>
+      <a class="btn ghost" href="#affiche">Voir l'exposition du moment</a>
+    </div>
+    <div class="chips">
+      <span class="chip">📍 5 rue de l'Abbaye, 09210 Lézat-sur-Lèze</span>
+      <span class="chip">🕙 Samedi 10h–12h30 &amp; 16h–19h · et sur rendez-vous</span>
+      <span class="chip">🎟️ Entrée gratuite</span>
+    </div>
+  </div>
+  <div class="wrap credit">Photo d'ambiance d'une galerie d'art — les photos des expositions d'Anima seront intégrées dès leur transmission par la galerie.</div>
+</div>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>~3 mois</b><span>durée moyenne d'une exposition</span></div>
+  <div class="stat"><b>30</b><span>artistes réunis pour « L'art et le corps »</span></div>
+  <div class="stat"><b>20 €</b><span>adhésion annuelle à l'association</span></div>
+  <div class="stat"><b>1997</b><span>déjà : Ben-Ami Koller exposait à Anima</span></div>
+</div></div>
+
+<section><div class="wrap grid2">
+  <div>
+    <div class="eyebrow">L'esprit Anima</div>
+    <h2>Une galerie associative qui fait battre l'art en Ariège</h2>
+    <p class="lead">Anima — l'âme, en latin — est une galerie associative installée rue de l'Abbaye, à deux pas de l'ancienne abbaye de Lézat-sur-Lèze. Elle défend une idée simple : l'art contemporain n'est pas réservé aux grandes villes. Ici, on pousse la porte un samedi matin, on rencontre les artistes aux vernissages, on revient avec les enfants de l'école du village, et l'on repart parfois avec une œuvre — toutes sont proposées à la vente lors des expositions collectives.</p>
+    <p class="lead">Portée par une vingtaine d'adhérents actifs et un bureau réélu à l'unanimité, la galerie rayonne aussi <strong>hors les murs</strong> : à Toulouse (Centre d'Art Vitry, Crédit municipal) et au Domaine de Ribonnet. Sa communication passe par la revue <em>Parcours des Arts</em>, ses cartes postales d'exposition et ses pages Facebook et Instagram.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn" href="#adhesion">Devenir adhérent — 20 €/an</a>
+      <a class="btn ghost" href="#programme">Le programme</a>
+    </div>
+  </div>
+  <figure>
+    <img src="assets/galerie1.jpg" alt="Salle de galerie avec grande toile contemporaine et pilier de pierre ancienne — visuel d'ambiance">
+    <figcaption>Visuel d'ambiance — salle d'exposition d'art contemporain. Les photographies réelles de la Galerie Anima prendront place ici.</figcaption>
+  </figure>
+</div></section>
+
+<section id="affiche"><div class="wrap">
+  <div class="affiche">
+    <div>
+      <span class="tag">À l'affiche</span>
+      <div class="big">L'art et le corps,<br>vu par les artistes</div>
+      <p><strong style="color:#fff">Trente artistes</strong> exposent à la Galerie Anima autour d'un thème universel : le corps. Peintures, sculptures et regards croisés interrogent notre rapport au corps — matière, mouvement, identité. Un cycle enrichi de conférences et d'interventions d'experts et d'artistes : le corps dans la danse, le corps dans l'espace, le tatouage…</p>
+      <p>🕙 Le samedi de 10h à 12h30 et de 16h à 19h, et sur rendez-vous · 🎟️ Entrée gratuite<br>📍 Galerie Anima, 5 rue de l'Abbaye, Lézat-sur-Lèze</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn" href="tel:+33678547567">Réserver une visite : 06 78 54 75 67</a>
+      </div>
+    </div>
+    <figure><img src="assets/vernissage.jpg" alt="Public nombreux lors d'un vernissage dans une galerie — visuel d'ambiance"><figcaption style="color:#bdb4a2">Visuel d'ambiance — un soir de vernissage. Les photos de l'exposition seront ajoutées dès leur transmission par la galerie.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="programme"><div class="wrap">
+  <div class="eyebrow">Programme &amp; mémoire</div>
+  <h2>Les expositions qui ont fait la galerie</h2>
+  <p class="lead">Une programmation documentée par la presse culturelle et les agendas d'art (Actu.Art, Parcours des Arts, Au Refrain) — d'hier à aujourd'hui.</p>
+  <div class="timeline" style="margin-top:28px">
+    <div class="tl-item"><div class="when">Saison en cours</div><h3>L'art et le corps vu par les artistes</h3><p>Exposition collective de trente artistes à Lézat-sur-Lèze, le samedi et sur rendez-vous, entrée gratuite. Conférences et interventions autour du corps complètent le parcours.</p></div>
+    <div class="tl-item"><div class="when">14 mai – 24 octobre</div><h3>Rétrospective Dominique Fajeau</h3><p>Le président de la galerie, artiste plasticien, présente ses bambous peints et ses sculptures. Ouverture du jeudi au samedi, 15h–19h (sur rendez-vous du 14 juillet au 15 août). Fajeau expose également hors les murs, au Centre d'Art Vitry à Toulouse.</p></div>
+    <div class="tl-item"><div class="when">Octobre</div><h3>Michel Mathieu — sculptures &amp; installation</h3><p>Homme de théâtre — cofondateur du Théâtre Garonne et du théâtre 2 l'Acte à Toulouse — Michel Mathieu se consacre aujourd'hui à la sculpture. Vernissage et concert à la galerie ; il vit entre Toulouse et Castagnac.</p></div>
+    <div class="tl-item"><div class="when">Septembre – novembre 2024</div><h3>« Un certain regard » &amp; gravures et dessins</h3><p>Jean-Marie Zazzi, peintre du Vaucluse, et sa peinture abstraite « palimpseste sensoriel » où le paysage devient matière. Inauguration de la saison le 14 septembre 2024 en présence des artistes, avec vernissage musical (DJ No Breakfast) et les œuvres de Triton et Jean-Marc Saulnier.</p></div>
+    <div class="tl-item"><div class="when">Juin</div><h3>Claude Sans — sculptures</h3><p>Exposition des sculptures de Claude Sans à Lézat-sur-Lèze, rendez-vous régulier de la saison printanière de la galerie.</p></div>
+    <div class="tl-item"><div class="when">Mars – juin 2024</div><h3>Design d'hier et d'aujourd'hui</h3><p>Annoncée dans la revue Parcours des Arts (n°77) : la galerie ouvre ses cimaises au design, entre pièces d'hier et créations d'aujourd'hui.</p></div>
+    <div class="tl-item"><div class="when">Depuis les années 1990</div><h3>Une histoire d'artistes</h3><p>Ben-Ami Koller y exposait dès 1997, Michel Carrade en 2010, Michel Humair en 2001 : depuis plus de vingt-cinq ans, Anima fait dialoguer les générations d'artistes au cœur du village.</p></div>
+  </div>
+</div></section>
+
+<section id="disciplines"><div class="wrap">
+  <div class="eyebrow">Disciplines</div>
+  <h2>Six matières, un même lieu</h2>
+  <p class="lead">Explorez les disciplines que la galerie accueille au fil des saisons. Cliquez sur une matière pour la découvrir.</p>
+  <div class="tabs" role="tablist" aria-label="Disciplines artistiques">
+    <button class="tab" role="tab" aria-selected="true" data-d="peinture">Peinture</button>
+    <button class="tab" role="tab" aria-selected="false" data-d="sculpture">Sculpture</button>
+    <button class="tab" role="tab" aria-selected="false" data-d="photo">Photographie</button>
+    <button class="tab" role="tab" aria-selected="false" data-d="ceramique">Céramique</button>
+    <button class="tab" role="tab" aria-selected="false" data-d="gravure">Gravure &amp; dessin</button>
+    <button class="tab" role="tab" aria-selected="false" data-d="textile">Art textile</button>
+  </div>
+  <div class="disc">
+    <img id="discImg" src="assets/peinture.jpg" alt="Visuel d'ambiance de la discipline sélectionnée">
+    <div class="card">
+      <h3 id="discTitle">Peinture</h3>
+      <p id="discText"></p>
+      <p style="margin-top:14px"><a class="btn ghost" href="tel:+33678547567">En parler avec la galerie</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="galerie"><div class="wrap">
+  <div class="eyebrow">En images</div>
+  <h2>L'ambiance d'une visite</h2>
+  <p class="lead">Ces photographies sont des <strong>visuels d'ambiance</strong> de galeries et d'ateliers d'art : la Galerie Anima ne publie pas encore de galerie photo en ligne. Dès que la galerie transmettra ses propres images, elles remplaceront ces visuels, exposition par exposition.</p>
+  <div class="filters" role="group" aria-label="Filtrer la galerie">
+    <button class="tab" data-f="all" aria-selected="true">Tout</button>
+    <button class="tab" data-f="salles" aria-selected="false">Salles</button>
+    <button class="tab" data-f="vernissages" aria-selected="false">Vernissages</button>
+    <button class="tab" data-f="ateliers" aria-selected="false">Ateliers &amp; matières</button>
+  </div>
+  <div class="gallery" id="gallery">
+    <figure class="gitem" data-cat="salles" data-cap="Salle d'exposition — ambiance"><img src="assets/galerie2.jpg" alt="Salle de galerie, toiles contemporaines sur murs blancs — ambiance"><figcaption>Salles d'exposition<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="salles" data-cap="Grande toile et pierre ancienne — ambiance"><img src="assets/galerie1.jpg" alt="Grande toile contemporaine dans une salle à pilier de pierre — ambiance"><figcaption>Grande toile, pierre ancienne<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="salles" data-cap="Accrochage photographie — ambiance"><img src="assets/photo-expo.jpg" alt="Accrochage de photographies dans une galerie — ambiance"><figcaption>Accrochage photo<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="vernissages" data-cap="Soir de vernissage — ambiance"><img src="assets/vernissage.jpg" alt="Public lors d'un vernissage — ambiance"><figcaption>Soir de vernissage<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="vernissages" data-cap="Rencontres avec les artistes — ambiance"><img src="assets/galerie3.jpg" alt="Visiteurs devant des œuvres dans une galerie — ambiance"><figcaption>Rencontres avec les artistes<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="ateliers" data-cap="Atelier de sculpture — ambiance"><img src="assets/atelier.jpg" alt="Atelier d'artiste et sculpture en cours — ambiance"><figcaption>Atelier de sculpture<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="ateliers" data-cap="Céramique — ambiance"><img src="assets/ceramique.jpg" alt="Pièce de céramique contemporaine — ambiance"><figcaption>Céramique &amp; raku<small>Visuel d'ambiance</small></figcaption></figure>
+    <figure class="gitem" data-cat="ateliers" data-cap="Gravure — ambiance"><img src="assets/gravure.jpg" alt="Gravure contemporaine encadrée — ambiance"><figcaption>Gravure &amp; dessin<small>Visuel d'ambiance</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="equipe"><div class="wrap">
+  <div class="eyebrow">L'association</div>
+  <h2>Les visages d'Anima</h2>
+  <p class="lead">Une équipe bénévole, un bureau réélu à l'unanimité en assemblée générale, et une vingtaine d'adhérents qui font vivre la galerie semaine après semaine.</p>
+  <div class="team" style="margin-top:24px">
+    <div class="member"><div class="init">DF</div><h3>Dominique Fajeau</h3><p><strong>Président</strong> — artiste plasticien (bambous peints, sculptures), il expose à la galerie et hors les murs, notamment au Centre d'Art Vitry de Toulouse.</p></div>
+    <div class="member"><div class="init">GL</div><h3>Guy Laffont</h3><p><strong>Trésorier</strong> — il veille sur les comptes de l'association et la stabilité qui permet des expositions gratuites toute l'année.</p></div>
+    <div class="member"><div class="init">HC</div><h3>Hélène Cavon</h3><p><strong>Secrétaire</strong> — la mémoire et l'organisation de la galerie, des assemblées aux plannings d'exposition.</p></div>
+    <div class="member"><div class="init">CL</div><h3>Corinne Lacaze</h3><p><strong>Communication</strong> — réseaux sociaux, revue Parcours des Arts et cartes postales : c'est elle qui fait savoir ce qui se joue rue de l'Abbaye.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:30px">
+    <div class="card"><h3>Les écoles d'abord</h3><p>L'intégration des élèves de l'école élémentaire de Lézat est devenue une constante : visites et ateliers tissés autour des thèmes des expositions, et mini-vernissages où les travaux des enfants sont accrochés et valorisés. L'art s'inscrit dans le quotidien des classes.</p></div>
+    <div class="card"><h3>Hors les murs</h3><p>Toulouse (espace d'art Vitry, Crédit municipal), Domaine de Ribonnet : la galerie sort de ses murs pour élargir son public et ses partenariats, sans quitter son port d'attache ariégeois.</p></div>
+  </div>
+</div></section>
+
+<section id="adhesion"><div class="wrap">
+  <div class="price">
+    <div>
+      <h2>Adhérer, c'est faire exister la galerie</h2>
+      <p>L'adhésion annuelle — fixée à 20 € pour 2026 — soutient les expositions gratuites, les vernissages, les actions avec les écoles et le rayonnement hors les murs. La commune de Lézat-sur-Lèze accompagne aussi la galerie (subvention de fonctionnement de 400 € en 2024).</p>
+      <a class="btn dark" href="tel:+33678547567" style="margin-top:8px">Adhérer : 06 78 54 75 67</a>
+    </div>
+    <div class="amount">20 €<small>par an · entrée aux expositions toujours libre</small></div>
+  </div>
+</div></section>
+
+<section id="pratique"><div class="wrap">
+  <div class="eyebrow">Infos pratiques</div>
+  <h2>Préparer votre visite</h2>
+  <div class="grid2" style="align-items:start;margin-top:20px">
+    <div>
+      <div class="card" style="margin-bottom:16px"><h3>📍 Adresse</h3><p>Galerie Anima — 5 rue de l'Abbaye<br>09210 Lézat-sur-Lèze, Ariège (Occitanie)<br>Entre Toulouse et Foix, au cœur du village, près de l'ancienne abbaye.</p><p style="margin-top:12px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Galerie+Anima+5+rue+de+l%27Abbaye+09210+L%C3%A9zat-sur-L%C3%A8ze" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p></div>
+      <div class="card" style="margin-bottom:16px"><h3>🕙 Horaires</h3><p>Le <strong>samedi de 10h à 12h30 et de 16h à 19h</strong>, et <strong>sur rendez-vous</strong> le reste de la semaine. Pendant certaines expositions (rétrospective Fajeau) : du jeudi au samedi, 15h–19h. Entrée gratuite.</p></div>
+      <div class="card"><h3>📞 Contact direct</h3><p>Téléphone de la galerie : <a href="tel:+33678547567"><strong>06 78 54 75 67</strong></a><br>Suivez aussi la galerie sur Facebook et Instagram, et dans la revue Parcours des Arts.</p></div>
+    </div>
+    <div class="card">
+      <h3>Demander un rendez-vous de visite</h3>
+      <p style="margin-bottom:14px">Remplissez ce court formulaire : il prépare un SMS prêt à envoyer à la galerie. Rien n'est transmis automatiquement.</p>
+      <form class="rdv" id="rdvForm">
+        <label>Votre nom<input required id="fName" type="text" autocomplete="name" placeholder="Ex. Marie Dupont"></label>
+        <label>Exposition ou motif
+          <select id="fTopic"><option>L'art et le corps vu par les artistes</option><option>Rétrospective Dominique Fajeau</option><option>Visite libre de la galerie</option><option>Visite de groupe / école</option><option>Adhésion à l'association</option><option>Proposer une exposition (artiste)</option></select></label>
+        <label>Jour souhaité<input id="fDay" type="text" placeholder="Ex. samedi prochain, le matin"></label>
+        <label>Message (optionnel)<textarea id="fMsg" rows="3" placeholder="Nombre de personnes, questions…"></textarea></label>
+        <button class="btn" type="submit">Préparer mon SMS à la galerie</button>
+      </form>
+      <div class="sms-out" id="smsOut">
+        <strong>Votre message est prêt :</strong>
+        <p id="smsText" style="white-space:pre-wrap"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" id="smsLink" href="#">Envoyer par SMS</a>
+          <button class="btn ghost" type="button" id="copyBtn">Copier le message</button>
+        </div>
+        <p id="copyOk" style="display:none;color:var(--gold);font-weight:700">Message copié ✓</p>
+      </div>
+    </div>
+  </div>
+  <div class="faq" style="margin-top:26px">
+    <details><summary>L'entrée est-elle vraiment gratuite ?</summary><p>Oui. Les expositions de la Galerie Anima sont en entrée libre — le samedi aux horaires d'ouverture et sur rendez-vous. L'association vit de ses adhésions (20 €/an) et du soutien de ses partenaires.</p></details>
+    <details><summary>Peut-on acheter une œuvre ?</summary><p>Oui : lors des expositions collectives notamment, les œuvres sont proposées à la vente — un cadeau original et durable qui soutient directement la création contemporaine. Renseignez-vous sur place ou par téléphone au 06 78 54 75 67.</p></details>
+    <details><summary>Comment visiter en dehors du samedi ?</summary><p>La galerie ouvre sur rendez-vous : appelez le 06 78 54 75 67 ou préparez votre demande avec le formulaire ci-dessus. Certaines expositions ouvrent aussi du jeudi au samedi, de 15h à 19h.</p></details>
+    <details><summary>Je suis artiste : puis-je exposer à Anima ?</summary><p>La galerie programme des expositions collectives et individuelles d'environ trois mois, en peinture, sculpture, photographie, céramique, gravure et art textile. Le mieux est d'appeler la galerie pour présenter votre travail au bureau de l'association.</p></details>
+    <details><summary>Les visites scolaires sont-elles possibles ?</summary><p>Oui, c'est même une priorité : visites guidées et ateliers avec les enseignants, autour des thèmes des expositions, avec mini-vernissage des travaux des enfants. Contactez la galerie pour organiser la venue de votre classe.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Sources</div>
+  <h2>On parle d'Anima</h2>
+  <p class="lead">Pas d'avis clients publiés en ligne pour la galerie — nous préférons citer les sources publiques qui documentent son activité, plutôt que d'inventer des témoignages.</p>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><h3>Parcours des Arts</h3><p>La revue d'actualité artistique du Sud-Ouest référence la galerie et ses expositions (n°77, 2024 : adresse, téléphone et programmation).</p></div>
+    <div class="card"><h3>Actu.Art &amp; Au Refrain</h3><p>Les agendas culturels nationaux et ariégeois annoncent les expositions d'Anima : vernissages, artistes invités, horaires.</p></div>
+    <div class="card"><h3>Loisirs.fr &amp; la mairie</h3><p>« Galerie Anima — Atelier d'Art Contemporain » dans l'annuaire culturel de l'Ariège ; subvention municipale de fonctionnement votée en 2024.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="renov">
+    <div class="eyebrow" style="color:#a34a24">Web Rénov — Deuxième proposition</div>
+    <h2>Ce site vous plaît ? Il peut devenir le vôtre.</h2>
+    <p style="color:#5d574d;max-width:640px;margin:0 auto">Cette version 2 a été conçue pour la Galerie Anima : expositions, programme, disciplines, visite sur rendez-vous et adhésion en ligne. Deux étapes simples pour la mettre en ligne sous votre nom, avec vos vraies photos.</p>
+    <div class="btns">
+      <a class="btn b1" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      <a class="btn b2" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+    </div>
+    <p style="color:#5d574d;font-size:.9rem;margin-top:14px">Création du site (campagne standard) : 299,90 € · Hébergement, mises à jour et accompagnement : 59,90 €/mois. Deux liens distincts, sans engagement caché.</p>
+    <div class="sign">Web Rénov par Clipia</div>
+  </div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;margin-top:36px;font-size:.92rem">
+    <div><strong style="font-family:'Cormorant Garamond',serif;font-size:1.3rem">Galerie Anima</strong><br>5 rue de l'Abbaye, 09210 Lézat-sur-Lèze<br><a href="tel:+33678547567">06 78 54 75 67</a> · Samedi 10h–12h30 &amp; 16h–19h, et sur rendez-vous</div>
+    <div>Expositions d'art contemporain toute l'année<br>Peinture · Sculpture · Photographie · Céramique<br>Entrée libre — adhésion 20 €/an</div>
+  </div>
+  <p style="font-size:.78rem;color:#9a917f;margin-top:26px">Maquette de démonstration réalisée par Web Rénov par Clipia à partir des informations publiques de la galerie (Parcours des Arts, Actu.Art, Au Refrain, Loisirs.fr, bulletin municipal de Lézat-sur-Lèze). Photographies : visuels d'ambiance signalés comme tels, en attente des photos officielles de la galerie.</p>
+</div></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button id="lbClose" aria-label="Fermer">✕</button>
+  <div><img id="lbImg" src="assets/galerie2.jpg" alt="Photo agrandie"><div class="cap" id="lbCap"></div></div>
+</div>
+
+<script>
+var DISC = {
+  peinture:{t:"Peinture",img:"assets/peinture.jpg",x:"De l'abstraction matière de Jean-Marie Zazzi aux paysages vibrants de Dominique Fajeau, la peinture est la discipline historique d'Anima. Les expositions collectives y croisent les générations : trente artistes réunis autour du corps, des regards singuliers à chaque saison."},
+  sculpture:{t:"Sculpture",img:"assets/atelier.jpg",x:"Michel Mathieu, venu du théâtre, Claude Sans, Dominique Fajeau et ses bambous peints : la sculpture occupe la galerie en volume — installations, pièces monumentales ou intimes, vernissages parfois en musique."},
+  photo:{t:"Photographie",img:"assets/photo-expo.jpg",x:"La photographie trouve sa place sur les cimaises d'Anima aux côtés des autres disciplines, dans des accrochages qui font dialoguer image, matière et espace."},
+  ceramique:{t:"Céramique",img:"assets/ceramique.jpg",x:"Céramistes et pièces en raku — comme celles de Marine Teplitxky, qui mêle l'humain à l'animal dans la tradition du raku — apportent à la galerie la part du feu et de la terre."},
+  gravure:{t:"Gravure & dessin",img:"assets/gravure.jpg",x:"En septembre 2024, la galerie inaugurait sa saison par une exposition de gravures et dessins : le trait, l'encre et le papier, en présence des artistes."},
+  textile:{t:"Art textile",img:"assets/galerie3.jpg",x:"L'art textile complète la palette d'Anima : fibres, tissages et matières souples dialoguent avec les œuvres murales lors des expositions collectives."}
+};
+var discText=document.getElementById('discText'); discText.textContent=DISC.peinture.x;
+document.querySelectorAll('.tab[data-d]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab[data-d]').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true');
+    var d=DISC[b.getAttribute('data-d')];
+    document.getElementById('discTitle').textContent=d.t;
+    document.getElementById('discImg').src=d.img;
+    discText.textContent=d.x;
+  });
+});
+document.querySelectorAll('.tab[data-f]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab[data-f]').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true');
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.gitem').forEach(function(it){
+      it.style.display=(f==='all'||it.getAttribute('data-cat')===f)?'':'none';
+    });
+  });
+});
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.gitem').forEach(function(it){
+  it.addEventListener('click',function(){
+    var im=it.querySelector('img'); lbImg.src=im.src; lbCap.textContent=it.getAttribute('data-cap'); lb.classList.add('open');
+  });
+});
+document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open')});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
+document.getElementById('rdvForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('fName').value.trim()||'Un visiteur';
+  var t=document.getElementById('fTopic').value;
+  var d=document.getElementById('fDay').value.trim();
+  var m=document.getElementById('fMsg').value.trim();
+  var txt="Bonjour Galerie Anima, je suis "+n+". Je souhaite un rendez-vous de visite : "+t+(d?(" — "+d):"")+(m?(". "+m):"")+". Merci de me confirmer. ";
+  document.getElementById('smsText').textContent=txt;
+  document.getElementById('smsLink').href="sms:+33678547567?&body="+encodeURIComponent(txt);
+  document.getElementById('smsOut').style.display='block';
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var t=document.getElementById('smsText').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('copyOk').style.display='block'});}
+});
+</script>
+</body>
+</html>
