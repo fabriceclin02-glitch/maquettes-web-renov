@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Hôtel des Arts — Gîtes, spa &amp; réceptions à Rémalard-en-Perche</title>
+<meta name="description" content="L'Hôtel des Arts à Rémalard-en-Perche (Orne) : 7 gîtes thématiques de 2 à 6 personnes, espace bien-être avec jacuzzi et sauna, salle de réception de 150 m² pour mariages et séminaires, à 1h30 de Paris." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe7da; --card:#fffdf9; --ink:#22301f; --ink2:#4c5a48;
+    --line:#ddd2bf; --green:#33512f; --green2:#476b3d; --gold:#b08a3e; --gold2:#c9a45c;
+    --shadow:0 18px 40px rgba(34,48,31,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141a12; --bg2:#1a2115; --card:#1e271b; --ink:#ece5d3; --ink2:#b9bfa9;
+      --line:#37402f; --green:#7ba06b; --green2:#93b483; --gold:#c9a45c; --gold2:#dcbc77;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Jost",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+  img{display:block;max-width:100%}
+  a{color:var(--green2)}
+  button,[role="button"],select,summary,input,textarea{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:600;color:var(--gold);margin:0 0 10px}
+  h2{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.05;margin:0 0 14px;font-weight:600}
+  .lead{font-size:1.13rem;line-height:1.65;color:var(--ink2);max-width:72ch}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;
+    text-decoration:none;font-weight:600;border:1px solid transparent;cursor:pointer;min-height:48px}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--gold2)}
+  .btn-green{background:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-green{background:var(--green2);color:#141a12}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-light{background:rgba(255,255,255,.94);color:#22301f}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,12,.28) 0%,rgba(16,24,12,.05) 40%,rgba(16,24,12,.78) 100%)}
+  .hero-in{position:relative;z-index:2;width:100%;padding:110px 0 46px}
+  .hero .place{letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;font-weight:600;color:#e9d9ae}
+  @media(max-width:640px){.hero .place{letter-spacing:.14em;font-size:.76rem;line-height:1.7}}
+  .hero h1{font-size:clamp(3rem,9vw,6.2rem);line-height:.95;margin:10px 0 6px;font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.25rem,3vw,1.7rem);max-width:34ch;line-height:1.3}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .stat{background:rgba(20,28,16,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;padding:10px 16px;font-size:.95rem}
+  .stat b{font-family:"Cormorant Garamond",serif;font-size:1.35rem;display:block;line-height:1;color:#e9d9ae}
+
+  /* ---------- NAV ---------- */
+  nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  nav.top .wrap::-webkit-scrollbar{display:none}
+  nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav.top a:hover{background:var(--bg2)}
+  nav.top a.call{margin-left:auto;background:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){nav.top a.call{background:var(--green2);color:#141a12}}
+  @media(max-width:760px){
+    nav.top .wrap{flex-wrap:wrap;overflow-x:visible}
+    nav.top a{padding:8px 10px}
+    nav.top a.call{margin-left:0}
+  }
+
+  /* ---------- LAYOUT BLOCKS ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .photo-stack{position:relative}
+  .photo-stack img.main{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+  .photo-stack img.over{position:absolute;right:-14px;bottom:-30px;width:52%;border-radius:14px;border:6px solid var(--bg);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+  @media(max-width:860px){.photo-stack{margin-bottom:26px}}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .fact b{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--green);display:block;line-height:1.05}
+  @media (prefers-color-scheme: dark){.fact b{color:var(--green2)}}
+  .fact span{font-size:.92rem;color:var(--ink2)}
+
+  /* ---------- GITES EXPLORER ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:10px 18px;cursor:pointer;font-weight:500;min-height:44px}
+  .tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:var(--green2);color:#141a12}}
+  .gite-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .gite-grid{display:grid;grid-template-columns:1.05fr 1fr}
+  @media(max-width:860px){.gite-grid{grid-template-columns:1fr}}
+  .gite-grid img{width:100%;height:100%;min-height:280px;object-fit:cover}
+  .gite-body{padding:30px}
+  .gite-body h3{font-size:2rem;margin:0 0 6px}
+  .gite-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .gite-body p{line-height:1.65;color:var(--ink2)}
+  .gite-body ul{margin:14px 0 0;padding-left:20px;line-height:1.8;color:var(--ink2)}
+  .mini-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+  @media(max-width:640px){.mini-gallery{grid-template-columns:repeat(2,1fr)}}
+  .mini-gallery img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;cursor:pointer}
+  .note{font-size:.9rem;color:var(--ink2);margin-top:14px}
+
+  /* ---------- CARDS ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card .pad{padding:22px}
+  .card h3{font-size:1.5rem;margin:0 0 8px}
+  .card p{color:var(--ink2);line-height:1.6;margin:0}
+  .price{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--green);font-weight:700}
+  @media (prefers-color-scheme: dark){.price{color:var(--green2)}}
+  .src{font-size:.82rem;color:var(--ink2)}
+
+  /* ---------- GALLERY ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .gal-item{margin:0;position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:0;padding:0;background:none;text-align:left;width:100%}
+  .gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+  .gal-item:hover img{transform:scale(1.05)}
+  .gal-item .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-size:.92rem;
+    background:linear-gradient(transparent,rgba(10,16,8,.75))}
+  .mini-btn{border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden}
+  .mini-btn img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;height:100%}
+  .lightbox{position:fixed;inset:0;background:rgba(8,12,6,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1000px,94vw);max-height:76vh;border-radius:12px;object-fit:contain}
+  .lightbox p{color:#eee;margin:14px 0 0;text-align:center}
+  .lightbox button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;width:48px;height:48px;font-size:1.3rem;cursor:pointer}
+  .lb-close{top:18px;right:18px}.lb-prev{left:14px;top:50%}.lb-next{right:14px;top:50%}
+
+  /* ---------- REVIEWS / AROUND ---------- */
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+  .score .big{font-family:"Cormorant Garamond",serif;font-size:3rem;font-weight:700;color:var(--green);line-height:1}
+  @media (prefers-color-scheme: dark){.score .big{color:var(--green2)}}
+  .around{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
+  .around div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .around b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;display:block}
+  .around span{color:var(--ink2);font-size:.95rem;line-height:1.5;display:block;margin-top:4px}
+
+  /* ---------- FORM ---------- */
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  label{display:block;font-weight:500;font-size:.95rem}
+  label span{display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  #formMsg{margin-top:12px;font-size:.95rem;color:var(--green);font-weight:500}
+  @media (prefers-color-scheme: dark){#formMsg{color:var(--green2)}}
+
+  details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;padding:4px 18px}
+  summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;display:flex;align-items:center}
+  details p{color:var(--ink2);line-height:1.65;margin:0 0 16px}
+
+  /* ---------- WEB RENOV ---------- */
+  .webrenov{background:linear-gradient(150deg,#1d2b1a,#33512f 60%,#476b3d);color:#f3eedd;border-radius:26px;padding:44px 34px;box-shadow:var(--shadow)}
+  .webrenov h2{color:#fff}
+  .webrenov p{color:#ddd6bd;line-height:1.65;max-width:70ch}
+  .wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  @media(max-width:760px){.wr-grid{grid-template-columns:1fr}}
+  .wr-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:26px}
+  .wr-box .price{color:#e9d9ae;font-size:2.4rem}
+  .wr-box ul{line-height:1.8;color:#e6dfc6;padding-left:20px;margin:12px 0 20px}
+  .sign{margin-top:26px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:#e9d9ae}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 90px;color:var(--ink2);font-size:.95rem;line-height:1.7}
+  footer a{color:var(--ink2)}
+  .callbar{position:fixed;left:12px;right:12px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);
+    z-index:60;display:none;gap:10px;transform:translateY(160%);transition:transform .35s ease}
+  .callbar.show{transform:none}
+  .callbar a{flex:1;text-align:center;box-shadow:var(--shadow)}
+  @media(max-width:760px){.callbar{display:flex}footer{padding-bottom:150px}}
+  .band{background:var(--bg2)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="assets/hero.jpg" alt="La façade en pierre de l'Hôtel des Arts et ses tourelles, à Rémalard-en-Perche" />
+  <div class="wrap hero-in">
+    <p class="place">Rémalard-en-Perche · Orne · Normandie</p>
+    <h1>Hôtel des Arts</h1>
+    <p class="sub">Sept gîtes d'artistes, un spa, un jardin — et une salle de réception pour vos plus belles fêtes, à 1h30 de Paris.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="tel:+33676789602">☎ 06 76 78 96 02</a>
+      <a class="btn btn-light" href="#gites">Découvrir les 7 gîtes</a>
+      <a class="btn btn-light" href="#reservation">Demander une disponibilité</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7</b>gîtes thématiques</div>
+      <div class="stat"><b>28</b>couchages sur place</div>
+      <div class="stat"><b>150 m²</b>de salle de réception</div>
+      <div class="stat"><b>10h–21h</b>spa en accès illimité*</div>
+    </div>
+    <p style="font-size:.82rem;opacity:.85;margin:12px 0 0">*Accès spa et hammam illimité entre 10h et 21h, selon la fiche Tourisme61 du gîte Architecture.</p>
+  </div>
+</header>
+
+<nav class="top" aria-label="Navigation du site">
+  <div class="wrap">
+    <a href="#domaine">Le domaine</a>
+    <a href="#gites">Les gîtes</a>
+    <a href="#bien-etre">Bien-être</a>
+    <a href="#mariages">Mariages</a>
+    <a href="#seminaires">Séminaires</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#avis">Avis</a>
+    <a href="#alentours">Alentours</a>
+    <a href="#reservation">Réserver</a>
+    <a class="call" href="tel:+33676789602">☎ Appeler</a>
+  </div>
+</nav>
+
+<!-- ============ LE DOMAINE ============ -->
+<section id="domaine">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Le domaine</p>
+      <h2>Un ancien relais de poste devenu maison des arts</h2>
+      <p class="lead">Au cœur de Rémalard, village emblématique du Perche, l'Hôtel des Arts a été entièrement restauré avec des matériaux traditionnels pour préserver l'authenticité du lieu. Conçu au XVI<sup>e</sup> siècle comme relais de poste, le site est devenu au début des années 2000 un lieu de rendez-vous d'artistes, avant d'être métamorphosé en domaine de standing dédié aux séjours touristiques et aux événements privés ou professionnels.</p>
+      <p class="lead">Entièrement privatisable et clos, le domaine réunit un parc et un jardin partagés de 700 m², une cour avec plancha, une terrasse, un parking privé gratuit — et la rivière l'Huisne à 100 mètres pour la pêche.</p>
+      <div class="facts">
+        <div class="fact"><b>XVI<sup>e</sup> s.</b><span>ancien relais de poste, restauré en matériaux traditionnels</span></div>
+        <div class="fact"><b>700 m²</b><span>de jardin partagé, cour et plancha</span></div>
+        <div class="fact"><b>100 m</b><span>de la rivière l'Huisne (pêche)</span></div>
+        <div class="fact"><b>1h30</b><span>de Paris, à 2 min de la voie verte</span></div>
+      </div>
+    </div>
+    <div class="photo-stack">
+      <img class="main" src="assets/terrasse.jpg" alt="La terrasse de l'Hôtel des Arts, tables et parasol jaune devant les baies vitrées" loading="lazy" />
+      <img class="over" src="assets/allee.jpg" alt="L'allée pavée bordée de jacinthes dans le jardin du domaine" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ LES GITES ============ -->
+<section id="gites" class="band">
+  <div class="wrap">
+    <p class="kicker">Hébergements</p>
+    <h2>Sept gîtes, sept arts</h2>
+    <p class="lead">Chaque gîte porte le nom d'un art et possède sa propre ambiance, sa propre décoration. Tous sont entièrement équipés : cuisine complète (lave-vaisselle, four, micro-ondes, cafetière, grille-pain, bouilloire), linge de toilette fourni, lits faits à l'arrivée et ménage compris. Arrivée à partir de 16h, départ jusqu'à 11h. Et fin 2026, un huitième gîte de 15 personnes portera la capacité du domaine à 43 couchages.</p>
+
+    <div class="tabs" role="tablist" aria-label="Choisir un gîte" id="giteTabs"></div>
+    <div class="gite-panel">
+      <div class="gite-grid">
+        <img id="giteImg" src="assets/chambre-jaune.jpg" alt="" />
+        <div class="gite-body">
+          <h3 id="giteName"></h3>
+          <div class="gite-meta" id="giteMeta"></div>
+          <p id="giteDesc"></p>
+          <ul id="giteList"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="mini-gallery" id="gitePhotos"></div>
+    <p class="note">Photos réelles des gîtes du domaine, issues du site officiel de l'Hôtel des Arts. Les descriptions détaillées proviennent des fiches publiques de l'établissement (Tourisme61, Booking.com et plateformes de réservation).</p>
+  </div>
+</section>
+
+<!-- ============ BIEN-ETRE ============ -->
+<section id="bien-etre">
+  <div class="wrap">
+    <p class="kicker">Espace bien-être</p>
+    <h2>Jacuzzi, sauna, hammam : la pause est incluse</h2>
+    <p class="lead">L'espace détente est commun aux gîtes et offert pendant le séjour : jacuzzi à débordement, sauna, hammam, salle de sport et salon de convivialité avec billard. De quoi relâcher les tensions après une journée de découverte du Perche — ou prolonger la magie d'un événement.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/jacuzzi.jpg" alt="Le jacuzzi de l'espace bien-être, eau turquoise et murs en pierre" loading="lazy" />
+        <div class="pad"><h3>Jacuzzi</h3><p>Une eau chaude et une ambiance apaisante, idéale pour relâcher les tensions, entre murs de pierre et brique.</p></div>
+      </article>
+      <article class="card">
+        <img src="assets/sauna.jpg" alt="L'intérieur en bois clair du sauna de l'Hôtel des Arts" loading="lazy" />
+        <div class="pad"><h3>Sauna &amp; hammam</h3><p>Une parenthèse apaisante, aux bienfaits reconnus pour le corps et l'esprit, en accès illimité de 10h à 21h.</p></div>
+      </article>
+      <article class="card">
+        <img src="assets/spa-espace.jpg" alt="L'espace détente avec le sauna en cabine bois, les dalles anciennes et la verdure" loading="lazy" />
+        <div class="pad"><h3>Sport &amp; billard</h3><p>Une salle de sport pour rester actif, et un salon avec billard et fléchettes pour les moments de convivialité.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARIAGES ============ -->
+<section id="mariages" class="band">
+  <div class="wrap split">
+    <div class="photo-stack">
+      <img class="main" src="assets/banquet.jpg" alt="La salle de réception dressée en banquet de mariage, longues tables blanches et compositions florales" loading="lazy" />
+      <img class="over" src="assets/mariage.jpg" alt="Une cérémonie de mariage en plein air dans le jardin du domaine" loading="lazy" />
+    </div>
+    <div>
+      <p class="kicker">Mariages &amp; événements privés</p>
+      <h2>Dites-vous « oui » sous le tilleul centenaire</h2>
+      <p class="lead">Cérémonie laïque dans le jardin, vin d'honneur sur la terrasse, dîner dans la grande salle de 150 m², nuit dansante sans limite horaire, brunch du lendemain dans le lounge de 120 m² — puis vos invités dorment sur place, dans les 7 gîtes. Pour les mariés : une suite nuptiale avec lit à baldaquin et baignoire ronde.</p>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:24px">
+        <article class="card"><div class="pad">
+          <p class="price">dès 4 000 €</p>
+          <h3>La salle seule</h3>
+          <p>Location de la salle de réception à partir de 4 000 €, sans les logements.</p>
+          <p class="src">Tarif public — fiche Mariages.net de l'établissement.</p>
+        </div></article>
+        <article class="card"><div class="pad">
+          <p class="price">7 000 €</p>
+          <h3>Domaine privatisé</h3>
+          <p>La totalité des couchages incluse : les 7 gîtes et leurs 28 places pour vos invités.</p>
+          <p class="src">Tarif public — fiche Mariages.net de l'établissement.</p>
+        </div></article>
+      </div>
+      <ul style="line-height:1.9;color:var(--ink2);padding-left:20px;margin:20px 0 0">
+        <li>Jusqu'à 120 invités (80 assis confortablement), salle accessible aux personnes à mobilité réduite</li>
+        <li>Bar en pierre équipé, cuisine professionnelle pour votre traiteur, grand écran de projection</li>
+        <li>Aucun prestataire imposé, aucun droit de bouchon, aucune limite horaire</li>
+        <li>Paiement par virement, chèque ou carte bancaire</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMINAIRES ============ -->
+<section id="seminaires">
+  <div class="wrap">
+    <p class="kicker">Séminaires &amp; privatisation</p>
+    <h2>Travailler au vert, à huis clos</h2>
+    <p class="lead">Le domaine se privatise entièrement pour vos comités de direction, séminaires résidentiels et retraites d'équipe : 270 m² d'espaces de travail et de réception modulables, vos collaborateurs logés sur place, et le calme absolu d'un parc clos au cœur du Parc naturel régional du Perche.</p>
+    <div class="facts">
+      <div class="fact"><b>150 m²</b><span>grande salle de réception et de travail, avec bar</span></div>
+      <div class="fact"><b>120 m²</b><span>salon lounge parqueté, au-dessus de la salle</span></div>
+      <div class="fact"><b>80</b><span>participants en configuration banquet</span></div>
+      <div class="fact"><b>28</b><span>couchages sur place — zéro trajet le soir</span></div>
+    </div>
+    <div class="mini-gallery" style="grid-template-columns:repeat(4,1fr)">
+      <img src="assets/salle.jpg" alt="La grande salle de réception vide, prête à être aménagée" loading="lazy" />
+      <img src="assets/lounge.jpg" alt="Le salon lounge sous charpente, espace de détente et de travail informel" loading="lazy" />
+      <img src="assets/bar.jpg" alt="Le bar en pierre de la salle de réception, tabourets hauts" loading="lazy" />
+      <img src="assets/table.jpg" alt="Une table dressée dans une alcôve en pierre de la salle" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section id="galerie" class="band">
+  <div class="wrap">
+    <p class="kicker">Galerie</p>
+    <h2>Le domaine en images</h2>
+    <p class="lead">Toutes les photos de cette page sont les vraies photos de l'Hôtel des Arts, publiées sur son site officiel.</p>
+    <div class="filters" id="galFilters">
+      <button class="tab" data-filter="all" aria-selected="true">Tout</button>
+      <button class="tab" data-filter="gites" aria-selected="false">Gîtes</button>
+      <button class="tab" data-filter="bien-etre" aria-selected="false">Bien-être</button>
+      <button class="tab" data-filter="reception" aria-selected="false">Réception</button>
+      <button class="tab" data-filter="exterieurs" aria-selected="false">Extérieurs</button>
+    </div>
+    <div class="gal" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section id="avis">
+  <div class="wrap">
+    <p class="kicker">Avis voyageurs</p>
+    <h2>Les notes publiques, telles quelles</h2>
+    <p class="lead">Plutôt que de choisir de belles phrases, voici les compteurs publics vérifiables de l'établissement — libre à vous de lire les avis complets sur chaque plateforme.</p>
+    <div class="scores">
+      <div class="score">
+        <p class="big">9,5/10</p>
+        <p><strong>Gîte Musique — Booking.com</strong><br />Note des voyageurs calculée sur 18 avis publiés.</p>
+        <p class="src">Source : fiche Booking.com du gîte Musique, relevée en décembre 2026.</p>
+      </div>
+      <div class="score">
+        <p class="big">16 avis</p>
+        <p><strong>Fiche Google de l'établissement</strong><br />L'Hôtel des Arts, 7 rue des Tanneries, y est référencé avec son numéro public.</p>
+        <p class="src">Source : fiche Google « Hotel Des Arts », Rémalard en Perche.</p>
+      </div>
+      <div class="score">
+        <p class="big">4,5/5</p>
+        <p><strong>Emplacement, selon Google</strong><br />Score de proximité des choses à faire autour de l'établissement : 4,5 — restaurants : 3,8.</p>
+        <p class="src">Source : scores d'emplacement calculés par Google Maps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALENTOURS ============ -->
+<section id="alentours" class="band">
+  <div class="wrap">
+    <p class="kicker">Aux alentours</p>
+    <h2>Le Perche à pied, à vélo, au fil de l'eau</h2>
+    <div class="around">
+      <div><b>La voie verte</b><span>À 2 minutes du domaine : l'ancienne voie ferrée devenue piste cyclable et de randonnée à travers le Perche.</span></div>
+      <div><b>L'Huisne</b><span>La rivière passe à 100 mètres — pêche et promenades au bord de l'eau dès la porte du jardin.</span></div>
+      <div><b>Église Saint-Germain</b><span>À 700 mètres, au cœur du village de Rémalard et de ses commerces, accessibles à pied.</span></div>
+      <div><b>Golf de Bellême</b><span>À 19 km : un parcours 18 trous dans le bocage percheron. Le Perche Golf est à 23 km.</span></div>
+      <div><b>Manoir de la Moussetière</b><span>À 5,3 km : manoir percheron typique, à découvrir lors d'une balade dans la campagne environnante.</span></div>
+      <div><b>Paris</b><span>À 1h30 de route : le domaine est la parenthèse verte des week-ends parisiens, sans la foule.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVATION ============ -->
+<section id="reservation">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Réservation</p>
+      <h2>Demander une disponibilité</h2>
+      <p class="lead">Composez votre demande : elle se transforme en message prêt à envoyer, par SMS ou par e-mail, directement à l'Hôtel des Arts. Réponse personnelle, sans intermédiaire ni commission de plateforme.</p>
+      <p class="lead">
+        <strong>Hôtel des Arts</strong><br />
+        7 rue des Tanneries — 61110 Rémalard-en-Perche<br />
+        (adresse postale des fiches touristiques : 4 place des Ponts)<br />
+        ☎ <a href="tel:+33676789602">06 76 78 96 02</a><br />
+        ✉ <a href="mailto:hoteldesarts61@gmail.com">hoteldesarts61@gmail.com</a><br />
+        Site actuel : <a href="https://www.hoteldesarts61.fr" target="_blank" rel="noopener">hoteldesarts61.fr</a> ·
+        <a href="https://www.instagram.com/hoteldesarts61/" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://www.facebook.com/profile.php?id=61551768226476" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <details>
+        <summary>Quels sont les horaires d'arrivée et de départ ?</summary>
+        <p>Arrivée à partir de 16h, départ jusqu'à 11h — horaires publiés sur les fiches de réservation des gîtes. L'établissement annonce une expérience personnalisée et sans contrainte horaire pour les événements privatisés.</p>
+      </details>
+      <details>
+        <summary>Le spa est-il payant ?</summary>
+        <p>Non : l'espace bien-être (jacuzzi, sauna, hammam, salle de sport, billard) est à disposition gratuitement pendant le séjour, en accès illimité de 10h à 21h selon la fiche Tourisme61.</p>
+      </details>
+      <details>
+        <summary>Peut-on privatiser tout le domaine ?</summary>
+        <p>Oui : les 7 gîtes (28 couchages), la salle de 150 m², le lounge et l'espace bien-être se privatisent pour mariages, séminaires et fêtes de famille. Pour un mariage, le tarif public va de 4 000 € (salle seule) à 7 000 € avec tous les couchages.</p>
+      </details>
+      <details>
+        <summary>Les animaux sont-ils acceptés ?</summary>
+        <p>Certaines fiches de réservation indiquent les animaux acceptés (avec un éventuel supplément) et d'autres non : le plus sûr est de le préciser dans votre demande ci-contre, la réponse vous le confirmera.</p>
+      </details>
+    </div>
+    <form class="form-card" id="resaForm">
+      <div class="form-grid">
+        <label><span>Type de séjour</span>
+          <select id="fType">
+            <option>Séjour dans un gîte</option>
+            <option>Mariage</option>
+            <option>Séminaire / événement professionnel</option>
+            <option>Fête de famille / privatisation</option>
+            <option>Autre demande</option>
+          </select>
+        </label>
+        <label><span>Gîte souhaité</span>
+          <select id="fGite">
+            <option>Peu importe / conseil bienvenu</option>
+            <option>Architecture</option><option>Bande Dessinée</option><option>Cinéma</option>
+            <option>Danse</option><option>Littérature</option><option>Musique</option>
+            <option>Photographie</option><option>Tout le domaine (7 gîtes)</option>
+          </select>
+        </label>
+        <label><span>Arrivée</span><input type="date" id="fIn" /></label>
+        <label><span>Départ</span><input type="date" id="fOut" /></label>
+        <label><span>Personnes</span>
+          <select id="fPers">
+            <option>2 personnes</option><option>3 personnes</option><option>4 personnes</option>
+            <option>5 personnes</option><option>6 personnes</option><option>7 à 15 personnes</option>
+            <option>16 à 28 personnes</option><option>Plus de 28 personnes</option>
+          </select>
+        </label>
+        <label><span>Votre nom</span><input type="text" id="fName" placeholder="Prénom Nom" autocomplete="name" /></label>
+      </div>
+      <label style="margin-top:14px"><span>Précisions (optionnel)</span>
+        <textarea id="fMsg" placeholder="Ex. : anniversaire de mariage, besoin du spa le samedi, arrivée tardive…"></textarea>
+      </label>
+      <div class="form-actions">
+        <a class="btn btn-green" id="btnSms" href="sms:+33676789602">Envoyer par SMS</a>
+        <a class="btn btn-ghost" id="btnMail" href="mailto:hoteldesarts61@gmail.com">Envoyer par e-mail</a>
+        <button type="button" class="btn btn-ghost" id="btnCopy">Copier le message</button>
+      </div>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ WEB RENOV ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="webrenov">
+      <p class="kicker" style="color:#e9d9ae">Propriétaire de l'Hôtel des Arts — cette page est pour vous</p>
+      <h2>Voici votre deuxième proposition de site</h2>
+      <p>Cette version 2 a été conçue pour donner envie de réserver en direct : vos vraies photos en grand, vos sept gîtes un par un, vos tarifs publics de mariage, votre spa mis en avant et une demande de disponibilité qui arrive directement sur votre téléphone — sans commission de plateforme. Si elle vous plaît, deux boutons suffisent pour la mettre en ligne sous votre nom de domaine.</p>
+      <div class="wr-grid">
+        <div class="wr-box">
+          <p class="price">299,90 €</p>
+          <h3 style="font-size:1.5rem;margin:0">Je commande mon site</h3>
+          <ul>
+            <li>Création complète du site (campagne standard)</li>
+            <li>Vos photos, vos textes, vos coordonnées</li>
+            <li>Formulaire de demande directe intégré</li>
+            <li>Paiement unique, en ligne, sécurisé</li>
+          </ul>
+          <a class="btn btn-gold" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+        </div>
+        <div class="wr-box">
+          <p class="price">59,90 €<span style="font-size:1.1rem">/mois</span></p>
+          <h3 style="font-size:1.5rem;margin:0">Je prends mon abonnement</h3>
+          <ul>
+            <li>Hébergement et nom de domaine gérés pour vous</li>
+            <li>Mises à jour de vos photos, tarifs et actualités</li>
+            <li>Suivi et petites modifications inclus</li>
+            <li>Sans engagement de durée</li>
+          </ul>
+          <a class="btn btn-light" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+        </div>
+      </div>
+      <p class="sign">Web Rénov par Clipia — des sites qui donnent envie d'appeler.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">Hôtel des Arts</strong> — 7 rue des Tanneries, 61110 Rémalard-en-Perche (les fiches touristiques indiquent aussi l'adresse postale 4 place des Ponts) · <a href="tel:+33676789602">06 76 78 96 02</a> · <a href="mailto:hoteldesarts61@gmail.com">hoteldesarts61@gmail.com</a></p>
+    <p>Sources des informations et photos de cette page : site officiel <a href="https://www.hoteldesarts61.fr" target="_blank" rel="noopener">hoteldesarts61.fr</a>, fiche Tourisme61 / Orne Tourisme (gîte Architecture), fiche Mariages.net de l'établissement (tarifs mariage), fiches Booking.com et Google des gîtes. Page de démonstration réalisée par Web Rénov par Clipia — aucun envoi, aucune réservation n'est traitée par cette page.</p>
+    <p>Signature : Web Rénov par Clipia.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-gold" href="tel:+33676789602">☎ Appeler l'Hôtel des Arts</a>
+  <a class="btn btn-green" href="#reservation">Disponibilités</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" alt="" />
+  <p id="lbCap"></p>
+  <button class="lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Données des gîtes (sources publiques) ---------- */
+  var GITES = [
+    { name:"Architecture", cap:"4 personnes", beds:"2 chambres · 3 lits", size:"1er étage",
+      img:"assets/chambre-jaune.jpg", alt:"Chambre du gîte Architecture : lit double à la parure jaune, mur en pierre apparente",
+      desc:"Au premier étage, un appartement lumineux aux murs de pierre : salon avec TV et coin repas, cuisine équipée, et une terrasse privée de 10 m² avec salon de jardin et chaises longues, vue sur la cour et le jardin.",
+      list:["Chambre avec lit double 160 × 200 cm","Chambre avec deux lits simples 90 × 190 cm","Salle d'eau et 2 WC indépendants","Terrasse privée de 10 m²"] },
+    { name:"Bande Dessinée", cap:"4 personnes", beds:"2 chambres", size:"Parquet",
+      img:"assets/salon-rouge.jpg", alt:"Salon d'un gîte aux murs rouges et à la mezzanine, canapé et table à manger",
+      desc:"Un appartement spacieux aux parquets chaleureux et à la décoration pop inspirée du 9e art : deux chambres, une cuisine entièrement équipée avec lave-vaisselle et four, et un vrai coin salon pour les soirées planches et jeux de société.",
+      list:["Cuisine équipée : lave-vaisselle, four","Salon avec TV écran plat","Salle de bain avec douche à l'italienne","Billard et fléchettes dans les espaces communs"] },
+    { name:"Cinéma", cap:"6 personnes", beds:"3 chambres", size:"Le plus grand des gîtes",
+      img:"assets/chambre-bleue.jpg", alt:"Chambre aux tons bleus profonds, lit double et plaid clair",
+      desc:"Le plus grand des sept gîtes : trois chambres et un salon généreux pour les tribus et les bandes d'amis, récemment rénové, avec balcon privé et vue sur le jardin. L'adresse des grandes tablées et des week-ends à six.",
+      list:["3 chambres, jusqu'à 6 personnes","Salon spacieux récemment rénové","Balcon privé, vue jardin","Cuisine entièrement équipée"] },
+    { name:"Danse", cap:"4 personnes", beds:"2 chambres", size:"Esprit atelier",
+      img:"assets/bain.jpg", alt:"Salle de bain avec baignoire îlot blanche et carrelage clair",
+      desc:"Deux chambres et de beaux volumes baignés de lumière, dans l'esprit des ateliers d'artistes qui ont fait la réputation du lieu. Sa salle de bain à la baignoire îlot invite à ralentir — avant de filer au jacuzzi.",
+      list:["2 chambres, 4 personnes","Baignoire îlot","Cuisine entièrement équipée","Accès spa illimité 10h–21h"] },
+    { name:"Littérature", cap:"4 personnes", beds:"2 chambres · 3 lits", size:"88 m²",
+      img:"assets/cuisine.jpg", alt:"Cuisine équipée d'un gîte, plan de travail clair et grande fenêtre",
+      desc:"88 m² pour lire, écrire et ne rien faire : deux chambres, une cuisine complète avec lave-vaisselle, four et machine à laver, et une salle de bain à la douche à l'italienne. Le jardin devient votre salle de lecture dès les beaux jours.",
+      list:["88 m², appartement entier","Machine à laver sur place","Douche à l'italienne","Terrasse et repas en extérieur"] },
+    { name:"Musique", cap:"4 personnes", beds:"2 chambres", size:"60 m² · note 9,5/10",
+      img:"assets/chambre-jaune.jpg", alt:"Chambre claire d'un gîte, lit double fait et linge fourni",
+      desc:"60 m² récemment rénovés, deux chambres et un salon confortable. C'est le gîte le mieux noté du domaine sur Booking.com : 9,5/10 sur 18 avis voyageurs — la valeur sûre des mélomanes et des autres.",
+      list:["60 m², récemment rénové","Note Booking.com : 9,5/10 (18 avis)","Animaux acceptés selon fiche de réservation","Caution de 300 € demandée sur la fiche Booking"] },
+    { name:"Photographie", cap:"2 personnes", beds:"1 chambre", size:"Le cocon des duos",
+      img:"assets/chambre-bleue.jpg", alt:"Chambre intime aux tons bleus, idéale pour un séjour à deux",
+      desc:"Le plus intime des sept : une chambre, un vrai cocon pour les escapades à deux, avec le spa à quelques pas pour les fins de journée. Le format parfait d'un week-end dans le Perche.",
+      list:["1 chambre, 2 personnes","Format duo, tout équipé","Spa et sauna à quelques pas","Idéal week-end à 1h30 de Paris"] }
+  ];
+  var GITE_PHOTOS = [
+    {src:"assets/chambre-jaune.jpg", alt:"Chambre à la parure jaune, mur en pierre — gîtes du domaine"},
+    {src:"assets/salon-rouge.jpg", alt:"Salon rouge sous charpente, mezzanine — gîtes du domaine"},
+    {src:"assets/cuisine.jpg", alt:"Cuisine équipée d'un gîte"},
+    {src:"assets/bain.jpg", alt:"Baignoire îlot dans une salle de bain de gîte"}
+  ];
+  var tabs = document.getElementById('giteTabs');
+  GITES.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.className='tab'; b.textContent=g.name; b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', i===0 ? 'true':'false');
+    b.addEventListener('click',function(){ selectGite(i); });
+    tabs.appendChild(b);
+  });
+  function selectGite(i){
+    var g=GITES[i];
+    Array.prototype.forEach.call(tabs.children,function(b,j){ b.setAttribute('aria-selected', j===i?'true':'false'); });
+    var img=document.getElementById('giteImg'); img.src=g.img; img.alt=g.alt;
+    document.getElementById('giteName').textContent='Gîte '+g.name;
+    document.getElementById('giteMeta').innerHTML =
+      '<span class="chip">'+g.cap+'</span><span class="chip">'+g.beds+'</span><span class="chip">'+g.size+'</span><span class="chip">Spa inclus</span>';
+    document.getElementById('giteDesc').textContent=g.desc;
+    document.getElementById('giteList').innerHTML = g.list.map(function(x){return '<li>'+x+'</li>';}).join('');
+  }
+  selectGite(0);
+  var gp=document.getElementById('gitePhotos');
+  GITE_PHOTOS.forEach(function(p){
+    var b=document.createElement('button'); b.type='button'; b.className='mini-btn';
+    b.setAttribute('aria-label','Agrandir : '+p.alt);
+    var im=document.createElement('img'); im.src=p.src; im.alt=p.alt; im.loading='lazy';
+    b.appendChild(im);
+    b.addEventListener('click',function(){ openLb(GITE_PHOTOS, GITE_PHOTOS.indexOf(p)); });
+    gp.appendChild(b);
+  });
+
+  /* ---------- Galerie ---------- */
+  var PHOTOS = [
+    {src:"assets/hero.jpg", cat:"exterieurs", cap:"La façade et ses tourelles"},
+    {src:"assets/terrasse.jpg", cat:"exterieurs", cap:"La terrasse, côté cour"},
+    {src:"assets/facade.jpg", cat:"exterieurs", cap:"Le domaine sous le ciel du Perche"},
+    {src:"assets/cour.jpg", cat:"exterieurs", cap:"La cour intérieure"},
+    {src:"assets/allee.jpg", cat:"exterieurs", cap:"L'allée du jardin au printemps"},
+    {src:"assets/chambre-jaune.jpg", cat:"gites", cap:"Chambre — parure jaune et pierre apparente"},
+    {src:"assets/salon-rouge.jpg", cat:"gites", cap:"Salon sous charpente et mezzanine"},
+    {src:"assets/cuisine.jpg", cat:"gites", cap:"Cuisine équipée d'un gîte"},
+    {src:"assets/bain.jpg", cat:"gites", cap:"Baignoire îlot"},
+    {src:"assets/chambre-bleue.jpg", cat:"gites", cap:"Chambre aux tons bleus"},
+    {src:"assets/balcon.jpg", cat:"gites", cap:"La terrasse-balcon des gîtes"},
+    {src:"assets/jacuzzi.jpg", cat:"bien-etre", cap:"Le jacuzzi de l'espace bien-être"},
+    {src:"assets/sauna.jpg", cat:"bien-etre", cap:"Le sauna en bois clair"},
+    {src:"assets/spa-espace.jpg", cat:"bien-etre", cap:"L'espace détente et son dallage ancien"},
+    {src:"assets/banquet.jpg", cat:"reception", cap:"La salle dressée en banquet de mariage"},
+    {src:"assets/salle.jpg", cat:"reception", cap:"La grande salle de 150 m²"},
+    {src:"assets/lounge.jpg", cat:"reception", cap:"Le salon lounge de 120 m²"},
+    {src:"assets/bar.jpg", cat:"reception", cap:"Le bar en pierre"},
+    {src:"assets/table.jpg", cat:"reception", cap:"Table dressée dans une alcôve"},
+    {src:"assets/mariage.jpg", cat:"reception", cap:"Cérémonie dans le jardin"}
+  ];
+  var grid=document.getElementById('galGrid');
+  var currentList=PHOTOS;
+  function renderGal(list){
+    currentList=list; grid.innerHTML='';
+    list.forEach(function(p,i){
+      var f=document.createElement('button'); f.type='button'; f.className='gal-item';
+      f.setAttribute('aria-label','Agrandir la photo : '+p.cap);
+      var im=document.createElement('img'); im.src=p.src; im.alt=p.cap; im.loading='lazy';
+      var c=document.createElement('span'); c.className='cap'; c.textContent=p.cap;
+      f.appendChild(im); f.appendChild(c);
+      f.addEventListener('click',function(){ openLb(list,i); });
+      grid.appendChild(f);
+    });
+  }
+  renderGal(PHOTOS);
+  document.getElementById('galFilters').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-selected','false');});
+    b.setAttribute('aria-selected','true');
+    var f=b.getAttribute('data-filter');
+    renderGal(f==='all' ? PHOTOS : PHOTOS.filter(function(p){return p.cat===f;}));
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'),
+      lbCap=document.getElementById('lbCap'), lbList=[], lbIdx=0;
+  function openLb(list,i){ lbList=list; lbIdx=i; showLb(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function showLb(){ var p=lbList[lbIdx]; lbImg.src=p.src; lbImg.alt=p.alt||p.cap; lbCap.textContent=p.cap||p.alt||''; }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  document.getElementById('lbPrev').addEventListener('click',function(){ lbIdx=(lbIdx-1+lbList.length)%lbList.length; showLb(); });
+  document.getElementById('lbNext').addEventListener('click',function(){ lbIdx=(lbIdx+1)%lbList.length; showLb(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') closeLb();
+    if(e.key==='ArrowLeft') document.getElementById('lbPrev').click();
+    if(e.key==='ArrowRight') document.getElementById('lbNext').click();
+  });
+
+  /* ---------- Barre d'appel mobile : apparaît après le hero ---------- */
+  var callbar=document.querySelector('.callbar');
+  function onScroll(){ callbar.classList.toggle('show', window.scrollY>480); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ---------- Formulaire de disponibilité ---------- */
+  var fIn=document.getElementById('fIn'), fOut=document.getElementById('fOut');
+  var today=new Date(); function iso(d){ return d.toISOString().slice(0,10); }
+  fIn.min=iso(today); fOut.min=iso(today);
+  function frDate(v){ if(!v) return 'à définir'; var d=new Date(v+'T12:00:00');
+    return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+  function buildMsg(){
+    var type=document.getElementById('fType').value,
+        gite=document.getElementById('fGite').value,
+        pers=document.getElementById('fPers').value,
+        name=document.getElementById('fName').value.trim(),
+        extra=document.getElementById('fMsg').value.trim();
+    var lines=[
+      'Bonjour l\u2019Hôtel des Arts,',
+      'Je souhaite une disponibilité pour : '+type+'.',
+      'Gîte souhaité : '+gite+'.',
+      'Arrivée : '+frDate(fIn.value)+' — Départ : '+frDate(fOut.value)+'.',
+      'Voyageurs : '+pers+'.'
+    ];
+    if(extra) lines.push('Précisions : '+extra);
+    if(name) lines.push('Merci ! '+name);
+    return lines.join('\n');
+  }
+  function refreshLinks(){
+    var msg=buildMsg();
+    document.getElementById('btnSms').href='sms:+33676789602?&body='+encodeURIComponent(msg);
+    document.getElementById('btnMail').href='mailto:hoteldesarts61@gmail.com?subject='+
+      encodeURIComponent('Demande de disponibilité — Hôtel des Arts')+'&body='+encodeURIComponent(msg);
+  }
+  document.getElementById('resaForm').addEventListener('input',refreshLinks);
+  document.getElementById('resaForm').addEventListener('submit',function(e){ e.preventDefault(); });
+  refreshLinks();
+  document.getElementById('btnCopy').addEventListener('click',function(){
+    var msg=buildMsg(), out=document.getElementById('formMsg');
+    function done(){ out.textContent='Message copié — collez-le dans votre SMS ou votre e-mail.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done,function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=msg; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }
+      catch(e){ out.textContent='Copie impossible ici : utilisez les boutons SMS ou e-mail.'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
