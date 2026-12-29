@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Château Chanterelles — Brinon-sur-Sauldre, Sologne · Version 2 Web Rénov</title>
+<meta name="description" content="Château Chanterelles à Brinon-sur-Sauldre (Cher) : aile sud privée d'un château du XVIIe siècle en Sologne, meublé de tourisme classé 5 étoiles, 7 chambres, 14 à 15 personnes, piscine chauffée et parc de 23 hectares." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f7f2; --bg2:#ecefe6; --card:#ffffff; --ink:#1c2b23; --ink2:#44544a;
+    --line:#d3dacb; --green:#1e4634; --green2:#2c5f47; --brick:#9a4a2f; --gold:#b98a2f;
+    --goldsoft:#f3e9d2; --shadow:0 10px 30px rgba(28,43,35,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101713; --bg2:#16211a; --card:#1a261f; --ink:#e9efe7; --ink2:#b3c2b4;
+      --line:#2e4237; --green:#7fb894; --green2:#9cccae; --brick:#d08a68; --gold:#d9b45f;
+      --goldsoft:#2a2416; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.12;margin:0}
+  img{max-width:100%;display:block}
+  a{color:var(--green2)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:2.25rem; }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+  .brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+  .brand small{display:block;font-family:"Karla",sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brick)}
+  .topnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .topnav a{color:var(--ink2);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 10px;border-radius:999px}
+  .topnav a:hover{background:var(--bg2);color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn-call{background:var(--green);color:#fff}
+  .btn-call:hover{background:var(--green2)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-brick{background:var(--brick);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-call{color:#0d1511} }
+  /* ---------- hero ---------- */
+  .hero{position:relative;color:#fff}
+  .hero img.hero-photo{width:100%;height:min(78vh,640px);object-fit:cover}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,14,.28) 0%,rgba(10,20,14,.06) 38%,rgba(10,20,14,.78) 100%)}
+  .hero-txt{position:absolute;inset:auto 0 0 0;padding:26px 0 30px}
+  .hero-kicker{display:inline-block;background:rgba(16,32,23,.72);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;text-shadow:0 2px 18px rgba(0,0,0,.45);margin:12px 0 6px}
+  .hero p.lede{font-size:clamp(1.02rem,2.4vw,1.3rem);max-width:760px;margin:0 0 16px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .hero .btn-call{background:#fff;color:#173325}
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:-6px 0 0;box-shadow:var(--shadow)}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);padding:16px 18px}
+  .stat b{font-family:"Cormorant Garamond",serif;font-size:1.9rem;display:block;line-height:1;color:var(--green)}
+  @media (prefers-color-scheme: dark){.stat b{color:var(--green2)}}
+  .stat span{font-size:.86rem;color:var(--ink2);font-weight:600}
+  /* ---------- sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{max-width:820px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700;margin-bottom:8px}
+  .sec-head p{color:var(--ink2);margin:0;font-size:1.05rem}
+  .badge-real{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--goldsoft);color:var(--gold);border:1px solid var(--gold);padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+  .grid2{display:grid;gap:22px}
+  @media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.5rem;margin-bottom:8px}
+  .card p{margin:0 0 10px;color:var(--ink2)}
+  .photo-card{padding:0;overflow:hidden}
+  .photo-card img{width:100%;height:300px;object-fit:cover}
+  .photo-card figcaption{padding:10px 16px;font-size:.85rem;color:var(--ink2)}
+  /* timeline */
+  .timeline{border-left:3px solid var(--line);margin:6px 0 0 8px;padding-left:24px;display:grid;gap:20px}
+  .tl-item{position:relative}
+  .tl-item::before{content:"";position:absolute;left:-32.5px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--brick);border:3px solid var(--bg)}
+  .tl-item b.year{font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--brick);display:block;line-height:1.1}
+  .tl-item p{margin:2px 0 0;color:var(--ink2)}
+  /* tabs visite */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.98rem}
+  .tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#0d1511}}
+  .room-list{display:grid;gap:12px}
+  @media(min-width:760px){.room-list{grid-template-columns:1fr 1fr}}
+  .room{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .room h4{margin:0 0 4px;font-size:1.05rem}
+  .room p{margin:0;color:var(--ink2);font-size:.95rem}
+  /* chambres explorer */
+  .bed-grid{display:grid;gap:10px}
+  @media(min-width:760px){.bed-grid{grid-template-columns:repeat(2,1fr)}}
+  .bed-btn{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink);width:100%}
+  .bed-btn b{display:block;font-size:1.02rem}
+  .bed-btn span{color:var(--ink2);font-size:.9rem}
+  .bed-btn[aria-pressed="true"]{border-color:var(--green);outline:2px solid var(--green)}
+  .bed-detail{margin-top:14px}
+  /* gallery */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filter{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .filter[aria-pressed="true"]{background:var(--brick);color:#fff;border-color:var(--brick)}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1020px){.gallery{grid-template-columns:repeat(4,1fr)}}
+  .g-item{border:none;padding:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;position:relative;text-align:left;font-family:inherit}
+  .g-item img{width:100%;height:190px;object-fit:cover}
+  .g-item span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(8,16,11,.82));color:#fff;font-size:.82rem;font-weight:600;padding:22px 10px 8px}
+  .g-item[hidden]{display:none}
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(6,12,8,.92);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(100%,1000px);max-height:76vh;border-radius:12px;object-fit:contain}
+  .lightbox p{color:#e8efe8;margin:12px 0;font-size:.95rem;text-align:center;max-width:700px}
+  .lb-row{display:flex;gap:10px}
+  .lb-btn{background:#fff;color:#14231a;border:none;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+  /* video */
+  .video-frame{position:relative;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#000}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  /* distances */
+  .dist{display:grid;gap:10px}
+  @media(min-width:760px){.dist{grid-template-columns:repeat(3,1fr)}}
+  .dist .d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .dist b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--green);display:block;line-height:1}
+  @media (prefers-color-scheme: dark){.dist b{color:var(--green2)}}
+  .dist span{color:var(--ink2);font-size:.92rem;font-weight:600}
+  /* avis */
+  .ratings{display:grid;gap:16px}
+  @media(min-width:760px){.ratings{grid-template-columns:1fr 1fr}}
+  .rating-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .rating-card .score{font-family:"Cormorant Garamond",serif;font-size:2.6rem;line-height:1;color:var(--green)}
+  @media (prefers-color-scheme: dark){.rating-card .score{color:var(--green2)}}
+  .stars{color:var(--gold);letter-spacing:.15em;font-size:1.1rem}
+  /* tarifs / estimateur */
+  .est{display:grid;gap:18px}
+  @media(min-width:860px){.est{grid-template-columns:1fr 1fr}}
+  label.fl{display:block;font-weight:700;margin:14px 0 6px}
+  input[type="date"],input[type="number"],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1rem}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:1.3rem;font-weight:800;cursor:pointer}
+  .stepper output{font-size:1.3rem;font-weight:800;min-width:2ch;text-align:center}
+  .est-result{background:var(--bg2);border:1px dashed var(--green);border-radius:14px;padding:18px}
+  .est-result .big{font-family:"Cormorant Garamond",serif;font-size:2.2rem;line-height:1.1;color:var(--green)}
+  @media (prefers-color-scheme: dark){.est-result .big{color:var(--green2)}}
+  .note{font-size:.88rem;color:var(--ink2)}
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:10px 0}
+  details p{color:var(--ink2);margin:0 0 14px}
+  /* equipements */
+  .equip{columns:2;column-gap:28px;padding-left:20px;margin:0}
+  @media(min-width:760px){.equip{columns:3}}
+  .equip li{margin-bottom:8px;color:var(--ink2);break-inside:avoid}
+  /* sources / ident */
+  .ident{background:var(--goldsoft);border:1px solid var(--gold);border-radius:var(--radius);padding:20px 22px}
+  .ident h3{margin-bottom:8px}
+  .ident p,.ident li{color:var(--ink2)}
+  .sources{font-size:.92rem}
+  .sources li{margin-bottom:6px;word-break:break-word}
+  /* web renov block */
+  .webrenov{background:var(--green);color:#eef4ee;border-radius:22px;padding:30px 24px;margin:52px 0 10px}
+  @media (prefers-color-scheme: dark){.webrenov{background:#1d2f25}}
+  .webrenov h2{color:#fff;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+  .webrenov p{color:#cfe0d2;max-width:760px}
+  .wr-grid{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:760px){.wr-grid{grid-template-columns:1fr 1fr}}
+  .wr-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:20px}
+  .wr-card .price{font-family:"Cormorant Garamond",serif;font-size:2.3rem;color:#fff;line-height:1}
+  .wr-card .btn{width:100%;margin-top:12px;background:#fff;color:#173325}
+  .wr-card .btn.alt{background:var(--gold);color:#231a05}
+  footer{padding:26px 0 90px;color:var(--ink2);font-size:.92rem}
+  /* sticky mobile call bar */
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:10px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .callbar .btn{flex:1}
+  @media(min-width:860px){.callbar{display:none}}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:120;background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;display:none;box-shadow:var(--shadow)}
+  .toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#haut">Château Chanterelles<small>Brinon-sur-Sauldre · Sologne</small></a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#chateau">Le château</a>
+      <a href="#visite">La visite</a>
+      <a href="#chambres">Les chambres</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#alentours">Alentours</a>
+      <a href="#avis">Avis</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+33664982995">☎ 06 64 98 29 95</a>
+  </div>
+</header>
+
+<main id="haut">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-photo" src="assets/hero.jpg" alt="Le Château Chanterelles, château en brique du XVIIe siècle à Brinon-sur-Sauldre, vu depuis sa piscine chauffée privée" />
+    <div class="hero-veil"></div>
+    <div class="hero-txt">
+      <div class="wrap">
+        <span class="hero-kicker">Meublé de tourisme classé 5 étoiles · Sologne</span>
+        <h1>La vie de château,<br />en famille ou entre amis</h1>
+        <p class="lede">L'aile sud privée d'un château du XVII<sup>e</sup> siècle à Brinon-sur-Sauldre : 7 chambres, 14 à 15 personnes, une piscine chauffée rien que pour vous — et, au bout du jardin, un parc de 23 hectares avec étang de pêche, forêt et la Sauldre.</p>
+        <div class="hero-cta">
+          <a class="btn btn-call" href="tel:+33664982995">Appeler le château</a>
+          <a class="btn btn-ghost" href="#contact">Demander une disponibilité</a>
+          <a class="btn btn-ghost" href="#video">▶ Voir la visite en drone</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" role="list" aria-label="Le château en chiffres">
+      <div class="stat" role="listitem"><b>XVII<sup>e</sup> s.</b><span>Château commencé en 1604, achevé sous le chancelier Séguier</span></div>
+      <div class="stat" role="listitem"><b>14 – 15 pers.</b><span>7 chambres · 5 salles de bain · salon TV convertible</span></div>
+      <div class="stat" role="listitem"><b>12 × 6 m</b><span>Piscine chauffée privée, couverture de sécurité rigide</span></div>
+      <div class="stat" role="listitem"><b>23 ha</b><span>Parc partagé : forêt, étang de pêche d'1 ha, bord de Sauldre</span></div>
+    </div>
+  </div>
+
+  <!-- LE CHATEAU -->
+  <section id="chateau">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Un château chargé d'histoire, une maison de famille vivante</h2>
+        <p>Château Chanterelles n'est pas un décor : c'est l'aile sud — privée, avec sa propre entrée, son jardin et sa piscine — d'un château de brique et de pierre posé à deux minutes à pied du centre de Brinon-sur-Sauldre, entre Orléans (50 km) et Sancerre (58 km).</p>
+      </div>
+      <div class="grid2">
+        <figure class="card photo-card">
+          <img src="assets/facade.jpg" alt="Façade en brique du Château Chanterelles et ses transats au bord de la piscine" loading="lazy" />
+          <figcaption>Photo réelle du château publiée sur sa fiche Oliver's Travels — la façade de brique vue du jardin, la piscine au fond à gauche.</figcaption>
+        </figure>
+        <div class="card">
+          <h3>Quatre siècles en quelques dates</h3>
+          <div class="timeline">
+            <div class="tl-item"><b class="year">1604</b><p>La construction du château commence, en brique et pierre avec remplissage de brique — la notice de la base Mérimée du ministère de la Culture date l'édifice de cette année-là.</p></div>
+            <div class="tl-item"><b class="year">Le Grand Siècle</b><p>Le château est achevé par Pierre Séguier, chancelier de France sous Louis XIII et Louis XIV, membre fondateur de l'Académie française, qui le possède près de trente ans avant de le transmettre à sa fille, la duchesse de Sully. Son portrait équestre par Charles Le Brun occupe un mur entier du musée du Louvre.</p></div>
+            <div class="tl-item"><b class="year">Fin XIX<sup>e</sup></b><p>Le château est restauré. Château et dépendances sont aujourd'hui inscrits à l'Inventaire des monuments historiques.</p></div>
+            <div class="tl-item"><b class="year">Aujourd'hui</b><p>Maison de famille restaurée de fond en comble par sa propriétaire actuelle — décoratrice d'intérieur, ancienne fondatrice d'une boutique de mariage de luxe et sage-femme — qui a réinventé les intérieurs : cuisine aux briques apparentes et piano Smeg, salon autour de la cheminée d'origine, couleurs et esprit artistique partout, dans le respect du caractère historique.</p></div>
+            <div class="tl-item"><b class="year">2025</b><p>Le Château Chanterelles rejoint les hébergements classés <strong>5 étoiles</strong> avec son nouveau meublé de tourisme, salué par l'Office de Tourisme Sauldre et Sologne.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA VISITE -->
+  <section id="visite">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>La visite, pièce par pièce</h2>
+        <p>L'aile sud est entièrement privée : aucune connexion intérieure avec le reste du château, sa propre entrée, son jardin et sa piscine. Le dernier étage n'est pas accessible aux hôtes. Choisissez un niveau :</p>
+      </div>
+      <figure class="card photo-card" style="margin-bottom:20px">
+        <img src="assets/salon.jpg" alt="Le grand salon du Château Chanterelles : canapés roses, bibliothèque verte et fresques d'arbres" loading="lazy" />
+        <figcaption>Photo réelle — le grand salon et sa bibliothèque, cœur de la maison.</figcaption>
+      </figure>
+      <div class="tabs" role="tablist" aria-label="Choisir un niveau de la visite">
+        <button class="tab" role="tab" aria-selected="true" data-tab="rdc">Rez-de-chaussée</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="etage">Premier étage</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ext">Extérieurs &amp; parc</button>
+      </div>
+      <div id="panel-rdc" class="room-list">
+        <div class="room"><h4>Le grand salon</h4><p>Assises généreuses, cheminée d'origine en état de marche, étagères de livres et table de designer pour 10 convives : le salon des longues conversations et des soirées au coin du feu.</p></div>
+        <div class="room"><h4>La cuisine</h4><p>Le cœur battant de la maison : grand piano Smeg à trois fours, plaques à induction, lave-vaisselle, micro-ondes, îlot avec deux tabourets et table familiale pour 12. Les portes-fenêtres ouvrent sur la terrasse de la piscine. Briques apparentes et collection d'affiches donnent le ton.</p></div>
+        <div class="room"><h4>Le salon TV &amp; le boudoir</h4><p>Un grand canapé-lit (convertible en lit 200 × 200 cm — la 15<sup>e</sup> place), juste à côté du boudoir et de sa chaise longue. Salle de douche attenante avec douche et WC, plus un WC séparé.</p></div>
+        <div class="room"><h4>La chambre du rez-de-chaussée</h4><p>Lit queen-size (160 cm) et salle de bain ouverte intégrée avec baignoire d'angle et lavabo — pratique pour les grands-parents ou les lève-tôt. Chambre et salle de bain au rez-de-chaussée, donc.</p></div>
+        <div class="room"><h4>La buanderie</h4><p>Lave-linge et sèche-linge : les maillots de la piscine et les tenues de balade repartent propres, même en milieu de séjour.</p></div>
+      </div>
+      <div id="panel-etage" class="room-list" hidden>
+        <div class="room"><h4>La chambre principale</h4><p>Lit super king-size (200 × 200 cm), TV, vue sur le parc et salle de bain attenante avec baignoire et lavabo. C'est la chambre « fresque de forêt », sous les poutres.</p></div>
+        <div class="room"><h4>Deux chambres king-size</h4><p>Deux chambres avec lit king-size (180 cm) chacune — dont l'une avec salle de douche attenante (douche et WC).</p></div>
+        <div class="room"><h4>La chambre double</h4><p>Lit double 140 cm, parfaite pour un couple ou un adolescent qui veut sa porte à lui.</p></div>
+        <div class="room"><h4>La chambre dortoir</h4><p>Deux lits simples de 90 cm : le repaire des cousins et des copains, souvenirs garantis.</p></div>
+        <div class="room"><h4>Les salles de bain de l'étage</h4><p>Une salle de bain avec baignoire encastrée, deux lavabos et WC, plus une salle de douche (douche et lavabo). Deux chambres de l'étage sont communicantes, les autres s'atteignent par les couloirs principaux.</p></div>
+      </div>
+      <div id="panel-ext" class="room-list" hidden>
+        <div class="room"><h4>La piscine chauffée</h4><p>12 × 6 m, profondeur maximale 2,50 m, couverture de sécurité rigide, transats tout autour. Elle est privée : réservée aux hôtes de l'aile sud.</p></div>
+        <div class="room"><h4>La terrasse &amp; le jardin privé</h4><p>Table de repas en plein air, coin salon extérieur, barbecue — et le Crémant de Loire bien frais pour l'apéritif. Pour les enfants : balançoires et petit toboggan.</p></div>
+        <div class="room"><h4>Le parc de 23 hectares</h4><p>Au bout du jardin, un petit portail ouvre sur le parc partagé du château : 23 hectares de forêt, un étang de pêche d'environ un hectare et les bords de la Sauldre (environ 900 m de rive). Les enfants restent sous la surveillance des adultes.</p></div>
+        <div class="room"><h4>Arriver, se garer</h4><p>Entrée privée de l'aile sud, parking sur place. Le village — boulangerie, épicerie, pharmacie, adresses pour manger, deux églises remarquables — est à deux minutes à pied. Des chats vivent sur le domaine ; les camping-cars ne sont pas admis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LES CHAMBRES -->
+  <section id="chambres">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sept chambres, sept caractères</h2>
+        <p>Chaque chambre a son univers — couleurs franches, papiers peints fleuris ou fresques, mobilier chiné. Touchez une chambre pour le détail des couchages (d'après la description publiée de la maison).</p>
+      </div>
+      <div class="grid2">
+        <figure class="card photo-card">
+          <img src="assets/chambre-master.jpg" alt="La chambre principale du Château Chanterelles : fresque de forêt verte, poutres anciennes et grand lit" loading="lazy" />
+          <figcaption>Photo réelle — la chambre principale et sa fresque de forêt.</figcaption>
+        </figure>
+        <div>
+          <div class="bed-grid" id="bedGrid">
+            <button class="bed-btn" aria-pressed="true" data-bed="master"><b>Chambre principale</b><span>1<sup>er</sup> étage · super king 200 × 200</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="king1"><b>Chambre king-size n° 1</b><span>1<sup>er</sup> étage · king 180 · douche attenante</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="king2"><b>Chambres king-size n° 2 et 3</b><span>1<sup>er</sup> étage · king 180</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="double"><b>Chambre double</b><span>1<sup>er</sup> étage · lit 140</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="dortoir"><b>Chambre dortoir</b><span>1<sup>er</sup> étage · 2 lits simples 90</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="rdc"><b>Chambre du rez-de-chaussée</b><span>RDC · queen 160 · bain ouvert intégré</span></button>
+            <button class="bed-btn" aria-pressed="false" data-bed="tv"><b>Le canapé-lit du salon TV</b><span>RDC · 200 × 200 · la 15<sup>e</sup> place</span></button>
+          </div>
+          <div class="card bed-detail" id="bedDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PISCINE & PARC + EQUIPEMENTS -->
+  <section id="piscine">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Les journées au bord de l'eau, les soirées au coin du feu</h2>
+        <p>Le programme s'écrit tout seul : petit-déjeuner sur la terrasse, baignades, partie de pêche à l'étang, balade en forêt, dîner dehors, feu dans la cheminée. Tout l'équipement est là pour ne penser à rien d'autre.</p>
+      </div>
+      <div class="grid2">
+        <figure class="card photo-card">
+          <img src="assets/piscine-parc.jpg" alt="La piscine chauffée du Château Chanterelles vue du jardin, avec la maison annexe et la forêt en arrière-plan" loading="lazy" />
+          <figcaption>Photo réelle — la piscine vue depuis le jardin, la forêt de Sologne en arrière-plan.</figcaption>
+        </figure>
+        <div class="card">
+          <h3>Équipements &amp; services de la maison</h3>
+          <ul class="equip">
+            <li>Piscine privée chauffée 12 × 6 m</li>
+            <li>Wi-Fi / internet (fibre et Netflix selon l'annonce Airbnb)</li>
+            <li>Cheminée en état de marche</li>
+            <li>Cuisine tout équipée, piano Smeg 3 fours</li>
+            <li>Lave-vaisselle, micro-ondes, machine à café</li>
+            <li>Lave-linge et sèche-linge</li>
+            <li>TV (salon TV et chambre principale)</li>
+            <li>Barbecue, terrasse et repas en plein air</li>
+            <li>Jardin privé, entrée privée, parking</li>
+            <li>Lit bébé, chaise haute, balançoires, toboggan</li>
+            <li>Animaux acceptés sur demande</li>
+            <li>Chambre et salle de bain au rez-de-chaussée</li>
+            <li>Pêche à l'étang, randonnée, vélo, équitation à proximité</li>
+            <li>Village, restaurants et commerces à pied</li>
+          </ul>
+          <p style="margin-top:14px">Extras organisables sur demande via la conciergerie de la plateforme de réservation : chef privé ou traiteur, ménage supplémentaire, panier d'accueil et frigo garni, excursions et transferts aéroport (prix sur demande, selon disponibilité).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Galerie photo <span class="badge-real">Photos réelles du château</span></h2>
+        <p>Toutes les photos ci-dessous sont celles du Château Chanterelles, publiées sur sa fiche Oliver's Travels (galerie complète : 48 photos). Filtrez par univers, touchez une photo pour l'agrandir.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer la galerie">
+        <button class="filter" aria-pressed="true" data-filter="all">Tout</button>
+        <button class="filter" aria-pressed="false" data-filter="ext">Extérieurs</button>
+        <button class="filter" aria-pressed="false" data-filter="piscine">Piscine &amp; parc</button>
+        <button class="filter" aria-pressed="false" data-filter="salons">Salons</button>
+        <button class="filter" aria-pressed="false" data-filter="cuisine">Cuisine &amp; repas</button>
+        <button class="filter" aria-pressed="false" data-filter="chambres">Chambres &amp; bains</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="g-item" data-cat="piscine" data-full="assets/hero.jpg" data-cap="La piscine chauffée privée et la façade de brique du château"><img src="assets/hero.jpg" alt="Piscine chauffée et façade du château" loading="lazy" /><span>Piscine &amp; façade</span></button>
+        <button class="g-item" data-cat="ext" data-full="assets/g-facade-longue.jpg" data-cap="La longue façade du château, côté parc"><img src="assets/g-facade-longue.jpg" alt="Longue façade du château côté parc" loading="lazy" /><span>La façade, côté parc</span></button>
+        <button class="g-item" data-cat="ext" data-full="assets/g-facade.jpg" data-cap="Détail de la façade de brique et ses volets blancs"><img src="assets/g-facade.jpg" alt="Façade de brique et volets blancs" loading="lazy" /><span>Brique &amp; volets blancs</span></button>
+        <button class="g-item" data-cat="piscine" data-full="assets/piscine-parc.jpg" data-cap="La piscine vue du jardin, forêt de Sologne en arrière-plan"><img src="assets/piscine-parc.jpg" alt="Piscine vue du jardin" loading="lazy" /><span>La piscine, côté jardin</span></button>
+        <button class="g-item" data-cat="ext" data-full="assets/g-terrasse.jpg" data-cap="La terrasse de repas le long de la façade, la piscine au fond"><img src="assets/g-terrasse.jpg" alt="Terrasse de repas le long de la façade" loading="lazy" /><span>Déjeuner sur la terrasse</span></button>
+        <button class="g-item" data-cat="ext" data-full="assets/g-table-jardin.jpg" data-cap="La table de jardin dressée devant la façade de brique"><img src="assets/g-table-jardin.jpg" alt="Table de jardin dressée devant la façade" loading="lazy" /><span>La table du jardin</span></button>
+        <button class="g-item" data-cat="salons" data-full="assets/g-salon-cheminee.jpg" data-cap="Le grand salon : canapés roses, cheminée de pierre et bibliothèque verte"><img src="assets/g-salon-cheminee.jpg" alt="Grand salon, cheminée et bibliothèque" loading="lazy" /><span>Le salon &amp; sa cheminée</span></button>
+        <button class="g-item" data-cat="salons" data-full="assets/g-salon-biblio.jpg" data-cap="Le grand salon vu dans sa longueur, bibliothèque et cheminée au fond"><img src="assets/g-salon-biblio.jpg" alt="Grand salon et bibliothèque" loading="lazy" /><span>Le salon en longueur</span></button>
+        <button class="g-item" data-cat="salons" data-full="assets/g-salon-tv.jpg" data-cap="Le salon TV : canapé turquoise, papier peint fleuri et plafond de bois"><img src="assets/g-salon-tv.jpg" alt="Salon TV au canapé turquoise" loading="lazy" /><span>Le salon TV</span></button>
+        <button class="g-item" data-cat="salons" data-full="assets/g-boudoir.jpg" data-cap="Le boudoir aux murs orangés et son canapé Chesterfield"><img src="assets/g-boudoir.jpg" alt="Boudoir orangé et canapé Chesterfield" loading="lazy" /><span>Le boudoir</span></button>
+        <button class="g-item" data-cat="cuisine" data-full="assets/g-cuisine.jpg" data-cap="La cuisine et son piano de cuisson, carreaux verts et niches voûtées"><img src="assets/g-cuisine.jpg" alt="Cuisine et piano de cuisson" loading="lazy" /><span>La cuisine &amp; son piano</span></button>
+        <button class="g-item" data-cat="cuisine" data-full="assets/g-cuisine-large.jpg" data-cap="La cuisine ouverte : îlot, coin repas et mur de briques apparentes"><img src="assets/g-cuisine-large.jpg" alt="Cuisine ouverte, îlot et coin repas" loading="lazy" /><span>La cuisine ouverte</span></button>
+        <button class="g-item" data-cat="cuisine" data-full="assets/g-repas.jpg" data-cap="Le coin repas contre le mur de briques couvert de cadres"><img src="assets/g-repas.jpg" alt="Coin repas et mur de cadres" loading="lazy" /><span>Le coin repas</span></button>
+        <button class="g-item" data-cat="chambres" data-full="assets/chambre-master.jpg" data-cap="La chambre principale : fresque de forêt, poutres et lit super king-size"><img src="assets/chambre-master.jpg" alt="Chambre principale à la fresque de forêt" loading="lazy" /><span>La chambre principale</span></button>
+        <button class="g-item" data-cat="chambres" data-full="assets/g-chambre-bleue.jpg" data-cap="Chambre bleue au papier peint fleuri et lit habillé de vert"><img src="assets/g-chambre-bleue.jpg" alt="Chambre bleue au papier fleuri" loading="lazy" /><span>La chambre bleue</span></button>
+        <button class="g-item" data-cat="chambres" data-full="assets/g-chambre-saumon.jpg" data-cap="La chambre du rez-de-chaussée, tons saumon, et son bain ouvert derrière le paravent"><img src="assets/g-chambre-saumon.jpg" alt="Chambre du rez-de-chaussée tons saumon" loading="lazy" /><span>La chambre du rez-de-chaussée</span></button>
+        <button class="g-item" data-cat="chambres" data-full="assets/g-bain-rdc.jpg" data-cap="La salle de bain ouverte du rez-de-chaussée : baignoire ronde et carrelage en damier"><img src="assets/g-bain-rdc.jpg" alt="Salle de bain ouverte, baignoire ronde" loading="lazy" /><span>Le bain du rez-de-chaussée</span></button>
+        <button class="g-item" data-cat="chambres" data-full="assets/g-bain-encastree.jpg" data-cap="La baignoire encastrée de la salle de bain du premier étage"><img src="assets/g-bain-encastree.jpg" alt="Baignoire encastrée au premier étage" loading="lazy" /><span>La baignoire encastrée</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Le château vu du ciel</h2>
+        <p>La vidéo drone publiée avec la fiche du château sur Oliver's Travels : la toiture, le parc et la piscine comme les oiseaux de Sologne les voient.</p>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/nY66vGH74Xg" title="Visite en drone du Château Chanterelles (vidéo Oliver's Travels)" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="note" style="margin-top:10px">Si la vidéo ne se charge pas ici, elle se regarde aussi sur YouTube : <a href="https://www.youtube.com/watch?v=nY66vGH74Xg" target="_blank" rel="noopener">youtube.com/watch?v=nY66vGH74Xg</a></p>
+    </div>
+  </section>
+
+  <!-- ALENTOURS -->
+  <section id="alentours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>La Sologne et les châteaux de la Loire, à portée de journée</h2>
+        <p>Brinon-sur-Sauldre est un vrai village vivant — pas un décor isolé. Et la région se prête aux excursions : cités de caractère, forêts, étangs, vignoble de Sancerre et les grands châteaux de la Loire à 1–2 heures de route.</p>
+      </div>
+      <div class="dist">
+        <div class="d"><b>2 min à pied</b><span>Le village : boulangerie, épicerie, pharmacie, adresses pour manger, deux églises</span></div>
+        <div class="d"><b>8,5 km</b><span>Chaon, village solognot entre forêts et eaux</span></div>
+        <div class="d"><b>13 km</b><span>Souvigny-en-Sologne</span></div>
+        <div class="d"><b>15 km</b><span>Argent-sur-Sauldre (et supermarché à 17 km)</span></div>
+        <div class="d"><b>18 km</b><span>Aubigny-sur-Nère, « cité des Stuarts », maisons à pans de bois</span></div>
+        <div class="d"><b>19 km</b><span>Gare de Lamotte-Beuvron (Salbris : 25 km)</span></div>
+        <div class="d"><b>32 km</b><span>Golf des Aisses</span></div>
+        <div class="d"><b>33 km</b><span>Château de La Ferté-Imbault</span></div>
+        <div class="d"><b>50 km</b><span>Orléans, la Loire et Jeanne d'Arc</span></div>
+        <div class="d"><b>58 km</b><span>Sancerre et son vignoble</span></div>
+        <div class="d"><b>1 – 2 h</b><span>Chambord, Cheverny, Chenonceau, Amboise en excursion journée</span></div>
+        <div class="d"><b>108 km</b><span>Le Clos Lucé, dernière demeure de Léonard de Vinci</span></div>
+      </div>
+      <p class="note" style="margin-top:12px">Distances publiées sur la fiche du château (Oliver's Travels), consultée le 21 décembre 2026. Aéroports : Tours Val de Loire 173 km, Paris Orly 182 km.</p>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section id="avis">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ce que disent les voyageurs — les notes publiques, rien d'autre</h2>
+        <p>Pas de témoignages recopiés ni inventés : voici les deux compteurs d'avis vérifiables du château, avec leurs liens pour aller les lire vous-même.</p>
+      </div>
+      <div class="ratings">
+        <div class="rating-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <div class="score">5,0 / 5</div>
+          <p><strong>Airbnb — 7 avis.</strong> L'annonce « Château XVII<sup>e</sup> d'exception » à Brinon-sur-Sauldre affiche la note maximale : 5,0 sur 5, pour un château rénové « au cœur de la Sologne », jusqu'à 15 personnes, parc de 23 hectares avec étang et rivière.</p>
+          <p><a href="https://www.airbnb.com/brinon-sur-sauldre-france/stays" target="_blank" rel="noopener">Voir les hébergements de Brinon-sur-Sauldre sur Airbnb</a></p>
+        </div>
+        <div class="rating-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <div class="score">29 avis</div>
+          <p><strong>Oliver's Travels — collection Heritage.</strong> La fiche du château y compte 29 avis de voyageurs et le label « Heritage Collection » de l'agence, qui présente la maison dans son catalogue de châteaux et demeures d'exception.</p>
+          <p><a href="https://www.oliverstravels.com/france/loire-valley/Chateau-Chanterelles1/" target="_blank" rel="noopener">Lire la fiche et les avis sur Oliver's Travels</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tarifs : le repère public, et le prix exact à l'appel</h2>
+        <p>Le château n'a pas de grille tarifaire directe publique : il se loue via les plateformes. Le repère affiché ci-dessous est celui des plateformes partenaires, vérifié le 21 décembre 2026. Le tarif exact de vos dates se confirme en direct, au téléphone ou par SMS.</p>
+      </div>
+      <div class="est">
+        <div class="card">
+          <h3>Le repère plateforme</h3>
+          <p class="est-result" style="margin-top:12px"><span class="big">5 062 £ / 7 nuits</span><br />Semaine de 7 nuits pour le château entier (14 voyageurs — 15 max avec le canapé-lit du salon TV), prix affiché en livres sterling sur les plateformes partenaires du château (fiche reprise par Zopodo, alimentée par Oliver's Travels). Les prix varient selon la saison et les dates.</p>
+          <p style="margin-top:14px">À titre de repère, cela représente environ <strong>723 £ par nuit</strong> au prorata de la semaine. La taxe de séjour locale s'applique en sus et se règle séparément, comme l'indique la fiche du château.</p>
+          <p>Animaux sur demande, camping-cars non admis — pensez à le signaler lors de votre demande.</p>
+        </div>
+        <div class="card">
+          <h3>Estimez votre séjour</h3>
+          <label class="fl" for="nightsOut">Nombre de nuits</label>
+          <div class="stepper">
+            <button type="button" id="nMinus" aria-label="Une nuit de moins">−</button>
+            <output id="nightsOut">7</output>
+            <button type="button" id="nPlus" aria-label="Une nuit de plus">+</button>
+          </div>
+          <label class="fl" for="guestsSel">Voyageurs</label>
+          <select id="guestsSel">
+            <option value="8">Jusqu'à 8 personnes</option>
+            <option value="12">9 à 12 personnes</option>
+            <option value="14" selected>13 à 14 personnes (maison entière)</option>
+            <option value="15">15 personnes (avec le canapé-lit du salon TV)</option>
+          </select>
+          <div class="est-result" style="margin-top:18px" aria-live="polite">
+            <span class="big" id="estPrice">≈ 5 062 £</span>
+            <p style="margin:6px 0 0" id="estDetail">Estimation indicative au prorata du repère semaine plateforme (7 nuits), pour 13 à 14 personnes. Le prix réel dépend des dates et de la saison : il se confirme en direct auprès du château.</p>
+          </div>
+          <a class="btn btn-call" style="margin-top:16px;width:100%" href="#contact">Demander le prix exact de mes dates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions fréquentes</h2></div>
+      <details><summary>Que loue-t-on exactement : tout le château ?</summary><p>Vous louez l'aile sud du château, en toute privacité : entrée indépendante, jardin privé, piscine privée, et aucune connexion intérieure avec le reste du bâtiment où vivent d'autres résidents. En prime, un portail au fond du jardin donne accès au parc partagé de 23 hectares (forêt, étang de pêche, bord de Sauldre).</p></details>
+      <details><summary>Combien de personnes peuvent dormir sur place ?</summary><p>14 personnes dans les 7 chambres (lits de 90 à 200 cm), et jusqu'à 15 avec le grand canapé-lit du salon TV (200 × 200 cm). Cinq salles de bain et salles de douche réparties sur les deux niveaux, dont une chambre et une salle de bain au rez-de-chaussée.</p></details>
+      <details><summary>La piscine est-elle chauffée et sécurisée ?</summary><p>Oui : piscine privée chauffée de 12 × 6 m (profondeur maximale 2,50 m), équipée d'une couverture de sécurité rigide, avec transats autour.</p></details>
+      <details><summary>Peut-on venir avec un animal ?</summary><p>Les animaux sont acceptés sur demande — signalez-le lors de votre appel. Des chats vivent sur le domaine. Les camping-cars, eux, ne sont pas admis sur place.</p></details>
+      <details><summary>Comment se passent les repas pour un grand groupe ?</summary><p>La cuisine est faite pour ça : piano Smeg à trois fours, table familiale pour 12 dans la cuisine, table de designer pour 10 dans le salon, et grande table dehors. Et si vous voulez lever le pied, un chef privé ou un traiteur peut être organisé sur demande via la conciergerie (prix sur demande).</p></details>
+      <details><summary>Le château convient-il aux enfants ?</summary><p>Oui : lit bébé, chaise haute, balançoires et petit toboggan, grands espaces. Le parc et l'étang se découvrent sous la surveillance des adultes, comme le précise la fiche du château.</p></details>
+      <details><summary>Comment réserver, et à quel prix ?</summary><p>Le château se loue via ses plateformes partenaires (Oliver's Travels, Airbnb) — repère public : 5 062 £ la semaine de 7 nuits affichée sur les plateformes, variable selon les dates. Pour un prix exact et des disponibilités à vos dates, le plus simple est d'appeler ou d'envoyer un SMS au <a href="tel:+33664982995">06 64 98 29 95</a>.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Demander une disponibilité</h2>
+        <p>Composez votre demande : elle se transforme en SMS prêt à envoyer au château. Vous pouvez aussi simplement appeler.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Vos dates</h3>
+          <label class="fl" for="dArr">Arrivée</label>
+          <input type="date" id="dArr" />
+          <label class="fl" for="dDep">Départ</label>
+          <input type="date" id="dDep" />
+          <label class="fl" for="dGuests">Voyageurs</label>
+          <select id="dGuests">
+            <option value="4">4 personnes</option><option value="8">8 personnes</option>
+            <option value="10">10 personnes</option><option value="12">12 personnes</option>
+            <option value="14" selected>14 personnes</option><option value="15">15 personnes</option>
+          </select>
+          <label class="fl" for="dMsg">Votre message (optionnel)</label>
+          <textarea id="dMsg" rows="3" placeholder="Ex. : réunion de famille, nous aimerions visiter avant de réserver…"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn btn-brick" id="smsBtn" href="sms:+33664982995">Envoyer par SMS</a>
+            <button class="btn btn-ghost" type="button" id="copyBtn">Copier le message</button>
+          </div>
+          <p class="note" style="margin-top:12px">Le SMS s'ouvre dans votre application Messages, déjà rempli : il ne part que lorsque vous touchez « Envoyer ».</p>
+        </div>
+        <div class="card">
+          <h3>Le château, en direct</h3>
+          <p style="font-size:1.15rem"><strong>Téléphone / SMS :</strong> <a href="tel:+33664982995">06 64 98 29 95</a></p>
+          <p><strong>Adresse :</strong> Château Chanterelles, 18410 Brinon-sur-Sauldre (Cher), Centre-Val de Loire — à 2 minutes à pied du centre du village, sur la route départementale 77.</p>
+          <p><strong>Accès :</strong> gare de Lamotte-Beuvron à 19 km, Salbris à 25 km ; Orléans à 50 km, Sancerre à 58 km ; aéroports de Tours (173 km) et Paris Orly (182 km).</p>
+          <p><strong>Réservation en ligne :</strong> la maison est aussi proposée sur <a href="https://www.oliverstravels.com/france/loire-valley/Chateau-Chanterelles1/" target="_blank" rel="noopener">Oliver's Travels</a> et sur Airbnb (annonce « Château XVII<sup>e</sup> d'exception »).</p>
+          <div class="est-result">
+            <p style="margin:0"><strong>Bon à savoir :</strong> meublé de tourisme classé <strong>5 étoiles</strong> (Office de Tourisme Sauldre et Sologne, 2025). La taxe de séjour locale s'applique en sus et se règle séparément.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIFICATION & SOURCES -->
+  <section id="sources">
+    <div class="wrap">
+      <div class="ident">
+        <h3>Identification du prospect — à vérifier par Fab avant l'envoi</h3>
+        <p>L'entreprise identifiée est le <strong>Château Chanterelles de Brinon-sur-Sauldre (18410, Cher)</strong> : aile sud d'un château du XVII<sup>e</sup> siècle en Sologne, louée en meublé de tourisme (classé 5 étoiles en 2025), 7 chambres, 14 à 15 personnes, piscine chauffée et parc de 23 hectares. C'est le seul établissement portant exactement ce nom, avec des pages publiques concordantes (Oliver's Travels, Airbnb, base Mérimée, Office de Tourisme Sauldre et Sologne).</p>
+        <ul>
+          <li><strong>Téléphone :</strong> le 06 64 98 29 95 est celui de la fiche prospect Web Rénov ; il n'apparaît pas sur les pages publiques du château (ses réservations publiques passent par les plateformes). Il est donc affiché ici en numéro principal, comme demandé — à confirmer par Fab.</li>
+          <li><strong>À ne pas confondre :</strong> le « Manoir des Chanterelles » de Meauzac (Tarn-et-Garonne) est un autre établissement (manoir, chambres d'hôtes et réceptions jusqu'à 200 personnes) ; ce n'est pas celui de cette page.</li>
+          <li><strong>Tarifs :</strong> aucun tarif direct public ; seul le repère plateforme (5 062 £ / 7 nuits, en livres sterling) est affiché, daté et sourcé comme tel.</li>
+          <li><strong>Avis :</strong> seuls les compteurs publics sont cités (Airbnb 5,0/5 — 7 avis ; Oliver's Travels — 29 avis). Aucun témoignage n'est reproduit ni inventé.</li>
+          <li><strong>Photos :</strong> 100 % réelles, issues de la galerie publique du château sur Oliver's Travels ; aucune photo d'ambiance générique n'a été nécessaire.</li>
+        </ul>
+        <p style="margin-bottom:6px"><strong>Sources publiques consultées le 21 décembre 2026 :</strong></p>
+        <ul class="sources">
+          <li>Oliver's Travels — fiche du château (description, plans des pièces, équipements, distances, vidéo drone, 29 avis) : <a href="https://www.oliverstravels.com/france/loire-valley/Chateau-Chanterelles1/" target="_blank" rel="noopener">oliverstravels.com/france/loire-valley/Chateau-Chanterelles1</a></li>
+          <li>Airbnb — hébergements de Brinon-sur-Sauldre, annonce « Château XVII<sup>e</sup> d'exception » (5,0/5, 7 avis) : <a href="https://www.airbnb.com/brinon-sur-sauldre-france/stays" target="_blank" rel="noopener">airbnb.com/brinon-sur-sauldre-france/stays</a></li>
+          <li>Ministère de la Culture, base Mérimée (POP) — notice du château de Brinon-sur-Sauldre, édifié en 1604 : <a href="https://pop.culture.gouv.fr/notice/merimee/IA00010615" target="_blank" rel="noopener">pop.culture.gouv.fr/notice/merimee/IA00010615</a></li>
+          <li>Office de Tourisme Sauldre et Sologne (LinkedIn) — classement 5 étoiles du meublé de tourisme : <a href="https://www.linkedin.com/company/office-tourisme-sauldre-et-sologne" target="_blank" rel="noopener">linkedin.com/company/office-tourisme-sauldre-et-sologne</a></li>
+          <li>Zopodo — reprise de la fiche du château et du prix affiché (5 062 £ / 7 nuits) : <a href="https://www.zopodo.com/find/?page=3" target="_blank" rel="noopener">zopodo.com/find</a></li>
+        </ul>
+      </div>
+
+      <!-- WEB RENOV -->
+      <div class="webrenov" id="webrenov">
+        <h2>Ce site vous plaît ? C'est la version 2 de votre proposition Web Rénov.</h2>
+        <p>Première maquette ouverte, deuxième proposition : ce site complet — vraies photos, visite pièce par pièce, galerie, vidéo drone, avis vérifiés et demande de disponibilité par SMS — peut devenir le vôtre. Deux étapes séparées, sans engagement caché : la création du site, puis l'abonnement qui le fait vivre (hébergement, mises à jour, accompagnement).</p>
+        <div class="wr-grid">
+          <div class="wr-card">
+            <div class="price">299,90 €</div>
+            <p><strong>Je commande mon site</strong> — création du site (campagne standard), paiement unique et sécurisé par Stripe.</p>
+            <a class="btn" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site</a>
+          </div>
+          <div class="wr-card">
+            <div class="price">59,90 €<span style="font-size:1.1rem"> / mois</span></div>
+            <p><strong>Je prends mon abonnement</strong> — hébergement, entretien et mises à jour de votre site, mois après mois.</p>
+            <a class="btn alt" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Château Chanterelles</strong> — Brinon-sur-Sauldre (18410), Sologne · Tél. <a href="tel:+33664982995">06 64 98 29 95</a></p>
+    <p>Site de démonstration « version 2 » réalisé pour le Château Chanterelles — Web Rénov par Clipia. Contenus établis à partir des pages publiques du château citées ci-dessus, consultées le 21 décembre 2026.</p>
+    <p>Web Rénov par Clipia — Clipia Studio · 07 51 88 06 50 · TVA non applicable, art. 293 B du CGI.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-call" href="tel:+33664982995">☎ Appeler</a>
+  <a class="btn btn-brick" href="#contact">Disponibilités</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <img id="lbImg" alt="" />
+  <p id="lbCap"></p>
+  <div class="lb-row">
+    <button class="lb-btn" id="lbPrev" type="button">← Précédente</button>
+    <button class="lb-btn" id="lbClose" type="button">Fermer</button>
+    <button class="lb-btn" id="lbNext" type="button">Suivante →</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">Message copié — collez-le où vous voulez.</div>
+
+<script>
+(function(){
+  "use strict";
+  /* --- Visite : onglets --- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      ['rdc','etage','ext'].forEach(function(k){
+        document.getElementById('panel-'+k).hidden = (k !== tab.getAttribute('data-tab'));
+      });
+    });
+  });
+
+  /* --- Chambres : explorateur --- */
+  var beds = {
+    master:{t:"Chambre principale — 1er étage", d:"Lit super king-size 200 × 200 cm, TV, vue sur le parc et salle de bain attenante avec baignoire et lavabo. C'est la chambre à la fresque de forêt, sous les poutres anciennes : celle que tout le monde s'arrache."},
+    king1:{t:"Chambre king-size n° 1 — 1er étage", d:"Lit king-size 180 cm avec salle de douche attenante (douche et WC) : l'indépendance totale pour un couple."},
+    king2:{t:"Chambres king-size n° 2 et 3 — 1er étage", d:"Deux autres chambres avec lit king-size 180 cm chacune. Elles partagent la salle de bain de l'étage (baignoire encastrée, deux lavabos, WC) et la salle de douche."},
+    double:{t:"Chambre double — 1er étage", d:"Lit double 140 cm : la chambre cosy pour un couple, ou le refuge d'un adolescent."},
+    dortoir:{t:"Chambre dortoir — 1er étage", d:"Deux lits simples de 90 cm côte à côte : la chambre des cousins et des copains, celle des fous rires après l'extinction des feux."},
+    rdc:{t:"Chambre du rez-de-chaussée", d:"Lit queen-size 160 cm et salle de bain ouverte intégrée, avec baignoire d'angle et lavabo, séparée par un paravent. Aucun escalier : idéale pour les grands-parents."},
+    tv:{t:"Le canapé-lit du salon TV — rez-de-chaussée", d:"Le grand canapé du salon TV se convertit en lit 200 × 200 cm : c'est la 15e place de la maison, à côté du boudoir et de sa chaise longue, avec salle de douche attenante."}
+  };
+  var detail = document.getElementById('bedDetail');
+  function showBed(key){
+    detail.innerHTML = '<h3 style="font-size:1.3rem;margin-bottom:6px"></h3><p style="margin:0"></p>';
+    detail.querySelector('h3').textContent = beds[key].t;
+    detail.querySelector('p').textContent = beds[key].d;
+  }
+  document.querySelectorAll('.bed-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.bed-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      showBed(btn.getAttribute('data-bed'));
+    });
+  });
+  showBed('master');
+
+  /* --- Galerie : filtres + lightbox --- */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  document.querySelectorAll('.filter').forEach(function(f){
+    f.addEventListener('click', function(){
+      document.querySelectorAll('.filter').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      f.setAttribute('aria-pressed','true');
+      var cat = f.getAttribute('data-filter');
+      items.forEach(function(it){ it.hidden = !(cat==='all' || it.getAttribute('data-cat')===cat); });
+    });
+  });
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), current = 0;
+  function visibleItems(){ return items.filter(function(it){ return !it.hidden; }); }
+  function openLb(it){
+    var vis = visibleItems(); current = vis.indexOf(it);
+    lbImg.src = it.getAttribute('data-full'); lbImg.alt = it.querySelector('img').alt;
+    lbCap.textContent = it.getAttribute('data-cap');
+    lb.classList.add('open');
+  }
+  function step(dir){
+    var vis = visibleItems(); if(!vis.length) return;
+    current = (current + dir + vis.length) % vis.length;
+    openLb(vis[current]);
+  }
+  items.forEach(function(it){ it.addEventListener('click', function(){ openLb(it); }); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('open'); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') lb.classList.remove('open');
+    if(e.key==='ArrowLeft') step(-1);
+    if(e.key==='ArrowRight') step(1);
+  });
+
+  /* --- Estimateur --- */
+  var nights = 7, nOut = document.getElementById('nightsOut'),
+      estPrice = document.getElementById('estPrice'), estDetail = document.getElementById('estDetail'),
+      guestsSel = document.getElementById('guestsSel'), WEEK = 5062;
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+  function calc(){
+    var total = Math.round(WEEK * nights / 7);
+    nOut.textContent = nights;
+    estPrice.textContent = '≈ ' + fmt(total) + ' £';
+    var g = guestsSel.options[guestsSel.selectedIndex].textContent;
+    estDetail.textContent = 'Estimation indicative au prorata du repère semaine plateforme (5 062 £ / 7 nuits, soit ≈ 723 £ par nuit), pour ' + nights + (nights>1?' nuits':' nuit') + ' — ' + g + '. Le prix réel dépend des dates et de la saison : il se confirme en direct auprès du château.';
+  }
+  document.getElementById('nMinus').addEventListener('click', function(){ if(nights>1){ nights--; calc(); } });
+  document.getElementById('nPlus').addEventListener('click', function(){ if(nights<60){ nights++; calc(); } });
+  guestsSel.addEventListener('change', calc);
+  calc();
+
+  /* --- Demande de disponibilité -> SMS --- */
+  var dArr = document.getElementById('dArr'), dDep = document.getElementById('dDep'),
+      dGuests = document.getElementById('dGuests'), dMsg = document.getElementById('dMsg'),
+      smsBtn = document.getElementById('smsBtn');
+  function frDate(v){
+    if(!v) return '';
+    var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function buildMsg(){
+    var txt = 'Bonjour Château Chanterelles, je souhaite connaître vos disponibilités';
+    if(dArr.value && dDep.value){ txt += ' du ' + frDate(dArr.value) + ' au ' + frDate(dDep.value); }
+    else if(dArr.value){ txt += ' à partir du ' + frDate(dArr.value); }
+    txt += ' pour ' + dGuests.value + ' personnes.';
+    if(dMsg.value.trim()){ txt += ' ' + dMsg.value.trim(); }
+    txt += ' Merci !';
+    return txt;
+  }
+  function refreshSms(){ smsBtn.href = 'sms:+33664982995?&body=' + encodeURIComponent(buildMsg()); }
+  [dArr,dDep,dGuests,dMsg].forEach(function(el){ el.addEventListener('input', refreshSms); el.addEventListener('change', refreshSms); });
+  refreshSms();
+  var toast = document.getElementById('toast');
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var txt = buildMsg();
+    function done(){ toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 2600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else{
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
