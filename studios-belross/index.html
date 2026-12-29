@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Studios Belross — 4 studios 4 étoiles à Éloyes, Vosges</title>
+<meta name="description" content="Studios Belross à Éloyes (Vosges) : Le Cristal, Le Quartz, Le Rubis, Le Saphir — quatre studios meublés de tourisme 4 étoiles, petit-déjeuner inclus, dès 80 € la nuit. Et Les Box Belross, stockage sécurisé 24h/24." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#f6f7f4; --surface:#ffffff; --surface2:#eef1ea; --ink:#1c2420; --ink2:#4c5a52;
+    --line:#dde3d8; --forest:#17382c; --forest2:#0f2a20; --gold:#b3892e; --gold-soft:#e9dcc0;
+    --cristal:#7d8ea0; --quartz:#a8a29a; --rubis:#9e2b3a; --saphir:#274b8f;
+    --radius:18px; --shadow:0 18px 44px rgba(15,42,32,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101613; --surface:#182019; --surface2:#1f2a21; --ink:#edf2ec; --ink2:#a9b8ad;
+      --line:#2c3a2f; --forest:#0d231a; --forest2:#081a12; --gold:#d3ab4e;
+      --gold-soft:#e9dcc0; --shadow:0 18px 44px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:"Outfit",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; font-weight:300}
+  h1,h2,h3,.serif{font-family:"Marcellus",serif; font-weight:400; line-height:1.15; margin:0}
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  section{padding:84px 0}
+  .kicker{font-size:.78rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px}
+  h2{font-size:clamp(1.9rem,4.5vw,2.9rem); margin-bottom:14px}
+  .lead{color:var(--ink2); font-size:1.08rem; max-width:720px}
+  /* Nav */
+  header.nav{position:sticky; top:0; z-index:60; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; gap:18px; padding:10px 20px; max-width:1180px; margin:0 auto}
+  .brand{font-family:"Marcellus",serif; font-size:1.25rem; text-decoration:none; white-space:nowrap}
+  .brand small{display:block; font-family:"Outfit",sans-serif; font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); font-weight:600}
+  nav.links{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+  nav.links a{text-decoration:none; font-size:.92rem; font-weight:500; padding:8px 10px; border-radius:10px}
+  nav.links a:hover{background:var(--surface2)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none; font-weight:600; font-size:.98rem; padding:12px 22px; border-radius:999px; border:1px solid transparent; cursor:pointer; min-height:48px; transition:transform .15s ease, box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:var(--gold); color:#fff}
+  .btn-gold:hover{box-shadow:0 10px 26px rgba(179,137,46,.4)}
+  .btn-forest{background:var(--forest); color:#fff}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+  .btn-light{background:#fff; color:var(--forest2)}
+  .btn-outline-light{background:transparent; border-color:rgba(255,255,255,.55); color:#fff}
+  @media (max-width:860px){ nav.links{display:none} header.nav .btn{white-space:nowrap; font-size:.82rem; padding:10px 12px} .brand{font-size:1.05rem} .brand small{letter-spacing:.16em; font-size:.55rem} .nav-in{gap:10px; padding:10px 14px} }
+  /* Hero */
+  .hero{position:relative; min-height:92svh; display:flex; align-items:flex-end; color:#fff; overflow:hidden}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,20,14,.28) 0%, rgba(8,20,14,.05) 40%, rgba(8,20,14,.82) 100%)}
+  .hero-in{position:relative; z-index:2; padding-top:120px; padding-bottom:56px; width:100%}
+  .hero .kicker{color:var(--gold-soft)}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.6rem); max-width:820px; text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem); max-width:640px; color:rgba(255,255,255,.92); font-weight:300}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 26px}
+  .badge{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px); padding:7px 14px; border-radius:999px; font-size:.85rem; font-weight:500}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px}
+  .hero-note{margin-top:18px; font-size:.85rem; color:rgba(255,255,255,.75)}
+  /* Stats band */
+  .stats{background:var(--forest); color:#fff}
+  .stats .wrap{display:grid; grid-template-columns:repeat(5,1fr); gap:18px; padding-top:34px; padding-bottom:34px}
+  .stat b{font-family:"Marcellus",serif; font-weight:400; font-size:1.9rem; display:block; color:var(--gold-soft)}
+  .stat span{font-size:.88rem; color:rgba(255,255,255,.8)}
+  @media (max-width:860px){ .stats .wrap{grid-template-columns:repeat(2,1fr)} }
+  /* Studio explorer */
+  .tabs{display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 22px}
+  .tab{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:10px 20px; font-family:inherit; font-size:1rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:9px; min-height:48px}
+  .tab .dot{width:11px; height:11px; border-radius:50%}
+  .tab[aria-selected="true"]{background:var(--forest); color:#fff; border-color:var(--forest)}
+  .studio-panel{display:grid; grid-template-columns:1.05fr 1fr; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+  .studio-panel figure{margin:0; position:relative; min-height:340px}
+  .studio-panel figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .studio-panel figure figcaption{position:absolute; left:14px; bottom:14px; background:rgba(10,25,18,.72); color:#fff; font-size:.78rem; padding:6px 12px; border-radius:999px; backdrop-filter:blur(4px)}
+  .studio-body{padding:34px}
+  .studio-body h3{font-size:2rem; margin-bottom:6px}
+  .studio-meta{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px}
+  .chip{background:var(--surface2); border-radius:999px; padding:5px 13px; font-size:.85rem; font-weight:500}
+  .chip.price{background:var(--gold); color:#fff; font-weight:700}
+  .studio-body ul{margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:7px 16px; font-size:.94rem}
+  .studio-body ul li::before{content:"— "; color:var(--gold); font-weight:700}
+  .studio-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  @media (max-width:860px){ .studio-panel{grid-template-columns:1fr} .studio-panel figure{min-height:250px} .studio-body ul{grid-template-columns:1fr} }
+  /* Anatomy */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center}
+  .split img{border-radius:var(--radius); box-shadow:var(--shadow); width:100%; height:100%; object-fit:cover}
+  @media (max-width:860px){ .split{grid-template-columns:1fr} }
+  .anat{list-style:none; margin:22px 0 0; padding:0}
+  .anat li{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:14px}
+  .anat li:last-child{border-bottom:none}
+  .anat b{font-weight:600; min-width:128px}
+  .anat span{color:var(--ink2)}
+  /* Equip grid */
+  .equip{background:var(--surface2)}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:34px}
+  @media (max-width:960px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .card svg{width:30px; height:30px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; margin-bottom:10px}
+  .card h3{font-size:1.12rem; margin-bottom:6px; font-family:"Outfit",sans-serif; font-weight:600}
+  .card p{margin:0; color:var(--ink2); font-size:.94rem}
+  /* Estimator */
+  .estimator{background:var(--forest); color:#fff; border-radius:calc(var(--radius) + 8px); padding:38px; margin-top:36px}
+  .estimator h3{font-size:1.7rem; color:#fff}
+  .estimator p{color:rgba(255,255,255,.82)}
+  .est-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:20px}
+  @media (max-width:860px){ .est-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .est-grid{grid-template-columns:1fr} }
+  .est-grid label{font-size:.85rem; font-weight:600; letter-spacing:.04em; display:block; margin-bottom:6px; color:var(--gold-soft)}
+  .est-grid select,.est-grid input{width:100%; padding:11px 13px; border-radius:12px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; font-family:inherit; font-size:1rem; min-height:48px}
+  .est-grid select option{color:#111}
+  .est-total{margin-top:22px; display:flex; flex-wrap:wrap; align-items:baseline; gap:14px}
+  .est-total b{font-family:"Marcellus",serif; font-size:2.4rem; font-weight:400; color:var(--gold-soft)}
+  .est-note{font-size:.85rem; color:rgba(255,255,255,.7)}
+  /* Gallery */
+  .filters{display:flex; flex-wrap:wrap; gap:9px; margin:26px 0 20px}
+  .filter{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:9px 18px; font-family:inherit; font-weight:600; font-size:.92rem; cursor:pointer; min-height:44px}
+  .filter[aria-pressed="true"]{background:var(--forest); color:#fff; border-color:var(--forest)}
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media (max-width:860px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr} }
+  .gitem{position:relative; border-radius:14px; overflow:hidden; border:none; padding:0; cursor:pointer; background:none; aspect-ratio:4/3; width:100%}
+  .gitem img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease}
+  .gitem:hover img{transform:scale(1.04)}
+  .gitem span{position:absolute; left:10px; bottom:10px; background:rgba(10,25,18,.74); color:#fff; font-size:.76rem; font-weight:500; padding:5px 11px; border-radius:999px; backdrop-filter:blur(4px)}
+  .gitem[hidden]{display:none}
+  dialog.lightbox{border:none; border-radius:16px; padding:0; max-width:min(94vw,980px); background:var(--surface); color:var(--ink)}
+  dialog.lightbox::backdrop{background:rgba(5,12,9,.85)}
+  dialog.lightbox img{width:100%; max-height:76vh; object-fit:contain; background:#000}
+  .lb-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 18px}
+  .lb-close{border:1px solid var(--line); background:var(--surface2); border-radius:999px; padding:8px 18px; font-family:inherit; font-weight:600; cursor:pointer; min-height:44px}
+  /* Reviews */
+  .reviews{background:var(--surface2)}
+  .rev-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px}
+  @media (max-width:960px){ .rev-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .rev-grid{grid-template-columns:1fr} }
+  .rev{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .rev .score{font-family:"Marcellus",serif; font-size:2.3rem; color:var(--forest)}
+  @media (prefers-color-scheme: dark){ .rev .score{color:var(--gold-soft)} }
+  .rev .stars{color:var(--gold); letter-spacing:2px; font-size:.95rem}
+  .rev p{color:var(--ink2); font-size:.94rem; margin:8px 0 12px}
+  .rev a{font-weight:600; font-size:.9rem}
+  /* Box */
+  .boxband{background:var(--forest2); color:#fff}
+  .boxband .kicker{color:var(--gold-soft)}
+  .boxband .lead{color:rgba(255,255,255,.85)}
+  .box-photos{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px}
+  @media (max-width:760px){ .box-photos{grid-template-columns:1fr} }
+  .box-photos figure{margin:0; border-radius:14px; overflow:hidden; position:relative}
+  .box-photos img{width:100%; height:230px; object-fit:cover}
+  .box-photos figcaption{position:absolute; left:10px; bottom:10px; background:rgba(8,20,14,.75); padding:5px 11px; border-radius:999px; font-size:.76rem}
+  .box-facts{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
+  @media (max-width:860px){ .box-facts{grid-template-columns:repeat(2,1fr)} }
+  .box-fact{border:1px solid rgba(255,255,255,.22); border-radius:var(--radius); padding:20px}
+  .box-fact b{font-family:"Marcellus",serif; font-weight:400; font-size:1.55rem; display:block; color:var(--gold-soft)}
+  .box-fact span{font-size:.9rem; color:rgba(255,255,255,.82)}
+  /* Surroundings */
+  .surr{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px}
+  @media (max-width:960px){ .surr{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .surr{grid-template-columns:1fr} }
+  .surr .card{padding:0; overflow:hidden}
+  .surr .card img{height:190px; width:100%; object-fit:cover}
+  .surr .pad{padding:20px 22px 24px}
+  .dist{font-weight:700; color:var(--gold); font-size:.85rem; letter-spacing:.05em}
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step{border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:var(--surface)}
+  .step .num{font-family:"Marcellus",serif; font-size:2rem; color:var(--gold)}
+  .step h3{font-size:1.25rem; margin:8px 0 6px}
+  .step p{margin:0; color:var(--ink2); font-size:.95rem}
+  /* FAQ */
+  details{border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-bottom:10px}
+  summary{cursor:pointer; font-weight:600; padding:16px 20px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:1.4rem; color:var(--gold); font-weight:400}
+  details[open ] summary::after{content:"–"}
+  details .ans{padding:0 20px 18px; color:var(--ink2)}
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:36px; margin-top:30px}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+  .contact-card h3{font-size:1.4rem; margin-bottom:14px}
+  .contact-card p{margin:6px 0; color:var(--ink2)}
+  .contact-card a.tel{font-family:"Marcellus",serif; font-size:1.7rem; color:var(--forest); text-decoration:none}
+  @media (prefers-color-scheme: dark){ .contact-card a.tel{color:var(--gold-soft)} }
+  form.avail{display:grid; gap:13px}
+  form.avail label{font-size:.88rem; font-weight:600}
+  form.avail input, form.avail select, form.avail textarea{width:100%; margin-top:5px; padding:11px 13px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:inherit; font-size:1rem; font-weight:300}
+  form.avail textarea{min-height:84px; resize:vertical}
+  .form-2{display:grid; grid-template-columns:1fr 1fr; gap:13px}
+  @media (max-width:520px){ .form-2{grid-template-columns:1fr} }
+  .copied{font-size:.88rem; color:var(--gold); font-weight:600; min-height:1.2em}
+  /* Sources */
+  .sources{font-size:.88rem; color:var(--ink2)}
+  .sources a{font-weight:500}
+  .sources li{margin-bottom:5px}
+  /* Web Renov */
+  .webrenov{background:linear-gradient(150deg,#0c1f35 0%, #123152 55%, #0a2e28 130%); color:#fff; border-radius:0}
+  .webrenov .kicker{color:#8fc3ff}
+  .webrenov h2{color:#fff}
+  .webrenov .lead{color:rgba(255,255,255,.85)}
+  .wr-cards{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:34px}
+  @media (max-width:760px){ .wr-cards{grid-template-columns:1fr} }
+  .wr-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22); border-radius:var(--radius); padding:30px; backdrop-filter:blur(6px)}
+  .wr-card h3{font-size:1.5rem; color:#fff; margin-bottom:8px}
+  .wr-card .price{font-family:"Marcellus",serif; font-size:2.5rem; color:#ffd97a}
+  .wr-card p{color:rgba(255,255,255,.85); font-size:.97rem}
+  .btn-stripe{background:#635bff; color:#fff; width:100%; margin-top:14px}
+  .btn-stripe:hover{box-shadow:0 12px 28px rgba(99,91,255,.45)}
+  .btn-stripe2{background:#fff; color:#123152; width:100%; margin-top:14px}
+  .signature{margin-top:38px; padding-top:22px; border-top:1px solid rgba(255,255,255,.2); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; font-size:.92rem; color:rgba(255,255,255,.8)}
+  .signature b{font-family:"Marcellus",serif; font-weight:400; font-size:1.15rem; color:#fff}
+  footer.site{padding:34px 0 10px; font-size:.87rem; color:var(--ink2)}
+  footer.site .wrap{display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between}
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.on{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+  .call-float{position:fixed; right:16px; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 16px); z-index:70; background:var(--gold); color:#fff; border-radius:999px; padding:13px 20px; text-decoration:none; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,.3); display:none; align-items:center; gap:8px; min-height:52px}
+  @media (max-width:860px){ .call-float{display:inline-flex} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Studios Belross<small>Éloyes · Vosges · 4 étoiles</small></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#studios">Les studios</a>
+      <a href="#equipements">Équipements</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#avis">Avis</a>
+      <a href="#box">Les Box</a>
+      <a href="#alentours">Alentours</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold" href="tel:+33686938551" style="margin-left:auto; padding:10px 18px; min-height:44px">06 86 93 85 51</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <img class="bg" src="assets/interieur-0967.jpg" alt="Pièce de vie d'un studio Belross : canapé, TV grand écran, espace repas et échelle de mezzanine" />
+  <div class="wrap hero-in">
+    <p class="kicker">Éloyes · Vallée de la Moselle · Vosges</p>
+    <h1>Vivez l'excellence dans les Vosges</h1>
+    <p class="sub">Quatre studios haut de gamme au design contemporain, dans un ancien bâtiment industriel rénové avec soin, à deux pas du centre d'Éloyes, des commerces et des sentiers. Petit-déjeuner inclus, lit fait à votre arrivée.</p>
+    <div class="badges">
+      <span class="badge">Meublé de tourisme 4 étoiles</span>
+      <span class="badge">CléVacances 3 clés</span>
+      <span class="badge">Label Accueil Vélo</span>
+      <span class="badge">Dès 80 € la nuit</span>
+      <span class="badge">Note CléVacances : 10/10 (4 avis)</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#studios">Découvrir les 4 studios</a>
+      <a class="btn btn-outline-light" href="#contact">Demander une disponibilité</a>
+    </div>
+    <p class="hero-note">Photo réelle d'un studio Belross, prise sur le site officiel de l'établissement.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>4</b><span>studios nommés comme des pierres : Cristal, Quartz, Rubis, Saphir</span></div>
+    <div class="stat"><b>20 + 12 m²</b><span>pièce de vie et mezzanine nuit, par studio</span></div>
+    <div class="stat"><b>2 à 4</b><span>personnes par studio — 8 en réservant les quatre</span></div>
+    <div class="stat"><b>80 €</b><span>la nuit, à partir de — petit-déjeuner inclus</span></div>
+    <div class="stat"><b>24 km</b><span>du lac de Gérardmer, 20 km de la gare d'Épinal</span></div>
+  </div>
+</div>
+
+<!-- LES STUDIOS -->
+<section id="studios">
+  <div class="wrap">
+    <p class="kicker">Les studios</p>
+    <h2>Quatre pierres, quatre ambiances</h2>
+    <p class="lead">Chaque studio porte le nom d'une pierre et sa propre plaque en inox gravée au-dessus de la porte. Le format est le même — 20 m² de pièce de vie, 12 m² de mezzanine, entrée indépendante — l'ambiance, elle, change. Choisissez le vôtre :</p>
+
+    <div class="tabs" role="tablist" aria-label="Choisir un studio">
+      <button class="tab" role="tab" aria-selected="true" data-studio="cristal"><span class="dot" style="background:var(--cristal)"></span>Le Cristal</button>
+      <button class="tab" role="tab" aria-selected="false" data-studio="quartz"><span class="dot" style="background:var(--quartz)"></span>Le Quartz</button>
+      <button class="tab" role="tab" aria-selected="false" data-studio="rubis"><span class="dot" style="background:var(--rubis)"></span>Le Rubis</button>
+      <button class="tab" role="tab" aria-selected="false" data-studio="saphir"><span class="dot" style="background:var(--saphir)"></span>Le Saphir</button>
+    </div>
+
+    <div class="studio-panel">
+      <figure>
+        <img id="studioImg" src="assets/cristal.jpg" alt="Plaque en inox « Le Cristal » au-dessus de la porte du studio" />
+        <figcaption id="studioCaption">La plaque du Cristal, à l'entrée du studio — photo réelle du site officiel</figcaption>
+      </figure>
+      <div class="studio-body">
+        <h3 id="studioName">Le Cristal</h3>
+        <p id="studioDesc" style="color:var(--ink2); margin:0">Pour les amateurs de design contemporain : un espace raffiné et fonctionnel au cœur des Vosges, à l'ambiance chaleureuse, avec balcon et climatisation. L'emplacement idéal pour explorer les activités de la région.</p>
+        <div class="studio-meta">
+          <span class="chip price">dès 80 € / nuit</span>
+          <span class="chip">2 à 4 personnes</span>
+          <span class="chip">20 m² + mezzanine 12 m²</span>
+          <span class="chip" id="studioNote">Petit-déjeuner inclus</span>
+        </div>
+        <ul id="studioFeat">
+          <li>Balcon privé</li><li>Climatisation réversible</li>
+          <li>Lit 160 × 200 en mezzanine</li><li>Canapé-lit 140 × 190</li>
+          <li>Cuisine équipée : four, lave-vaisselle, micro-ondes</li><li>Lave-linge</li>
+        </ul>
+        <div class="studio-actions">
+          <a class="btn btn-forest" href="tel:+33686938551">Appeler pour réserver</a>
+          <a class="btn btn-ghost" id="studioLink" href="https://studios-belross.fr/les-studios/le-cristal/" target="_blank" rel="noopener">La page officielle du studio</a>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--ink2); font-size:.9rem; margin-top:16px">Envie de venir en groupe ? Les quatre studios peuvent se réserver ensemble : <strong>8 personnes</strong> hébergées sur le même site, chacune avec son entrée indépendante.</p>
+  </div>
+</section>
+
+<!-- ANATOMIE -->
+<section style="padding-top:0">
+  <div class="wrap split reveal">
+    <div>
+      <p class="kicker">À l'intérieur</p>
+      <h2>Un studio pensé comme un petit appartement</h2>
+      <p class="lead">Pas une chambre d'hôtel : un vrai lieu de vie, insonorisé, où l'on cuisine, travaille, dort en mezzanine et prend son petit-déjeuner sans sortir.</p>
+      <ul class="anat">
+        <li><b>Pièce de vie</b><span>Canapé-lit 140 × 190, TV murale grand écran, espace repas et coin travail ergonomique.</span></li>
+        <li><b>Mezzanine nuit</b><span>Lit 160 × 200, literie de qualité supérieure, draps Linvosges — le lit est fait à votre arrivée.</span></li>
+        <li><b>Cuisine équipée</b><span>Cuisine entièrement équipée, machine à thé et café, tout le nécessaire pour vivre en autonomie.</span></li>
+        <li><b>Salle de bain</b><span>Salle de bain moderne, sèche-cheveux, linge de toilette Linvosges inclus.</span></li>
+        <li><b>Pratique</b><span>Lave-linge et sèche-linge, aspirateur balai, table et fer à repasser, produits d'entretien.</span></li>
+        <li><b>Dehors</b><span>Entrée indépendante, parking privé couvert sous portail électrique, local vélo sécurisé de 8 m² par studio.</span></li>
+      </ul>
+    </div>
+    <img src="assets/interieur-1017.jpg" alt="Cuisine équipée et coin repas d'un studio Belross, échelle menant à la mezzanine" loading="lazy" />
+  </div>
+</section>
+
+<!-- EQUIPEMENTS -->
+<section class="equip" id="equipements">
+  <div class="wrap">
+    <p class="kicker">Équipements &amp; services</p>
+    <h2>Tout est inclus, dès la première nuit</h2>
+    <p class="lead">La liste ci-dessous reprend les équipements publiés par l'établissement sur son site officiel — les mêmes dans les quatre studios.</p>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M2 9c6-5 14-5 20 0M5 12.5c4-3.4 10-3.4 14 0M8.5 16c2-1.7 5-1.7 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><h3>WiFi fibre gratuit</h3><p>Connexion fibre optique haut débit dans chaque studio — télétravail et streaming sans accroc.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 3m2-3 2 3M12 21l-2-3m2 3 2-3"/></svg><h3>Climatisation réversible</h3><p>Fraîcheur l'été, chaleur douce l'hiver : la température se règle studio par studio.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4 11h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6ZM17 12h1.5a2.5 2.5 0 0 1 0 5H17M7 7c0-1.5 2-1.5 2-3M12 7c0-1.5 2-1.5 2-3"/></svg><h3>Petit-déjeuner inclus</h3><p>Le petit-déjeuner est inclus et disponible dès le début de votre séjour, sans supplément.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3m18 3v-3M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg><h3>Literie Linvosges</h3><p>Draps et linge de toilette de qualité hôtelière Linvosges — maison vosgienne — lit fait à l'arrivée.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Parking privé couvert</h3><p>Parking couvert derrière portail électrique, site sécurisé — camping-cars également bienvenus.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17 10 8h5l3 9M10 8 8.5 5H6"/></svg><h3>Local vélo sécurisé</h3><p>Un local dédié de 8 m² par studio pour vélos, motos ou matériel de pêche. Établissement labellisé Accueil Vélo.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 20h20"/></svg><h3>TV grand écran</h3><p>TV murale à grand écran plat dans la pièce de vie, pour les soirées cocooning après la randonnée.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Espace de travail</h3><p>Bureau ergonomique, calme d'un studio insonorisé et fibre : pensé aussi pour les déplacements professionnels.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M12 21c-5-4.5-8-7.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.5-3 6.5-8 11Z" transform="scale(.92) translate(1,1)"/></svg><h3>Enduits naturels à la chaux</h3><p>Matériaux nobles aux propriétés anti-allergéniques, antibactériennes et anti-acariens : un air sain, des couleurs sobres et intemporelles.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Arrivée 15 h · départ 11 h</h3><p>Check-in de 15 h à 22 h, check-out jusqu'à 11 h (horaires publiés pour Le Cristal sur Booking.com).</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0v7H5v-7ZM5 19h14M9 5a3 3 0 0 1 6 0"/></svg><h3>Lave-linge &amp; sèche-linge</h3><p>De quoi gérer un séjour long ou un retour de trail boueux sans passer par la laverie.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4 20 14 4l6 16H4ZM14 4l-2 6m2 4 1 3"/></svg><h3>Studio insonorisé</h3><p>20 m² insonorisés avec entrée indépendante : votre bulle, même quand les quatre studios sont occupés.</p></div>
+    </div>
+
+    <!-- ESTIMATEUR -->
+    <div class="estimator" id="tarifs">
+      <h3>Estimez votre séjour</h3>
+      <p>Tarif public du site officiel : <strong>à partir de 80 € la nuit et par studio</strong>, petit-déjeuner inclus. L'estimation ci-dessous applique ce tarif de base — le prix exact se confirme à l'appel, selon les dates.</p>
+      <div class="est-grid">
+        <div><label for="estStudio">Studio</label>
+          <select id="estStudio">
+            <option value="Le Cristal">Le Cristal</option><option value="Le Quartz">Le Quartz</option>
+            <option value="Le Rubis">Le Rubis</option><option value="Le Saphir">Le Saphir</option>
+          </select></div>
+        <div><label for="estNights">Nuits</label>
+          <input type="number" id="estNights" value="2" min="1" max="60" /></div>
+        <div><label for="estCount">Studios réservés</label>
+          <select id="estCount"><option value="1">1 studio (2 à 4 pers.)</option><option value="2">2 studios</option><option value="3">3 studios</option><option value="4">4 studios — groupe de 8</option></select></div>
+        <div><label for="estGuests">Personnes par studio</label>
+          <select id="estGuests"><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="est-total"><span>Estimation :</span><b id="estTotal">160 €</b><span class="est-note" id="estDetail">2 nuits × 80 € — petit-déjeuner inclus</span></div>
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px">
+        <a class="btn btn-gold" href="tel:+33686938551">Confirmer ce tarif par téléphone</a>
+        <a class="btn btn-outline-light" href="#contact">Demander une disponibilité écrite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONNELS -->
+<section style="padding-top:20px">
+  <div class="wrap split reveal">
+    <img src="assets/pro-2.jpg" alt="Espace de travail d'un studio Belross, bureau devant une fenêtre ouverte sur la verdure" loading="lazy" />
+    <div>
+      <p class="kicker">Déplacements professionnels</p>
+      <h2>Travailler au calme, dormir comme à l'hôtel</h2>
+      <p class="lead">Les Studios Belross se présentent comme « l'option idéale pour les professionnels en déplacement » dans les Vosges — entre Épinal et Remiremont, au bord de la N57.</p>
+      <ul class="anat">
+        <li><b>Fibre haut débit</b><span>WiFi gratuit en fibre optique, bureau ergonomique dans chaque studio.</span></li>
+        <li><b>Calme réel</b><span>Studios insonorisés, entrée indépendante : on se concentre, on récupère.</span></li>
+        <li><b>Zéro logistique</b><span>Petit-déjeuner inclus, parking privé couvert, lave-linge et sèche-linge sur place.</span></li>
+        <li><b>Séjours longs</b><span>Cuisine entièrement équipée pour vivre en autonomie, semaine après semaine.</span></li>
+      </ul>
+      <div style="margin-top:22px"><a class="btn btn-forest" href="tel:+33686938551">Réserver un séjour pro</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" style="padding-top:30px">
+  <div class="wrap">
+    <p class="kicker">Galerie</p>
+    <h2>Les studios, en vraies photos</h2>
+    <p class="lead">Toutes les photos de cette galerie proviennent du site officiel des Studios Belross (crédits : Studio M) ou du site des Box Belross. Cliquez pour agrandir.</p>
+    <div class="filters" role="group" aria-label="Filtrer la galerie">
+      <button class="filter" data-filter="all" aria-pressed="true">Tout</button>
+      <button class="filter" data-filter="interieur" aria-pressed="false">Intérieurs</button>
+      <button class="filter" data-filter="bain" aria-pressed="false">Salles de bain</button>
+      <button class="filter" data-filter="exterieur" aria-pressed="false">Extérieur &amp; hiver</button>
+      <button class="filter" data-filter="box" aria-pressed="false">Les Box</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <button class="gitem" data-cat="interieur"><img src="assets/interieur-0967.jpg" alt="Pièce de vie : canapé, TV grand écran et coin repas" loading="lazy" /><span>Pièce de vie</span></button>
+      <button class="gitem" data-cat="interieur"><img src="assets/interieur-1017.jpg" alt="Cuisine équipée, table à manger et échelle de mezzanine" loading="lazy" /><span>Cuisine &amp; repas</span></button>
+      <button class="gitem" data-cat="interieur"><img src="assets/interieur-saphir.jpg" alt="Studio Le Saphir : salon, mur à tasseaux noirs et mezzanine" loading="lazy" /><span>Le Saphir — salon</span></button>
+      <button class="gitem" data-cat="interieur"><img src="assets/interieur-1057.jpg" alt="Studio avec deux fauteuils et échelle de mezzanine" loading="lazy" /><span>Coin salon</span></button>
+      <button class="gitem" data-cat="interieur"><img src="assets/bain-1.jpg" alt="Mezzanine nuit vue depuis le salon, garde-corps vitré" loading="lazy" /><span>La mezzanine nuit</span></button>
+      <button class="gitem" data-cat="interieur"><img src="assets/deco-1128.jpg" alt="Détail d'accueil : guides des Vosges et bouteilles d'eau offertes" loading="lazy" /><span>Le détail d'accueil</span></button>
+      <button class="gitem" data-cat="bain"><img src="assets/bain-2.jpg" alt="Salle de bain effet marbre, peignoir et serviette brodée Le Saphir" loading="lazy" /><span>Salle de bain — Le Saphir</span></button>
+      <button class="gitem" data-cat="bain"><img src="assets/bain-4.jpg" alt="Salle de bain moderne, meuble vasque et miroir éclairé" loading="lazy" /><span>Salle de bain</span></button>
+      <button class="gitem" data-cat="bain"><img src="assets/bain-3.jpg" alt="Salle de bain avec serviettes roses et produits d'accueil" loading="lazy" /><span>Salle de bain — linge Linvosges</span></button>
+      <button class="gitem" data-cat="bain"><img src="assets/bain-5.jpg" alt="Douche à l'italienne d'un studio Belross" loading="lazy" /><span>La douche</span></button>
+      <button class="gitem" data-cat="exterieur"><img src="assets/img-8855.jpg" alt="Entrée des studios et parking sous la neige, en hiver" loading="lazy" /><span>L'hiver aux studios</span></button>
+      <button class="gitem" data-cat="exterieur"><img src="assets/img-8837.jpg" alt="Le bâtiment des studios sous la neige, bardage bois" loading="lazy" /><span>Le bâtiment sous la neige</span></button>
+      <button class="gitem" data-cat="exterieur"><img src="assets/img-8839.jpg" alt="Façade des studios un matin d'hiver enneigé" loading="lazy" /><span>Matin d'hiver à Éloyes</span></button>
+      <button class="gitem" data-cat="exterieur"><img src="assets/cristal.jpg" alt="Plaque en inox gravée Le Cristal au-dessus de la porte" loading="lazy" /><span>La plaque du Cristal</span></button>
+      <button class="gitem" data-cat="box"><img src="assets/box-site.webp" alt="Site des Box Belross : cour, bâtiment et rangée de containers" loading="lazy" /><span>Les Box — le site</span></button>
+      <button class="gitem" data-cat="box"><img src="assets/box-ouvert.webp" alt="Container de stockage ouvert, prêt à charger" loading="lazy" /><span>Container ouvert</span></button>
+      <button class="gitem" data-cat="box"><img src="assets/box-interieur.webp" alt="Intérieur d'un container de stockage de 33 m³" loading="lazy" /><span>33 m³ utiles</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <p class="kicker">Avis voyageurs</p>
+    <h2>Des notes qui parlent d'elles-mêmes</h2>
+    <p class="lead">Aucun avis n'est inventé ni recopié ici : voici uniquement les notes publiques relevées sur les plateformes où les studios sont référencés (décembre 2026), avec le lien pour les vérifier.</p>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><div class="score">5,0 / 5</div><strong>Le Quartz — Airbnb</strong><p>12 avis voyageurs, mention « Coup de cœur voyageurs » sur la plateforme.</p><a href="https://www.airbnb.com/eloyes-france/stays" target="_blank" rel="noopener">Vérifier sur Airbnb</a></div>
+      <div class="rev"><div class="stars">★★★★★</div><div class="score">5,0 / 5</div><strong>Le Rubis — Airbnb</strong><p>21 avis voyageurs pour ce studio classé 4 étoiles, au centre d'Éloyes.</p><a href="https://www.airbnb.com/eloyes-france/stays" target="_blank" rel="noopener">Vérifier sur Airbnb</a></div>
+      <div class="rev"><div class="stars">★★★★★</div><div class="score">4,97 / 5</div><strong>Le Saphir — Airbnb</strong><p>30 avis voyageurs — 97 % de notes à 5 étoiles sur l'annonce du Saphir.</p><a href="https://es.airbnb.com/rooms/1180430280113530241" target="_blank" rel="noopener">Vérifier sur Airbnb</a></div>
+      <div class="rev"><div class="stars">★★★★★</div><div class="score">10 / 10</div><strong>Studios Belross — CléVacances</strong><p>4 avis, note maximale. Hôte professionnel référencé depuis mai 2024, séjour dès 70 € sur la plateforme.</p><a href="https://www.clevacances.com/en/thematiques/275-romantic-night" target="_blank" rel="noopener">Vérifier sur CléVacances</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- LES BOX -->
+<section class="boxband" id="box">
+  <div class="wrap">
+    <p class="kicker">La deuxième activité Belross</p>
+    <h2>Les Box Belross — le stockage sécurisé, au même endroit</h2>
+    <p class="lead">À la même adresse d'Éloyes, Belross loue aussi des box de stockage en containers neufs : pour un déménagement, des travaux, un garage saturé ou un dépôt d'artisan. Accès libre 24 h/24 et 7 j/7, sans engagement.</p>
+    <div class="box-facts">
+      <div class="box-fact"><b>120 € TTC / mois</b><span>tarif fixe tout compris, aucun frais caché, résiliable avec 15 jours de préavis</span></div>
+      <div class="box-fact"><b>33 m³ · 13,85 m²</b><span>un container neuf entier : le contenu d'un logement de 100 m², ou 10 palettes Euro</span></div>
+      <div class="box-fact"><b>24 h/24 · 7 j/7</b><span>portail électrique sécurisé et télécommande personnelle — accès direct en véhicule</span></div>
+      <div class="box-fact"><b>Container neuf</b><span>étanche et ventilé, plancher en bois marin de 28 mm, double porte</span></div>
+    </div>
+    <div class="box-photos">
+      <figure><img src="assets/box-site.webp" alt="Le site des Box Belross à Éloyes, containers alignés devant le bâtiment" loading="lazy" /><figcaption>Le site d'Éloyes, bordure de N57</figcaption></figure>
+      <figure><img src="assets/box-containers.webp" alt="Rangée de containers de stockage Belross" loading="lazy" /><figcaption>Accès direct, sans couloir ni monte-charge</figcaption></figure>
+      <figure><img src="assets/box-ouvert.webp" alt="Container Belross ouvert, prêt à recevoir un chargement" loading="lazy" /><figcaption>Chargement à hauteur de véhicule</figcaption></figure>
+    </div>
+    <div style="margin-top:26px; display:flex; flex-wrap:wrap; gap:10px">
+      <a class="btn btn-gold" href="tel:+33686938551">Réserver un box — 06 86 93 85 51</a>
+      <a class="btn btn-outline-light" href="https://box.studios-belross.fr/" target="_blank" rel="noopener">Le site des Box Belross</a>
+    </div>
+  </div>
+</section>
+
+<!-- ALENTOURS -->
+<section id="alentours">
+  <div class="wrap">
+    <p class="kicker">Aux alentours</p>
+    <h2>Éloyes, porte des Hautes Vosges</h2>
+    <p class="lead">Le site officiel le résume : sentiers de randonnée balisés, pistes de VTT, pêche dans les étangs voisins, activités nautiques sur les lacs de Gérardmer et Longemer. Et pour les jambes : l'Infernal Trail et les Crêtes Vosgiennes passent par là.</p>
+    <div class="surr">
+      <article class="card"><img src="assets/amb-gerardmer.jpg" alt="Panorama sur le lac de Gérardmer entouré de forêts vosgiennes" loading="lazy" /><div class="pad"><span class="dist">À 24 KM</span><h3>Gérardmer et son lac</h3><p>La « perle des Vosges » : baignade, activités nautiques, événements culturels — et le lac de Longemer à 35 km, plus sauvage.</p></div></article>
+      <article class="card"><img src="assets/amb-foret.webp" alt="Sentier forestier ensoleillé entre les sapins des Vosges" loading="lazy" /><div class="pad"><span class="dist">AU DÉPART DES STUDIOS</span><h3>Randonnée, trail &amp; VTT</h3><p>Les principaux itinéraires de randonnée, de trail et de VTT partent à proximité immédiate — l'établissement est labellisé Accueil Vélo.</p></div></article>
+      <article class="card"><img src="assets/pro.jpg" alt="Voyageur travaillant sur ordinateur portable dans un studio Belross" loading="lazy" /><div class="pad"><span class="dist">À 20 KM</span><h3>Épinal &amp; Remiremont</h3><p>La gare d'Épinal à 20 km, Remiremont voisine, La Bresse pour les sports d'hiver : les studios sont le camp de base, dans la vallée de la Moselle.</p></div></article>
+    </div>
+    <p style="color:var(--ink2); font-size:.85rem; margin-top:14px">Photos du lac de Gérardmer et du sentier forestier : photos d'ambiance de la région, non prises aux Studios Belross. La photo « Épinal &amp; Remiremont » est, elle, une vraie photo d'un studio Belross.</p>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Arrivée dès 15 h</h3><p>Entrée indépendante, parking couvert derrière le portail électrique, lit déjà fait, linge Linvosges en place — et le petit-déjeuner inclus dès le premier matin.</p></div>
+      <div class="step"><div class="num">2</div><h3>Des journées pleines</h3><p>Rando, VTT, lac ou journée de travail au calme : le local vélo sécurisé garde votre matériel, la cuisine et le lave-linge gèrent le reste.</p></div>
+      <div class="step"><div class="num">3</div><h3>Départ jusqu'à 11 h</h3><p>Une dernière nuit dans la mezzanine, un café, et la route — Épinal en 25 minutes, les crêtes vosgiennes en moins d'une heure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:10px">
+  <div class="wrap" style="max-width:860px">
+    <p class="kicker">Questions fréquentes</p>
+    <h2>Ce que les voyageurs demandent</h2>
+    <div style="margin-top:26px">
+      <details><summary>Quels équipements sont inclus dans les studios ?</summary><div class="ans">Cuisine entièrement équipée, literie de qualité avec draps Linvosges et lit fait à l'arrivée, linge de toilette Linvosges, salle de bain moderne, WiFi fibre gratuit, climatisation réversible, TV grand écran, lave-linge et sèche-linge, parking privé couvert. Le petit-déjeuner est inclus. (Source : site officiel des Studios Belross.)</div></details>
+      <details><summary>Combien de personnes peut accueillir un studio ?</summary><div class="ans">Chaque studio accueille 2 à 4 personnes : un lit 160 × 200 en mezzanine et un canapé-lit 140 × 190 dans la pièce de vie. En réservant les quatre studios, un groupe de 8 personnes peut être hébergé sur le site.</div></details>
+      <details><summary>Quels sont les horaires d'arrivée et de départ ?</summary><div class="ans">Arrivée de 15 h à 22 h, départ jusqu'à 11 h — horaires publiés pour Le Cristal sur Booking.com.</div></details>
+      <details><summary>Peut-on venir en camping-car ou avec des vélos ?</summary><div class="ans">Oui : l'accès camping-car est autorisé, et chaque studio dispose d'un espace sécurisé dédié — local vélo de 8 m² — pour les vélos, motos ou le matériel de pêche. L'établissement est labellisé Accueil Vélo.</div></details>
+      <details><summary>Comment réserver ?</summary><div class="ans">Par téléphone au 06 86 93 85 51, ou via CléVacances et Airbnb où les studios sont référencés. Le tarif public du site officiel démarre à 80 € la nuit, petit-déjeuner inclus ; CléVacances affiche des séjours dès 70 €.</div></details>
+      <details><summary>Et pour un box de stockage ?</summary><div class="ans">Les Box Belross, à la même adresse (1D rue du Moulin), louent des containers neufs de 33 m³ à 120 € TTC par mois, tout compris, sans engagement (préavis de 15 jours), avec accès libre 24 h/24 et 7 j/7. Même numéro : 06 86 93 85 51.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <p class="kicker">Contact &amp; réservation</p>
+    <h2>Un appel, et c'est réservé</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Studios Belross</h3>
+        <a class="tel" href="tel:+33686938551">06 86 93 85 51</a>
+        <p>1 rue du Moulin (fiche tourisme : 1B rue du Moulin)<br />88510 Éloyes — Vosges, Grand Est</p>
+        <p>Les Box Belross : 1D rue du Moulin, même téléphone.<br />Siège de la SCI Belross (SIREN 790 140 909) : 25 rue de la Libération, 88510 Éloyes.</p>
+        <p>Coordonnées GPS : 48.095967, 6.613284</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px">
+          <a class="btn btn-forest" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.0959673,6.6132836" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+          <a class="btn btn-ghost" href="https://studios-belross.fr/" target="_blank" rel="noopener">Le site officiel actuel</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Demande de disponibilité</h3>
+        <p style="margin-bottom:16px">Remplissez, puis envoyez : le message part en SMS vers les Studios Belross, prêt à être expédié depuis votre téléphone.</p>
+        <form class="avail" id="availForm">
+          <div class="form-2">
+            <label>Votre nom<input type="text" id="avName" placeholder="Ex. : Marie Dupont" /></label>
+            <label>Studio souhaité
+              <select id="avStudio"><option>Le Cristal</option><option>Le Quartz</option><option>Le Rubis</option><option>Le Saphir</option><option>Les 4 studios (groupe)</option><option>Un box de stockage</option></select></label>
+          </div>
+          <div class="form-2">
+            <label>Date d'arrivée<input type="date" id="avDate" /></label>
+            <label>Nombre de nuits<input type="number" id="avNights" value="2" min="1" max="60" /></label>
+          </div>
+          <label>Message (facultatif)<textarea id="avMsg" placeholder="Précisions : horaires, vélos, séjour professionnel…"></textarea></label>
+          <div style="display:flex; flex-wrap:wrap; gap:10px">
+            <a class="btn btn-gold" id="avSms" href="sms:+33686938551">Envoyer par SMS</a>
+            <button type="button" class="btn btn-ghost" id="avCopy">Copier le message</button>
+          </div>
+          <p class="copied" id="avFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div style="margin-top:44px">
+      <h3 style="font-size:1.3rem; margin-bottom:12px">Sources de cette page</h3>
+      <ul class="sources">
+        <li>Site officiel <a href="https://studios-belross.fr/" target="_blank" rel="noopener">studios-belross.fr</a> — descriptions, équipements, tarifs « à partir de 80 € », philosophie et FAQ ; photos © Studios Belross, crédits Studio M.</li>
+        <li>Site officiel <a href="https://box.studios-belross.fr/" target="_blank" rel="noopener">box.studios-belross.fr</a> — Les Box Belross : 120 € TTC/mois, 33 m³, accès 24 h/24.</li>
+        <li><a href="https://de.francevelotourisme.com/accommodation/lodgings-and-furnished-rentals/studios-belross-2-personnes" target="_blank" rel="noopener">France Vélo Tourisme</a> — fiche DATAtourisme : adresse 1B rue du Moulin, téléphone, label Accueil Vélo.</li>
+        <li><a href="https://www.airbnb.com/eloyes-france/stays" target="_blank" rel="noopener">Airbnb Éloyes</a> et <a href="https://www.clevacances.com/en/thematiques/275-romantic-night" target="_blank" rel="noopener">CléVacances</a> — notes voyageurs publiques des studios.</li>
+        <li><a href="https://www.vosgesaventure.fr/fr/partenaires" target="_blank" rel="noopener">Vosges Aventure</a> — partenaire local référencant les Studios Belross ; <a href="https://data.inpi.fr/entreprises/790140909" target="_blank" rel="noopener">INPI</a> — identité de la SCI Belross.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WEB RENOV -->
+<section class="webrenov" id="webrenov">
+  <div class="wrap">
+    <p class="kicker">Web Rénov · Deuxième proposition</p>
+    <h2>Studios Belross, voici votre site version 2</h2>
+    <p class="lead">Vous aviez ouvert notre première maquette — voici la deuxième proposition : un site complet et vivant, construit avec vos vraies photos, vos quatre studios détaillés un par un, vos notes voyageurs publiques, vos tarifs officiels, votre activité Box de stockage, et un parcours de réservation qui aboutit sur votre téléphone. Si cette version vous convainc, elle peut devenir votre site, dès aujourd'hui.</p>
+    <div class="wr-cards">
+      <div class="wr-card">
+        <h3>Je commande mon site</h3>
+        <div class="price">299,90 €</div>
+        <p>Création du site — campagne standard. Ce design, vos contenus, votre nom de domaine : le site devient le vôtre.</p>
+        <a class="btn btn-stripe" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      </div>
+      <div class="wr-card">
+        <h3>Je prends mon abonnement</h3>
+        <div class="price">59,90 €<span style="font-size:1.1rem"> / mois</span></div>
+        <p>Hébergement, maintenance, mises à jour et accompagnement, mois après mois. Sans engagement de durée imposée par ce bouton : vous gardez la main.</p>
+        <a class="btn btn-stripe2" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+    </div>
+    <p style="margin-top:20px; color:rgba(255,255,255,.75); font-size:.92rem">Les deux étapes sont indépendantes : la création d'abord, l'abonnement ensuite — deux liens distincts, aucun doublon. Une question avant de décider ? Appelez Web Rénov via Clipia Studio au 07 51 88 06 50.</p>
+    <div class="signature">
+      <span><b>Web Rénov</b> par Clipia</span>
+      <span>Deuxième proposition — préparée pour les Studios Belross, Éloyes</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Studios Belross — 1 rue du Moulin, 88510 Éloyes · 06 86 93 85 51 · SCI Belross, SIREN 790 140 909</span>
+    <span>Page de démonstration « version 2 » réalisée par Web Rénov par Clipia — photos © Studios Belross / Studio M, sauf mentions d'ambiance.</span>
+  </div>
+</footer>
+
+<a class="call-float" href="tel:+33686938551">☎ 06 86 93 85 51</a>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+  <img id="lbImg" alt="" />
+  <div class="lb-bar"><span id="lbCaption"></span><button class="lb-close" id="lbClose">Fermer</button></div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  /* --- Studio explorer --- */
+  var studios = {
+    cristal: { name:"Le Cristal", img:"assets/cristal.jpg",
+      alt:"Plaque en inox « Le Cristal » au-dessus de la porte du studio",
+      caption:"La plaque du Cristal, à l'entrée du studio — photo réelle du site officiel",
+      desc:"Pour les amateurs de design contemporain : un espace raffiné et fonctionnel au cœur des Vosges, à l'ambiance chaleureuse, avec balcon et climatisation. L'emplacement idéal pour explorer les activités de la région.",
+      note:"Balcon · annonce Booking.com",
+      feat:["Balcon privé","Climatisation réversible","Lit 160 × 200 en mezzanine","Canapé-lit 140 × 190","Cuisine équipée : four, lave-vaisselle, micro-ondes","Lave-linge et sèche-linge"],
+      link:"https://studios-belross.fr/les-studios/le-cristal/" },
+    quartz: { name:"Le Quartz", img:"assets/quartz.jpg",
+      alt:"Plaque en inox « Le Quartz » au-dessus de la porte du studio",
+      caption:"La plaque du Quartz, à l'entrée du studio — photo réelle du site officiel",
+      desc:"Une touche d'élégance : le Quartz, niché au cœur des Vosges, joue l'ambiance chaleureuse avec une literie haut de gamme et une cuisine équipée. Sur Airbnb, ses voyageurs lui donnent la note maximale.",
+      note:"Airbnb : 5,0/5 · 12 avis",
+      feat:["Literie haut de gamme 160 × 200","Canapé-lit 140 × 190","Cuisine entièrement équipée","WiFi fibre haut débit","Climatisation","Studio insonorisé"],
+      link:"https://studios-belross.fr/les-studios/le-quartz/" },
+    rubis: { name:"Le Rubis", img:"assets/rubis.jpg",
+      alt:"Plaque en inox « Le Rubis » au-dessus de la porte du studio",
+      caption:"La plaque du Rubis, à l'entrée du studio — photo réelle du site officiel",
+      desc:"Là où confort et praticité se rejoignent : une atmosphère intimiste et accueillante, un emplacement central à quelques pas des commerces et des sentiers. Le mieux noté des quatre sur Airbnb, à égalité.",
+      note:"Airbnb : 5,0/5 · 21 avis",
+      feat:["Ambiance intimiste","Lit 160 × 200, linge hôtelier Linvosges","Salon avec TV écran plat","Cuisine entièrement équipée","À deux pas du centre d'Éloyes","WiFi fibre haut débit"],
+      link:"https://studios-belross.fr/les-studios/le-rubis/" },
+    saphir: { name:"Le Saphir", img:"assets/saphir.jpg",
+      alt:"Plaque en inox « Le Saphir » au-dessus de la porte du studio",
+      caption:"La plaque du Saphir, à l'entrée du studio — photo réelle du site officiel",
+      desc:"Un véritable refuge proche de toutes commodités, à l'ambiance particulièrement esthétique — c'est lui que l'on voit dans la galerie, avec son mur à tasseaux noirs et sa salle de bain effet marbre. Le plus commenté des quatre.",
+      note:"Airbnb : 4,97/5 · 30 avis",
+      feat:["Salle de bain effet marbre","Peignoir et linge Linvosges brodé","Lit 160 × 200 en mezzanine","Canapé-lit 140 × 190","Cuisine entièrement équipée","Proche de toutes commodités"],
+      link:"https://studios-belross.fr/les-studios/le-saphir/" }
+  };
+  var img=document.getElementById('studioImg'), cap=document.getElementById('studioCaption'),
+      nm=document.getElementById('studioName'), ds=document.getElementById('studioDesc'),
+      nt=document.getElementById('studioNote'), ft=document.getElementById('studioFeat'),
+      lk=document.getElementById('studioLink');
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      var s=studios[tab.getAttribute('data-studio')];
+      img.src=s.img; img.alt=s.alt; cap.textContent=s.caption;
+      nm.textContent=s.name; ds.textContent=s.desc; nt.textContent=s.note; lk.href=s.link;
+      ft.innerHTML=s.feat.map(function(f){ return '<li>'+f+'</li>'; }).join('');
+      var sel=document.getElementById('estStudio'); if(sel) sel.value=s.name;
+      var av=document.getElementById('avStudio'); if(av) av.value=s.name;
+    });
+  });
+
+  /* --- Estimator --- */
+  var nights=document.getElementById('estNights'), count=document.getElementById('estCount'),
+      total=document.getElementById('estTotal'), detail=document.getElementById('estDetail'),
+      estStudio=document.getElementById('estStudio');
+  function calc(){
+    var n=Math.max(1, parseInt(nights.value,10)||1), c=parseInt(count.value,10)||1;
+    var t=80*n*c;
+    total.textContent=t.toLocaleString('fr-FR')+' €';
+    detail.textContent=n+' nuit'+(n>1?'s':'')+' × '+c+' studio'+(c>1?'s':'')+' × 80 € — '+estStudio.value+', petit-déjeuner inclus';
+  }
+  [nights,count,estStudio].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  calc();
+
+  /* --- Gallery filter + lightbox --- */
+  var dlg=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCaption');
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      document.querySelectorAll('.gitem').forEach(function(it){
+        it.hidden = !(f==='all' || it.getAttribute('data-cat')===f);
+      });
+    });
+  });
+  document.querySelectorAll('.gitem').forEach(function(it){
+    it.addEventListener('click', function(){
+      var im=it.querySelector('img'), sp=it.querySelector('span');
+      lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=sp?sp.textContent:'';
+      if(dlg.showModal) dlg.showModal();
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+
+  /* --- Availability SMS --- */
+  var avName=document.getElementById('avName'), avStudio=document.getElementById('avStudio'),
+      avDate=document.getElementById('avDate'), avNights=document.getElementById('avNights'),
+      avMsg=document.getElementById('avMsg'), avSms=document.getElementById('avSms'),
+      feedback=document.getElementById('avFeedback');
+  function buildMsg(){
+    var parts=['Bonjour Studios Belross,'];
+    var who=avName.value.trim(); if(who) parts.push('je suis '+who+'.');
+    var d=avDate.value ? new Date(avDate.value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long', day:'numeric', month:'long', year:'numeric'}) : 'à définir';
+    parts.push('Je souhaite réserver '+avStudio.value+' à partir du '+d+', pour '+(avNights.value||'2')+' nuit(s). Est-ce disponible ?');
+    var extra=avMsg.value.trim(); if(extra) parts.push(extra);
+    return parts.join(' ');
+  }
+  function refreshSms(){ avSms.href='sms:+33686938551?&body='+encodeURIComponent(buildMsg()); }
+  [avName,avStudio,avDate,avNights,avMsg].forEach(function(el){ el.addEventListener('input',refreshSms); el.addEventListener('change',refreshSms); });
+  refreshSms();
+  document.getElementById('avCopy').addEventListener('click', function(){
+    var txt=buildMsg();
+    function done(){ feedback.textContent='Message copié — collez-le dans votre application SMS ou e-mail.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ feedback.textContent=txt; }); }
+    else { feedback.textContent=txt; }
+  });
+
+  /* --- Reveal on scroll --- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('on'); });
+  }
+})();
+</script>
+</body>
+</html>
