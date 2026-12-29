@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gîte Emilon — Grandcamp-Maisy · Maison à 300 m de la mer, 5 personnes</title>
+<meta name="description" content="Gîte Emilon à Grandcamp-Maisy (Calvados) : maison de location meublée de tourisme à 300 mètres de la mer, 2 chambres, jusqu'à 5 personnes, cour fermée. Entre Omaha Beach, Utah Beach et la Pointe du Hoc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f4ee; --bg2:#efe9dd; --card:#fffdf8; --ink:#1c2b33; --ink2:#4a5a63;
+  --line:#ddd3c0; --marine:#0e4d5c; --marine2:#083845; --sable:#c9a86a; --sable2:#a9873f;
+  --accent:#0e7d8c; --shadow:0 10px 34px rgba(14,50,64,.13);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1a20; --bg2:#0e222a; --card:#122a33; --ink:#eef3f0; --ink2:#b9c8cc;
+    --line:#27424c; --marine:#7fc4cf; --marine2:#a8d8de; --sable:#d9bc7f; --sable2:#d9bc7f;
+    --accent:#4db6c4; --shadow:0 10px 34px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.12}
+img{max-width:100%;display:block}
+a{color:var(--marine)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head .k{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable2);font-weight:600;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:600}
+.sec-head p{color:var(--ink2);margin-top:10px}
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,32,42,.28) 0%,rgba(4,32,42,.05) 40%,rgba(4,32,42,.78) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:110px 0 46px}
+.hero .k{letter-spacing:.26em;text-transform:uppercase;font-size:.85rem;font-weight:600;color:#f3d9a4}
+.hero h1{font-size:clamp(3rem,9vw,5.6rem);font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{font-size:clamp(1.05rem,2.6vw,1.35rem);max-width:640px;margin-top:10px;color:#eef6f4}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hbadge{background:rgba(6,42,54,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:600;font-size:1.02rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease, box-shadow .15s ease;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-call{background:#fff;color:#083845}
+.btn-gold{background:var(--sable);color:#231a05}
+.btn-outline{border-color:#fff;color:#fff;background:rgba(6,42,54,.35)}
+.btn-marine{background:var(--marine);color:#fff}
+@media (prefers-color-scheme: dark){.btn-marine{color:#06222b}}
+.btn-ghost{border-color:var(--marine);color:var(--marine);background:transparent}
+.hero-note{margin-top:16px;font-size:.88rem;color:#d8e6e3}
+.stats{background:var(--marine2);color:#fff}
+@media (prefers-color-scheme: dark){.stats{background:#0e2a33}}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px;padding-bottom:30px;text-align:center}
+.stat b{font-family:'Cormorant Garamond',serif;font-size:2rem;display:block;color:#f3d9a4}
+.stat span{font-size:.92rem;color:#cfe0dc}
+@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:.98rem;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--marine);border-color:var(--marine);color:#fff}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#06222b}}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.panel.on{display:grid;grid-template-columns:1.05fr 1fr}
+.panel img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.panel-txt{padding:30px}
+.panel-txt h3{font-size:1.7rem;margin-bottom:10px}
+.panel-txt p{color:var(--ink2)}
+.panel-txt ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.panel-txt li{padding-left:26px;position:relative}
+.panel-txt li::before{content:"—";position:absolute;left:0;color:var(--sable2);font-weight:600}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 9px;margin-bottom:12px}
+.tag-reel{background:#dcefe4;color:#14532d}
+.tag-amb{background:#f3e8cf;color:#6b5312}
+@media (prefers-color-scheme: dark){.tag-reel{background:#173d2a;color:#9fe0bb}.tag-amb{background:#3d3417;color:#ecd28e}}
+@media(max-width:820px){.panel.on{grid-template-columns:1fr}.panel img{min-height:220px;max-height:300px}}
+.equip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.eq b{display:block;font-size:1.02rem;margin-bottom:4px}
+.eq span{color:var(--ink2);font-size:.93rem}
+@media(max-width:900px){.equip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.equip{grid-template-columns:1fr}}
+.tarifs{background:var(--bg2)}
+.tarif-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.tarif-grid{grid-template-columns:1fr}}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.tcard h3{font-size:1.55rem;margin-bottom:12px}
+.price-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.price-row:last-of-type{border-bottom:none}
+.price-row b{white-space:nowrap}
+.price-row span{color:var(--ink2)}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:8px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--marine);background:transparent;color:var(--marine);font-size:1.4rem;cursor:pointer;line-height:1}
+.stepper output{font-size:1.3rem;font-weight:600;min-width:120px;text-align:center}
+.calc label{display:block;font-weight:600;margin:16px 0 4px}
+.checkline{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;margin-top:10px;background:var(--card)}
+.checkline input{width:22px;height:22px;accent-color:var(--marine)}
+.calc-total{margin-top:20px;background:var(--bg2);border-radius:12px;padding:16px 18px;font-size:1.05rem}
+.calc-total b{font-size:1.35rem;color:var(--marine)}
+.small{font-size:.88rem;color:var(--ink2)}
+.day{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.day{grid-template-columns:1fr}}
+.moment{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.moment .h{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--sable2)}
+.moment h3{font-size:1.3rem;margin:4px 0 8px}
+.moment p{color:var(--ink2);font-size:.97rem}
+.around{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.around{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.around{grid-template-columns:1fr}}
+.place{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.place img{height:190px;width:100%;object-fit:cover}
+.place div{padding:20px}
+.place h3{font-size:1.35rem;margin-bottom:6px}
+.place .dist{font-weight:600;color:var(--accent);font-size:.92rem}
+.place p{color:var(--ink2);font-size:.96rem;margin-top:6px}
+.gal-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gitem{position:relative;border:none;padding:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;min-height:44px;font-family:inherit}
+.gitem img{height:210px;width:100%;object-fit:cover;transition:transform .3s ease}
+.gitem:hover img{transform:scale(1.05)}
+.gitem figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(4,32,42,.85));color:#fff;text-align:left;padding:26px 12px 10px;font-size:.88rem}
+.gitem .tag{position:absolute;top:10px;left:10px;margin:0;z-index:2}
+.gitem.hide{display:none}
+.lb{position:fixed;inset:0;background:rgba(3,20,27,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+.lb.on{display:flex}
+.lb figure{max-width:920px;width:100%;text-align:center}
+.lb img{max-height:76vh;width:auto;max-width:100%;margin:0 auto;border-radius:12px}
+.lb figcaption{color:#e8f1ef;margin-top:14px}
+.lb .lb-close{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:1.5rem;cursor:pointer}
+.resa{background:var(--marine2);color:#fff}
+@media (prefers-color-scheme: dark){.resa{background:#0e2a33}}
+.resa h2{color:#fff}
+.resa .sec-head p{color:#cfe0dc}
+.resa-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.resa-grid{grid-template-columns:1fr}}
+.resa form{display:grid;gap:14px}
+.resa label{font-weight:600;font-size:.95rem;display:block}
+.resa input,.resa select,.resa textarea{width:100%;margin-top:6px;padding:13px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:1rem;min-height:48px}
+.resa option{color:#122}
+.sms-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius);padding:24px}
+.sms-box pre{white-space:pre-wrap;font-family:inherit;font-size:.98rem;line-height:1.55;min-height:170px}
+.sms-box .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;padding:18px 20px;font-weight:600;min-height:48px}
+details p{padding:0 20px 18px;color:var(--ink2)}
+.sources{background:var(--bg2)}
+.sources ul{list-style:none;display:grid;gap:10px;max-width:860px}
+.sources li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.sources a{font-weight:600}
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.big-tel{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3rem);font-weight:700;color:var(--marine);text-decoration:none;display:inline-block;margin:8px 0}
+.wr{background:linear-gradient(150deg,#0a2e3c,#0e4d5c 55%,#14606f);color:#fff}
+.wr h2{color:#fff;font-size:clamp(1.9rem,4.5vw,2.6rem)}
+.wr p{color:#d7e7e3;max-width:680px}
+.wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+@media(max-width:760px){.wr-grid{grid-template-columns:1fr}}
+.wr-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:28px}
+.wr-card .price{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:#f3d9a4}
+.wr-card h3{font-size:1.45rem;margin-bottom:6px}
+.wr-card p{font-size:.97rem;margin-bottom:18px}
+.wr .btn{width:100%}
+footer{padding:34px 0 120px;text-align:center;color:var(--ink2);font-size:.93rem}
+footer .sig{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--ink)}
+.sticky-call{position:fixed;left:14px;right:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),14px));z-index:50;display:none}
+.sticky-call a{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+@media(max-width:760px){.sticky-call{display:block}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="assets/port-aerien.jpg" alt="Vue aérienne réelle de Grandcamp-Maisy : le port, les plages et le village, à quelques rues du gîte Emilon">
+  <div class="hero-in wrap">
+    <p class="k">Grandcamp-Maisy · Calvados · Normandie</p>
+    <h1>Gîte Emilon</h1>
+    <p class="sub">Une maison de village à <strong>300 mètres de la mer</strong>, dans une impasse calme et ensoleillée — entre le port de pêche, Omaha Beach, Utah Beach et la Pointe du Hoc.</p>
+    <div class="hero-badges">
+      <span class="hbadge">🏠 Maison entière · meublé de tourisme</span>
+      <span class="hbadge">👥 Jusqu'à 5 personnes</span>
+      <span class="hbadge">🛏️ 2 chambres à l'étage</span>
+      <span class="hbadge">🌊 Mer à 300 m</span>
+      <span class="hbadge">☀️ Cour fermée avec parasol</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-call" href="tel:+33626272824">📞 Appeler le 06 26 27 28 24</a>
+      <a class="btn btn-outline" href="#maison">Découvrir la maison</a>
+      <a class="btn btn-gold" href="#reservation">Demander une disponibilité</a>
+    </div>
+    <p class="hero-note">Photo : Grandcamp-Maisy vue du ciel — le port et les plages, à quelques minutes à pied du gîte.</p>
+  </div>
+</header>
+
+<div class="stats" aria-label="Le gîte en chiffres">
+  <div class="wrap">
+    <div class="stat"><b>300 m</b><span>de la mer</span></div>
+    <div class="stat"><b>5</b><span>personnes maximum</span></div>
+    <div class="stat"><b>2</b><span>chambres à l'étage</span></div>
+    <div class="stat"><b>2</b><span>niveaux de maison</span></div>
+  </div>
+</div>
+
+<section id="maison">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">La maison</p>
+      <h2>Visite pièce par pièce</h2>
+      <p>Tout ce qui suit vient de la fiche officielle du gîte (Office de Tourisme Isigny-Omaha, via DATAtourisme). Choisissez une pièce : rez-de-chaussée pour vivre et cuisiner, étage pour dormir.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Pièces du gîte">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-vie">Pièce de vie</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-cuisine">Cuisine équipée</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-ch1">Chambre double</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-ch2">Chambre lits superposés</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-douche">Salle de douche</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-cour">Cour fermée</button>
+    </div>
+
+    <article class="panel on" id="p-vie">
+      <img src="assets/sejour.jpg" alt="Ambiance : pièce de vie lumineuse ouvrant sur une terrasse face à la mer">
+      <div class="panel-txt">
+        <span class="tag tag-amb">Photo d'ambiance</span>
+        <h3>La pièce de vie, au rez-de-chaussée</h3>
+        <p>Le rez-de-chaussée réunit la cuisine équipée et la pièce de vie : on y mange, on s'y repose après la plage, on y prépare la journée du lendemain.</p>
+        <ul>
+          <li>Table à manger et chaises</li>
+          <li>Canapé-lit (le 5ᵉ couchage de la maison)</li>
+          <li>Télévision</li>
+          <li>Ouverte sur la cuisine équipée</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="p-cuisine">
+      <img src="assets/sejour.jpg" alt="Ambiance : séjour et coin repas d'une maison de bord de mer">
+      <div class="panel-txt">
+        <span class="tag tag-amb">Photo d'ambiance</span>
+        <h3>La cuisine équipée</h3>
+        <p>De quoi cuisiner vraiment — y compris le retour du marché aux poissons de Grandcamp-Maisy, l'un des grands ports de pêche de la côte normande.</p>
+        <ul>
+          <li>Plaque à induction et four</li>
+          <li>Réfrigérateur et four micro-ondes</li>
+          <li>Cafetière, bouilloire, grille-pain</li>
+          <li>Équipement complet pour 5 personnes</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="p-ch1">
+      <img src="assets/chambre.jpg" alt="Ambiance : chambre cosy d'une maison de vacances">
+      <div class="panel-txt">
+        <span class="tag tag-amb">Photo d'ambiance</span>
+        <h3>Chambre 1 — le lit double</h3>
+        <p>À l'étage, la première chambre accueille les parents ou le couple, au calme de l'impasse.</p>
+        <ul>
+          <li>Lit double 140 × 200</li>
+          <li>À l'étage, loin de la pièce de vie</li>
+          <li>Linge de lit possible sur demande (12 € par lit)</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="p-ch2">
+      <img src="assets/chambre.jpg" alt="Ambiance : chambre avec lits superposés pour les enfants">
+      <div class="panel-txt">
+        <span class="tag tag-amb">Photo d'ambiance</span>
+        <h3>Chambre 2 — les lits superposés</h3>
+        <p>La chambre des enfants (ou des amis) : les lits superposés, c'est toujours l'aventure — surtout à 300 mètres de la plage.</p>
+        <ul>
+          <li>Lits superposés 90 × 200</li>
+          <li>À l'étage, à côté de la chambre double</li>
+          <li>Avec le canapé-lit du séjour : 5 couchages au total</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="p-douche">
+      <img src="assets/chambre.jpg" alt="Ambiance : intérieur soigné d'une maison de vacances">
+      <div class="panel-txt">
+        <span class="tag tag-amb">Photo d'ambiance</span>
+        <h3>Salle de douche &amp; machine à laver</h3>
+        <p>La douche chaude au retour de plage, et la machine à laver pour les serviettes et les maillots : le détail qui change un séjour en famille.</p>
+        <ul>
+          <li>Salle de douche</li>
+          <li>WC</li>
+          <li>Machine à laver sur place</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="p-cour">
+      <img src="assets/port-bateaux.jpg" alt="Photo réelle du port de Grandcamp-Maisy et de ses bateaux">
+      <div class="panel-txt">
+        <span class="tag tag-reel">Lieu réel · le port</span>
+        <h3>La cour fermée, côté soleil</h3>
+        <p>Devant la maison, une cour fermée et ensoleillée : les enfants jouent en sécurité, les affaires de plage restent à l'abri.</p>
+        <ul>
+          <li>Cour fermée, table et chaises</li>
+          <li>Fauteuils et parasol fournis</li>
+          <li>Impasse calme, sans circulation de passage</li>
+          <li>Le port de pêche à quelques minutes à pied</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Équipements</p>
+      <h2>Tout est prévu, jusqu'à 5 personnes</h2>
+      <p>Chaque équipement ci-dessous figure dans la fiche officielle du gîte — rien n'est ajouté.</p>
+    </div>
+    <div class="equip">
+      <div class="eq"><b>🍳 Cuisine complète</b><span>Induction, four, frigo, micro-ondes, cafetière, bouilloire, grille-pain.</span></div>
+      <div class="eq"><b>📺 Pièce de vie</b><span>Table à manger, chaises, canapé-lit et télévision.</span></div>
+      <div class="eq"><b>🛏️ Lit double 140 × 200</b><span>Chambre 1, à l'étage.</span></div>
+      <div class="eq"><b>🛏️ Lits superposés 90 × 200</b><span>Chambre 2, à l'étage.</span></div>
+      <div class="eq"><b>🚿 Salle de douche</b><span>Avec WC.</span></div>
+      <div class="eq"><b>🧺 Machine à laver</b><span>Sur place, dans la maison.</span></div>
+      <div class="eq"><b>☀️ Cour fermée</b><span>Table, chaises, fauteuils et parasol.</span></div>
+      <div class="eq"><b>🧹 Option ménage</b><span>38 € — pour partir sans y penser.</span></div>
+      <div class="eq"><b>🛌 Linge de lit</b><span>Fourni sur demande : 12 € par lit.</span></div>
+      <div class="eq"><b>🐾 Animaux</b><span>Acceptés sous condition — demandez à l'appel.</span></div>
+      <div class="eq"><b>🌊 Mer à 300 m</b><span>Plage et digue à pied, sans voiture.</span></div>
+      <div class="eq"><b>⚓ Port de pêche</b><span>À quelques minutes à pied, dans le village.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Tarifs &amp; options</p>
+      <h2>Les prix publics, sans surprise</h2>
+      <p>Le tarif de location de la maison n'est pas publié en ligne : il se confirme simplement à l'appel, selon vos dates. En revanche, les options de la fiche officielle sont publiques — les voici, avec un petit calculateur pour préparer votre budget.</p>
+    </div>
+    <div class="tarif-grid">
+      <div class="tcard">
+        <h3>Ce que dit la fiche officielle</h3>
+        <div class="price-row"><span>Location de la maison (jusqu'à 5 pers.)</span><b>Sur demande à l'appel</b></div>
+        <div class="price-row"><span>Linge de lit fourni, par lit</span><b>12 €</b></div>
+        <div class="price-row"><span>Option ménage de fin de séjour</span><b>38 €</b></div>
+        <div class="price-row"><span>Animaux</span><b>Acceptés sous condition</b></div>
+        <div class="price-row"><span>Capacité maximum</span><b>5 personnes</b></div>
+        <p class="small" style="margin-top:14px">Source : fiche « Gîte Emilon » fournie par l'Office de Tourisme Isigny-Omaha (DATAtourisme, mise à jour de la source le 21/09/2026). Aucun autre tarif n'est affiché : mieux vaut un appel de deux minutes qu'un prix inventé.</p>
+        <p style="margin-top:16px"><a class="btn btn-marine" href="tel:+33626272824">📞 Demander le tarif de mes dates</a></p>
+      </div>
+      <div class="tcard calc">
+        <h3>Estimez vos options</h3>
+        <label for="nbLits">Linge de lit — nombre de lits (12 € / lit)</label>
+        <div class="stepper">
+          <button type="button" id="litMinus" aria-label="Retirer un lit">−</button>
+          <output id="nbLitsOut">2 lits · 24 €</output>
+          <button type="button" id="litPlus" aria-label="Ajouter un lit">+</button>
+        </div>
+        <label class="checkline"><input type="checkbox" id="optMenage"> Option ménage de fin de séjour — 38 €</label>
+        <label class="checkline"><input type="checkbox" id="optAnimal"> Je viens avec un animal (accepté sous condition — à confirmer à l'appel, sans prix public)</label>
+        <div class="calc-total">Total des options connues : <b id="calcTotal">24 €</b><br><span class="small">Hors tarif de location, confirmé à l'appel selon vos dates.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Le séjour</p>
+      <h2>Une journée au Gîte Emilon</h2>
+      <p>Le rythme d'un village de pêcheurs, à pied depuis la maison.</p>
+    </div>
+    <div class="day">
+      <div class="moment"><span class="h">8 h</span><h3>Le port s'éveille</h3><p>Café dans la cour ensoleillée, puis descente au port : les bateaux rentrent, la halle aux poissons ouvre. Grandcamp-Maisy compte parmi les grands ports de pêche de la côte — coquilles Saint-Jacques, bulots, soles selon la saison.</p></div>
+      <div class="moment"><span class="h">11 h</span><h3>La plage, à 300 mètres</h3><p>Serviette sur l'épaule, on y est en quelques minutes à pied. Baignade, pêche à pied à marée basse, ou simple marche sur la digue face à la Baie des Veys.</p></div>
+      <div class="moment"><span class="h">14 h</span><h3>Mémoire ou grand air</h3><p>Après-midi au choix : la Pointe du Hoc et ses falaises, Omaha Beach, les parcs à huîtres de la Baie des Veys, ou la Vélomaritime à vélo le long des falaises du Bessin.</p></div>
+      <div class="moment"><span class="h">17 h</span><h3>Retour au calme</h3><p>Douche chaude, machine pour les affaires de plage, apéritif dans la cour fermée pendant que les enfants rejouent leur journée.</p></div>
+      <div class="moment"><span class="h">19 h</span><h3>On cuisine le port</h3><p>Le poisson du marché passe à la plaque à induction, le four chauffe, la table de la pièce de vie se dresse pour cinq.</p></div>
+      <div class="moment"><span class="h">22 h</span><h3>L'impasse s'endort</h3><p>Pas de circulation de passage : juste le silence d'une impasse de village, et l'air de la mer à 300 mètres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Autour du gîte</p>
+      <h2>Au cœur des plages du Débarquement</h2>
+      <p>Grandcamp-Maisy est le point de départ idéal du secteur : entre Utah Beach à l'ouest et Omaha Beach à l'est, avec la Pointe du Hoc entre les deux. Distances données à titre indicatif depuis le village.</p>
+    </div>
+    <div class="around">
+      <article class="place">
+        <img src="assets/port-aerien.jpg" alt="Vue aérienne réelle de Grandcamp-Maisy, son port et ses plages">
+        <div><h3>Le port &amp; la plage de Grandcamp</h3><span class="dist">À pied · plage à 300 m du gîte</span>
+        <p>Port de pêche et de plaisance, halle aux poissons, marché, digue-promenade : la vie du village, à quelques rues de l'impasse Jean Bart.</p></div>
+      </article>
+      <article class="place">
+        <img src="assets/pointe-hoc.jpg" alt="Photo réelle de la Pointe du Hoc et de ses cratères, Normandie">
+        <div><h3>La Pointe du Hoc</h3><span class="dist">≈ 10 min en voiture</span>
+        <p>Le promontoire pris d'assaut par les Rangers le 6 juin 1944 : falaises de 30 mètres, cratères et bunkers restés en l'état. L'Office de Tourisme y propose aussi des sorties en kayak et en bateau.</p></div>
+      </article>
+      <article class="place">
+        <img src="assets/omaha.jpg" alt="Photo réelle d'Omaha Beach, Normandie">
+        <div><h3>Omaha Beach</h3><span class="dist">13 km par la Vélomaritime</span>
+        <p>La plus célèbre des plages du Débarquement, à Vierville-sur-Mer. La voie verte de la Liberté y mène à vélo, 13 km le long des falaises du Bessin, au-dessus des plages.</p></div>
+      </article>
+      <article class="place">
+        <img src="assets/huitres.jpg" alt="Photo réelle des parcs à huîtres de Grandcamp-Maisy, Baie des Veys">
+        <div><h3>Les parcs à huîtres de la Baie des Veys</h3><span class="dist">Au départ du village</span>
+        <p>Visites des parcs à huîtres à pied ou en attelage tiré par des chevaux : une découverte gourmande de la baie, paradis des oiseaux et terre des huîtres d'Isigny.</p></div>
+      </article>
+      <article class="place">
+        <img src="assets/baie-veys.jpg" alt="Photo réelle : huîtres de la Baie des Veys">
+        <div><h3>Utah Beach &amp; Sainte-Mère-Église</h3><span class="dist">Vers l'ouest, en voiture</span>
+        <p>L'autre plage américaine du Débarquement et le village du parachutiste accroché au clocher : la suite logique d'une journée de mémoire commencée à la Pointe du Hoc.</p></div>
+      </article>
+      <article class="place">
+        <img src="assets/port-bateaux.jpg" alt="Photo réelle des bateaux du port de Grandcamp-Maisy">
+        <div><h3>Voile, pêche &amp; balades en mer</h3><span class="dist">Au port de Grandcamp</span>
+        <p>École de voile Cap 21 (planche, catamaran, paddle, kayak), sorties pêche et navigation vers la Pointe du Hoc, longe-côte et cerfs-volants : le programme de l'Office de Tourisme Isigny-Omaha, au départ du port.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="galerie">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Galerie</p>
+      <h2>Grandcamp-Maisy en images</h2>
+      <p>Le gîte n'a pas de galerie publique : les photos des <strong>lieux réels</strong> montrent Grandcamp-Maisy et ses alentours tels qu'ils sont ; les photos <strong>d'ambiance</strong> illustrent l'esprit de la maison et seront remplacées par les vraies photos du gîte. Chaque image est légendée.</p>
+    </div>
+    <div class="gal-filters" role="group" aria-label="Filtrer la galerie">
+      <button class="tab" data-filter="all" aria-selected="true">Tout</button>
+      <button class="tab" data-filter="reel" aria-selected="false">Lieux réels</button>
+      <button class="tab" data-filter="ambiance" aria-selected="false">Ambiance</button>
+    </div>
+    <div class="gal" id="gal">
+      <button class="gitem" data-cat="reel" data-full="assets/port-aerien.jpg" data-cap="Lieu réel — Grandcamp-Maisy vue du ciel : le port, les plages et le village."><img src="assets/port-aerien.jpg" alt="Vue aérienne de Grandcamp-Maisy"><span class="tag tag-reel">Lieu réel</span><figcaption>Grandcamp-Maisy vue du ciel</figcaption></button>
+      <button class="gitem" data-cat="reel" data-full="assets/port-bateaux.jpg" data-cap="Lieu réel — Les bateaux du port de Grandcamp-Maisy, à quelques minutes à pied du gîte."><img src="assets/port-bateaux.jpg" alt="Bateaux du port de Grandcamp-Maisy"><span class="tag tag-reel">Lieu réel</span><figcaption>Le port de Grandcamp-Maisy</figcaption></button>
+      <button class="gitem" data-cat="reel" data-full="assets/pointe-hoc.jpg" data-cap="Lieu réel — La Pointe du Hoc, à environ 10 minutes en voiture."><img src="assets/pointe-hoc.jpg" alt="La Pointe du Hoc"><span class="tag tag-reel">Lieu réel</span><figcaption>La Pointe du Hoc</figcaption></button>
+      <button class="gitem" data-cat="reel" data-full="assets/omaha.jpg" data-cap="Lieu réel — Omaha Beach, 13 km par la Vélomaritime."><img src="assets/omaha.jpg" alt="Omaha Beach"><span class="tag tag-reel">Lieu réel</span><figcaption>Omaha Beach</figcaption></button>
+      <button class="gitem" data-cat="reel" data-full="assets/huitres.jpg" data-cap="Lieu réel — Les parcs à huîtres de Grandcamp-Maisy, Baie des Veys."><img src="assets/huitres.jpg" alt="Parcs à huîtres de Grandcamp-Maisy"><span class="tag tag-reel">Lieu réel</span><figcaption>Parcs à huîtres, Baie des Veys</figcaption></button>
+      <button class="gitem" data-cat="reel" data-full="assets/baie-veys.jpg" data-cap="Lieu réel — Huîtres de la Baie des Veys."><img src="assets/baie-veys.jpg" alt="Huîtres de la Baie des Veys"><span class="tag tag-reel">Lieu réel</span><figcaption>Huîtres de la Baie des Veys</figcaption></button>
+      <button class="gitem" data-cat="ambiance" data-full="assets/sejour.jpg" data-cap="Ambiance — Pièce de vie d'une maison de bord de mer (photo d'illustration, pas le gîte)."><img src="assets/sejour.jpg" alt="Ambiance : pièce de vie bord de mer"><span class="tag tag-amb">Ambiance</span><figcaption>Ambiance · pièce de vie</figcaption></button>
+      <button class="gitem" data-cat="ambiance" data-full="assets/chambre.jpg" data-cap="Ambiance — Chambre à lits superposés d'une maison de vacances (photo d'illustration, pas le gîte)."><img src="assets/chambre.jpg" alt="Ambiance : chambre lits superposés"><span class="tag tag-amb">Ambiance</span><figcaption>Ambiance · lits superposés</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <figure><img id="lbImg" src="assets/port-aerien.jpg" alt="Photo agrandie"><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<section class="resa" id="reservation">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k" style="color:#f3d9a4">Réservation</p>
+      <h2>Demander une disponibilité</h2>
+      <p>Le gîte se réserve au téléphone — un contact direct, sans plateforme ni commission. Préparez votre demande ici : le message se rédige tout seul, prêt à être envoyé par SMS ou lu à l'appel.</p>
+    </div>
+    <div class="resa-grid">
+      <form id="resaForm">
+        <label>Votre nom<input type="text" id="fNom" placeholder="Ex. : Marie Dupont" autocomplete="name"></label>
+        <label>Date d'arrivée<input type="date" id="fArr"></label>
+        <label>Date de départ<input type="date" id="fDep"></label>
+        <label>Nombre de personnes
+          <select id="fPers"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label>Options souhaitées
+          <select id="fOpt">
+            <option value="Aucune option précisée">Aucune option précisée</option>
+            <option value="Linge de lit demandé">Linge de lit (12 € / lit)</option>
+            <option value="Option ménage demandée">Option ménage (38 €)</option>
+            <option value="Linge de lit + option ménage demandés">Linge de lit + ménage</option>
+            <option value="Je viens avec un animal (à confirmer)">Avec un animal (à confirmer)</option>
+          </select>
+        </label>
+        <label>Un mot de plus ?<textarea id="fMsg" rows="3" placeholder="Question, heure d'arrivée, poussette, vélos…"></textarea></label>
+      </form>
+      <div class="sms-box">
+        <h3 class="serif" style="font-size:1.5rem;margin-bottom:12px">Votre message, prêt à envoyer</h3>
+        <pre id="smsText"></pre>
+        <div class="row">
+          <a class="btn btn-gold" id="smsSend" href="sms:+33626272824">💬 Envoyer par SMS</a>
+          <button class="btn btn-outline" type="button" id="copyBtn">📋 Copier le message</button>
+          <a class="btn btn-call" href="tel:+33626272824">📞 Appeler plutôt</a>
+        </div>
+        <p class="small" style="color:#cfe0dc;margin-top:14px" id="copyOk" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Questions fréquentes</p>
+      <h2>Avant d'appeler</h2>
+      <p>Les réponses viennent de la fiche officielle du gîte. Pour le reste, un appel règle tout.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Combien de personnes le gîte peut-il accueillir ?</summary><p>5 personnes maximum : un lit double 140 × 200, des lits superposés 90 × 200 à l'étage, et un canapé-lit dans la pièce de vie.</p></details>
+      <details><summary>À quelle distance est la mer ?</summary><p>La maison est à 300 mètres de la mer, dans une impasse calme et ensoleillée de Grandcamp-Maisy. Plage, digue et port se font à pied.</p></details>
+      <details><summary>Le linge de lit est-il fourni ?</summary><p>Il est fourni sur demande, à 12 € par lit (tarif de la fiche officielle). Pensez à le préciser lors de la réservation.</p></details>
+      <details><summary>Peut-on éviter le ménage de fin de séjour ?</summary><p>Oui : l'option ménage est proposée à 38 €.</p></details>
+      <details><summary>Les animaux sont-ils acceptés ?</summary><p>Oui, sous condition : signalez-le à l'appel pour confirmation avant de réserver.</p></details>
+      <details><summary>La cuisine permet-elle de vrais repas ?</summary><p>Oui : plaque à induction, four, réfrigérateur, micro-ondes, cafetière, bouilloire et grille-pain — de quoi préparer le poisson du marché du port.</p></details>
+      <details><summary>Y a-t-il une machine à laver ?</summary><p>Oui, sur place, avec la salle de douche et les WC.</p></details>
+      <details><summary>Comment réserver et connaître le tarif ?</summary><p>Le tarif de location n'est pas publié en ligne : il dépend de vos dates et se confirme au 06 26 27 28 24. La réservation se fait directement avec le gîte, sans intermédiaire.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Transparence</p>
+      <h2>Les sources de cette page</h2>
+      <p>Le Gîte Emilon n'a ni site propre ni avis clients publics que nous ayons trouvés : cette page n'en invente donc aucun. Tout le descriptif vient de sa fiche touristique officielle.</p>
+    </div>
+    <ul>
+      <li><a href="https://infocommunes.fr/lieux/9661e1a4-0169-384b-a29a-5a63eaa2b37e" target="_blank" rel="noopener">Fiche « Gîte Emilon » — Info Communes / OT Isigny-Omaha</a><br><span class="small">Descriptif complet, adresse, équipements, options tarifées. Données DATAtourisme, fiche fournie par l'OT Isigny-Omaha, mise à jour de la source le 21/09/2026. C'est aussi cette fiche qui publie le téléphone +33 6 26 27 28 24.</span></li>
+      <li><a href="https://infocommunes.fr/territoires/4076d64d-1e5c-4c5c-a58a-4417091648ce/lieux" target="_blank" rel="noopener">À découvrir à Grandcamp-Maisy — Info Communes</a><br><span class="small">Activités et sorties du secteur citées sur cette page : parcs à huîtres en attelage, Vélomaritime (13 km vers Vierville-sur-Mer), école de voile Cap 21, sorties pêche et Pointe du Hoc, marché aux poissons.</span></li>
+      <li><span><strong>Photos</strong> — badgées une à une : « Lieu réel » pour Grandcamp-Maisy et ses environs, « Ambiance » pour les intérieurs d'illustration, en attendant les vraies photos du gîte.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Contact</p>
+      <h2>Le Gîte Emilon vous attend</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="tcard">
+        <h3>Réserver / se renseigner</h3>
+        <a class="big-tel" href="tel:+33626272824">06 26 27 28 24</a>
+        <p>Appel direct au gîte — tarif de vos dates, disponibilités, animaux, linge de lit : tout se règle en un appel.</p>
+        <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-marine" href="tel:+33626272824">📞 Appeler</a>
+          <a class="btn btn-ghost" href="sms:+33626272824">💬 Envoyer un SMS</a>
+        </p>
+      </div>
+      <div class="tcard">
+        <h3>Adresse</h3>
+        <p style="font-size:1.15rem"><strong>Gîte « Emilon »</strong><br>13 Impasse Jean Bart<br>14450 Grandcamp-Maisy<br>Calvados · Normandie</p>
+        <p style="margin-top:16px"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=13+Impasse+Jean+Bart+14450+Grandcamp-Maisy" target="_blank" rel="noopener">🗺️ Ouvrir l'itinéraire</a></p>
+        <p class="small" style="margin-top:12px">À 300 m de la mer, dans le village — port, commerces et halle aux poissons à pied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wr" id="webrenov">
+  <div class="wrap">
+    <p class="k" style="letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;font-weight:600;color:#f3d9a4;margin-bottom:10px">Vous êtes le propriétaire de ce gîte ?</p>
+    <h2>Cette page est la version 2 de votre site, réalisée par Web Rénov</h2>
+    <p style="margin-top:12px">Elle remplace la première maquette que vous avez reçue : visite complète de la maison, tarifs publics, galerie, demande de disponibilité par SMS et appels en un clic. Pour la mettre en ligne sur votre nom de domaine, avec vos vraies photos et vos tarifs, deux étapes simples :</p>
+    <div class="wr-grid">
+      <div class="wr-card">
+        <h3>1 · Je commande mon site</h3>
+        <p class="price">299,90 €</p>
+        <p>Création complète du site (campagne standard) : mise en ligne, vos photos, vos textes, vos tarifs, boutons d'appel et de réservation. Paiement unique, en ligne, par carte.</p>
+        <a class="btn btn-gold" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+      </div>
+      <div class="wr-card">
+        <h3>2 · Je prends mon abonnement</h3>
+        <p class="price">59,90 €<span style="font-size:1.1rem"> / mois</span></p>
+        <p>Hébergement, nom de domaine, mises à jour de vos tarifs et photos, et accompagnement continu de votre site, mois après mois. Sans engagement de durée imposée côté création.</p>
+        <a class="btn btn-call" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+    </div>
+    <p class="small" style="color:#bcd6d1;margin-top:20px">Les deux boutons sont distincts : la commande (paiement unique) et l'abonnement (mensuel) se souscrivent séparément, dans l'ordre qui vous convient.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Gîte Emilon — 13 Impasse Jean Bart, 14450 Grandcamp-Maisy · 06 26 27 28 24</p>
+    <p style="margin-top:8px">Descriptif issu de la fiche officielle de l'Office de Tourisme Isigny-Omaha (DATAtourisme). Photos des lieux : Grandcamp-Maisy et environs ; intérieurs en photos d'ambiance signalées.</p>
+    <p style="margin-top:10px">Site réalisé par <strong>Web Rénov par Clipia</strong> — version 2.</p>
+  </div>
+</footer>
+
+<div class="sticky-call"><a class="btn btn-marine" href="tel:+33626272824">📞 Appeler le gîte — 06 26 27 28 24</a></div>
+
+<script>
+(function(){
+  // Visite : onglets pièces
+  var tabs=document.querySelectorAll('.tab[data-panel]');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+      var el=document.getElementById(t.getAttribute('data-panel'));
+      if(el) el.classList.add('on');
+    });
+  });
+  // Calculateur d'options
+  var lits=2, menage=false;
+  var out=document.getElementById('nbLitsOut'), tot=document.getElementById('calcTotal');
+  function fmt(n){return n+' €'}
+  function calc(){
+    var t=lits*12+(menage?38:0);
+    out.textContent=lits+(lits>1?' lits':' lit')+' · '+fmt(lits*12);
+    tot.textContent=fmt(t);
+  }
+  document.getElementById('litMinus').addEventListener('click',function(){if(lits>0)lits--;calc()});
+  document.getElementById('litPlus').addEventListener('click',function(){if(lits<5)lits++;calc()});
+  document.getElementById('optMenage').addEventListener('change',function(e){menage=e.target.checked;calc()});
+  calc();
+  // Galerie : filtres
+  var filters=document.querySelectorAll('[data-filter]');
+  var items=document.querySelectorAll('.gitem');
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){
+      filters.forEach(function(x){x.setAttribute('aria-selected','false')});
+      b.setAttribute('aria-selected','true');
+      var f=b.getAttribute('data-filter');
+      items.forEach(function(it){
+        it.classList.toggle('hide', f!=='all' && it.getAttribute('data-cat')!==f);
+      });
+    });
+  });
+  // Lightbox
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  items.forEach(function(it){
+    it.addEventListener('click',function(){
+      lbImg.src=it.getAttribute('data-full');
+      lbImg.alt=it.querySelector('img').alt;
+      lbCap.textContent=it.getAttribute('data-cap');
+      lb.classList.add('on');
+    });
+  });
+  function closeLb(){lb.classList.remove('on')}
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+  // Demande de disponibilité -> SMS
+  var ids=['fNom','fArr','fDep','fPers','fOpt','fMsg'];
+  var smsText=document.getElementById('smsText'), smsSend=document.getElementById('smsSend');
+  function frDate(v){
+    if(!v) return '…';
+    var p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0];
+  }
+  function build(){
+    var nom=document.getElementById('fNom').value.trim()||'[votre nom]';
+    var arr=frDate(document.getElementById('fArr').value);
+    var dep=frDate(document.getElementById('fDep').value);
+    var pers=document.getElementById('fPers').value;
+    var opt=document.getElementById('fOpt').value;
+    var msg=document.getElementById('fMsg').value.trim();
+    var t='Bonjour, je suis '+nom+'.\nJe souhaite savoir si le Gîte Emilon (Grandcamp-Maisy) est disponible du '+arr+' au '+dep+' pour '+pers+' personne'+(pers>1?'s':'')+'.\nOptions : '+opt+'.';
+    if(msg) t+='\nPrécision : '+msg;
+    t+='\nMerci de me confirmer la disponibilité et le tarif. Bonne journée !';
+    smsText.textContent=t;
+    smsSend.href='sms:+33626272824?&body='+encodeURIComponent(t);
+  }
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',build); el.addEventListener('change',build);
+  });
+  build();
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var ok=document.getElementById('copyOk');
+    function done(){ok.textContent='✅ Message copié — collez-le dans votre SMS ou votre appel.'}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(smsText.textContent).then(done,function(){ok.textContent='Copie impossible ici : sélectionnez le texte du message pour le copier.'});
+    } else { ok.textContent='Sélectionnez le texte du message pour le copier.'; }
+  });
+})();
+</script>
+</body>
+</html>
