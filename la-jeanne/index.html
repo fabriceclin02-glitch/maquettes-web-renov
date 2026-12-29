@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Gîte La Jeanne — Lapanouse-de-Cernon, Larzac (Aveyron)</title>
+<meta name="description" content="Gîte La Jeanne à Lapanouse-de-Cernon : maison colorée sur 3 niveaux, 3 chambres, 8 personnes, au pied du Larzac (UNESCO). Escalade à 5 minutes, cuisine du jardin, accueil d'Annie et Jean-Noël." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf5ec; --bg2:#f3ead9; --panel:#ffffff; --ink:#33202e; --ink2:#6d5a66;
+    --line:#e4d7c3; --magenta:#b3123f; --magenta-d:#8f0d32; --ochre:#dd8f1f; --teal:#14705f;
+    --plum:#2b1530; --plum2:#3d1e42; --shadow:0 18px 40px rgba(51,32,46,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1119; --bg2:#241722; --panel:#2b1c29; --ink:#f6ecdf; --ink2:#cdb4c2;
+      --line:#46303f; --magenta:#ff5c86; --magenta-d:#ff8fab; --ochre:#f2ab3c; --teal:#4cc2ab;
+      --plum:#150a18; --plum2:#241228; --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{max-width:100%;display:block}
+  a{color:var(--magenta)}
+  button,[role="button"],select,summary,input,textarea{ min-height:2.75rem }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08}
+  h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin:0 0 .4em}
+  h3{font-size:1.45rem;font-weight:700;margin:0 0 .35em}
+  .kicker{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--magenta)}
+  .kicker::before{content:"";width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--magenta),var(--ochre))}
+  section{padding:clamp(3rem,7vw,5.5rem) 0}
+  .lead{font-size:1.13rem;color:var(--ink2);max-width:62ch}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+  .brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.5rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand em{color:var(--magenta);font-style:normal}
+  .topnav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+  .topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:.55rem .7rem;border-radius:999px}
+  .topnav a:hover{background:var(--bg2)}
+  .topcall{background:var(--magenta);color:#fff!important}
+  .topcall:hover{background:var(--magenta-d)}
+  @media (max-width:760px){ .topnav a:not(.topcall){display:none} }
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden;background:var(--plum)}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,8,26,.28) 0%,rgba(24,8,26,.08) 38%,rgba(24,8,26,.78) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:clamp(4.5rem,11vw,8rem);padding-bottom:clamp(3rem,7vw,5rem);min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:flex-end}
+  .hero .tag{align-self:flex-start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);padding:.45rem .9rem;border-radius:999px;font-weight:700;font-size:.88rem}
+  .hero h1{font-size:clamp(3.2rem,9vw,6.2rem);margin:.35em 0 .1em;font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:italic;color:#ffd9a0}
+  .hero p.sub{font-size:clamp(1.1rem,2.4vw,1.4rem);max-width:56ch;margin:0 0 1.6rem;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .cta-row{display:flex;gap:.8rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;border:2px solid transparent;cursor:pointer;min-height:3rem}
+  .btn-m{background:var(--magenta);color:#fff}
+  .btn-m:hover{background:var(--magenta-d)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.26)}
+  .btn-dark{background:var(--plum);color:#ffe9c9}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+  /* Stats band */
+  .stats{background:var(--plum);color:#f6ecdf}
+  .stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding-top:1.6rem;padding-bottom:1.6rem}
+  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;color:#ffd9a0}
+  .stat span{font-size:.92rem;color:#e8d5e6}
+  @media (max-width:820px){ .stats .wrap{grid-template-columns:repeat(2,1fr)} }
+  /* Layout helpers */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  @media (max-width:900px){ .grid2,.grid3{grid-template-columns:1fr} }
+  .photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo figcaption{font-size:.85rem;color:var(--ink2);padding:.55rem .2rem 0}
+  figure{margin:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:0 6px 22px rgba(51,32,46,.06)}
+  .alt{background:var(--bg2)}
+  /* Levels */
+  .level{display:grid;grid-template-columns:90px 1fr 1fr;gap:1.6rem;align-items:center;padding:2rem 0;border-bottom:1px dashed var(--line)}
+  .level:last-child{border-bottom:none}
+  .level .num{font-family:"Cormorant Garamond",serif;font-size:4.6rem;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--magenta)}
+  .level img{border-radius:16px;height:250px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+  @media (max-width:820px){ .level{grid-template-columns:1fr} .level .num{font-size:3rem} .level img{height:220px} }
+  ul.ticks{list-style:none;padding:0;margin:.8rem 0 0}
+  ul.ticks li{padding:.32rem 0 .32rem 1.7rem;position:relative}
+  ul.ticks li::before{content:"✿";position:absolute;left:0;color:var(--ochre)}
+  /* Tarifs */
+  table{width:100%;border-collapse:collapse;font-size:1rem}
+  th,td{padding:.65rem .7rem;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--magenta)}
+  .price-big{font-family:"Cormorant Garamond",serif;font-size:2.4rem;font-weight:700;color:var(--magenta);line-height:1}
+  .estimator{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media (max-width:700px){ .estimator{grid-template-columns:1fr} }
+  label.f{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+  select,input[type="date"],input[type="text"],input[type="email"],input[type="tel"],textarea{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+  .check{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0}
+  .check input{width:22px;height:22px;min-height:22px;accent-color:var(--magenta);margin-top:.2rem}
+  .est-result{background:var(--plum);color:#f6ecdf;border-radius:16px;padding:1.3rem 1.5rem;margin-top:1.2rem}
+  .est-result .price-big{color:#ffd9a0}
+  .est-result p{margin:.3rem 0;color:#e8d5e6;font-size:.95rem}
+  /* Gallery */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0}
+  .filters button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-weight:700;cursor:pointer;font:inherit}
+  .filters button[aria-pressed="true"]{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media (max-width:900px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr} }
+  .gallery button{padding:0;border:none;background:none;cursor:pointer;border-radius:16px;overflow:hidden;position:relative;min-height:0}
+  .gallery img{width:100%;height:250px;object-fit:cover;transition:transform .5s ease}
+  .gallery button:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .7rem;color:#fff;font-weight:700;font-size:.92rem;text-align:left;background:linear-gradient(transparent,rgba(20,5,20,.75))}
+  dialog#lightbox{border:none;border-radius:18px;padding:0;max-width:min(94vw,980px);background:var(--panel);color:var(--ink)}
+  dialog#lightbox::backdrop{background:rgba(15,4,16,.82)}
+  dialog#lightbox img{width:100%;max-height:76vh;object-fit:contain;background:#000}
+  dialog#lightbox .lb-bar{display:flex;align-items:center;gap:1rem;padding:.8rem 1.1rem}
+  dialog#lightbox .lb-bar span{font-weight:700}
+  dialog#lightbox .lb-bar button{margin-left:auto;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.45rem 1rem;font-weight:800;cursor:pointer;font:inherit}
+  /* Avis */
+  .stars{color:var(--ochre);letter-spacing:.15em;font-size:1.1rem}
+  blockquote{margin:0}
+  blockquote p{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-style:italic;line-height:1.35}
+  blockquote footer{margin-top:.8rem;font-weight:700;color:var(--ink2);font-size:.92rem}
+  /* FAQ */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.4rem 1.2rem;margin-bottom:.7rem}
+  summary{cursor:pointer;font-weight:800;padding:.7rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;color:var(--magenta);font-weight:400}
+  details[open ] summary::after{content:"–"}
+  details p{margin:.2rem 0 1rem;color:var(--ink2)}
+  /* Contact */
+  .contact-lines{display:grid;gap:.9rem}
+  .cline{display:flex;gap:.9rem;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+  .cline .ic{font-size:1.3rem;line-height:1.2}
+  .cline b{display:block}
+  .cline a{font-weight:700;text-decoration:none}
+  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+  /* Web Rénov offer */
+  .webrenov{background:linear-gradient(135deg,var(--plum) 0%,var(--plum2) 60%,#5a1230 100%);color:#f6ecdf;border-radius:28px;padding:clamp(2rem,5vw,3.5rem);box-shadow:var(--shadow)}
+  .webrenov h2{color:#fff}
+  .webrenov .lead{color:#e8d5e6}
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.8rem}
+  @media (max-width:760px){ .offer-grid{grid-template-columns:1fr} }
+  .offer{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:1.6rem}
+  .offer .price-big{color:#ffd9a0}
+  .offer p{color:#e8d5e6}
+  .btn-gold{background:var(--ochre);color:#2b1503}
+  .btn-gold:hover{background:#c67d12;color:#fff}
+  .btn-white{background:#fff;color:var(--plum)}
+  .signature{margin-top:1.6rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:#ffd9a0}
+  /* Footer */
+  footer.site{padding:2.6rem 0 7.5rem;color:var(--ink2);font-size:.92rem}
+  footer.site .wrap{display:grid;gap:.6rem}
+  /* Sticky bar */
+  .barre{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.5rem .6rem calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .barre a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:.82rem;padding:.45rem .2rem;border-radius:12px}
+  .barre a b{display:block;font-size:1.15rem}
+  .barre a.call{background:var(--magenta);color:#fff}
+  @media (max-width:760px){ .barre{display:flex;gap:.4rem} }
+  .rv{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Gîte <em>La Jeanne</em></a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#gite">Le gîte</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#activites">Activités</a>
+      <a href="#galerie">Photos</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a class="topcall" href="tel:+33683835761">☎ 06 83 83 57 61</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <img class="bg" src="assets/terrasse.jpg" alt="La terrasse colorée du Gîte La Jeanne, face au gîte, avec ses murs peints et ses plantes" fetchpriority="high" />
+  <div class="wrap">
+    <span class="tag">🌼 Lapanouse-de-Cernon · Aveyron · Au pied du Larzac, patrimoine mondial de l'UNESCO</span>
+    <h1>Gîte La Jeanne,<br /><em>les couleurs de la vie</em></h1>
+    <p class="sub">Loin du bruit et de la foule, une maison vive et colorée au cœur d'un village entouré d'un espace naturel protégé. Observer la flore et la faune, bouger son corps, visiter la région : le top pour s'oxygéner.</p>
+    <div class="cta-row">
+      <a class="btn btn-m" href="tel:+33683835761">☎ Réserver par téléphone</a>
+      <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+      <a class="btn btn-ghost" href="#galerie">📷 Découvrir en photos</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats" aria-label="Le gîte en chiffres">
+  <div class="wrap">
+    <div class="stat"><b>3</b><span>niveaux à découvrir</span></div>
+    <div class="stat"><b>3</b><span>chambres pleines de couleurs</span></div>
+    <div class="stat"><b>8</b><span>personnes maximum, gîte privatisé</span></div>
+    <div class="stat"><b>5 min</b><span>à pied de la falaise d'escalade de Malaspès</span></div>
+    <div class="stat"><b>5,0/5</b><span>note des avis Google (20 avis)</span></div>
+  </div>
+</div>
+
+<!-- BIENVENUE -->
+<section id="bienvenue">
+  <div class="wrap grid2">
+    <div class="rv">
+      <span class="kicker">Bienvenue chez Annie &amp; Jean-Noël</span>
+      <h2>Une ancienne maison de village, un lieu d'énergie et de partage</h2>
+      <p class="lead">Notre maison était le café du village, et dans notre gîte, l'hôtel. L'histoire du village se racontait dans ces lieux d'échanges et de partage, riches en anecdotes à vous raconter. L'ambiance était festive et conviviale, les conversations animées. C'était <strong>chez Jeanne</strong> — d'où le nom du gîte.</p>
+      <p><strong>Annie</strong>, spontanée, généreuse et positive, aime rencontrer les personnes qui viennent au gîte. Fille de la mer et de l'océan, arrivée il y a plus de 30 ans dans le Sud Aveyron, elle partage sa passion de la peinture et du jardin : manger sain, manger bio, des expériences créatives et énergisantes où le temps n'a plus d'importance.</p>
+      <p><strong>Jean-Noël</strong>, né dans ce village de Lapanouse-de-Cernon, est formateur et moniteur d'escalade. Il vous oriente ou vous encadre sur les rochers dolomitiques du Larzac : blocs, voies d'une longueur ou grandes voies, à la hauteur de vos exigences.</p>
+      <div class="cta-row" style="margin-top:1.4rem">
+        <a class="btn btn-dark" href="#hotes">Faire connaissance</a>
+        <a class="btn btn-line" href="https://www.gitelajeanne.com" target="_blank" rel="noopener">Le site actuel du gîte ↗</a>
+      </div>
+    </div>
+    <figure class="photo rv">
+      <img src="assets/cafe-jeanne.jpg" alt="Le café de Jeanne, la maison historique du village devenue le gîte" loading="lazy" />
+      <figcaption>« Le café de Jeanne » — la maison où l'histoire du village se racontait. Photo du site actuel du gîte.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- LE GITE PAR NIVEAUX -->
+<section class="alt" id="gite">
+  <div class="wrap">
+    <span class="kicker">Le gîte, étage par étage</span>
+    <h2>Une maison entière, sur 3 niveaux</h2>
+    <p class="lead">Le gîte se situe au cœur du village de Lapanouse-de-Cernon, dans la vallée verdoyante du Cernon, au pied du plateau du Larzac. Entièrement équipé et privatisé pour votre groupe, il est idéal pour les familles et les petits groupes. Face au gîte, la terrasse invite à prendre le temps : un verre, un déjeuner, ou les nombreux jeux de société.</p>
+
+    <div class="level rv">
+      <div class="num">1</div>
+      <div>
+        <h3>Le rez-de-chaussée — l'entrée et les sanitaires</h3>
+        <p>Un couloir d'entrée donne accès aux sanitaires : 2 douches et 2 WC. Par mesure d'hygiène, on dépose ses chaussures à l'entrée — des pantoufles style Crocs sont mises à disposition. Un séjour au gîte, c'est le pied !</p>
+      </div>
+      <img src="assets/entree.jpg" alt="Le rez-de-chaussée du gîte : entrée et sanitaires" loading="lazy" />
+    </div>
+
+    <div class="level rv">
+      <div class="num">2</div>
+      <div>
+        <h3>La pièce de vie — cuisine, tableau d'école et jeux</h3>
+        <p>Vous montez dans la pièce de vie, très éclairée : cuisine équipée pour vos bons petits plats, bibliothèque, documentation régionale pour préparer vos journées, grand tableau d'école qui fera le bonheur des petits et des grands, et de nombreux jeux de société.</p>
+        <ul class="ticks">
+          <li>Cuisine entièrement équipée</li>
+          <li>Jeux et livres pour tous les âges</li>
+          <li>Documentation touristique de la région</li>
+        </ul>
+      </div>
+      <img src="assets/piece-de-vie.jpg" alt="La pièce de vie colorée du gîte : canapé magenta, photos au mur et grande fenêtre" loading="lazy" />
+    </div>
+
+    <div class="level rv">
+      <div class="num">3</div>
+      <div>
+        <h3>Les 3 chambres — Asir, Art Déco et Camp IV</h3>
+        <p>Quelques marches d'escalier en bois mènent aux chambres, chacune avec son petit lavabo et son décor peint par Annie :</p>
+        <ul class="ticks">
+          <li><strong>Asir</strong> et <strong>Art Déco</strong> : 2 lits simples chacune (rapprochables dans Art Déco)</li>
+          <li><strong>Camp IV</strong> : lits superposés, 4 couchages — le camp de base des grimpeurs</li>
+          <li>Bibliothèque et jeux de société au même étage</li>
+        </ul>
+      </div>
+      <img src="assets/chambres.jpg" alt="Une chambre du gîte aux murs rouges et à la fresque géométrique colorée peinte par Annie" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- HOTES -->
+<section id="hotes">
+  <div class="wrap">
+    <span class="kicker">Vos hôtes</span>
+    <h2>Annie peint, Jean-Noël grimpe — et tous deux vous accueillent</h2>
+    <div class="grid2" style="align-items:start">
+      <div class="card rv">
+        <h3>🎨 Annie Chabirand — la couleur et le jardin</h3>
+        <p>« De nature spontanée, généreuse et positive, j'aime rencontrer les personnes qui viennent au gîte. Le mélange des couleurs et des différentes cultures sont ma source d'inspiration, de vie. »</p>
+        <p>Le décor du gîte ressemble à ses toiles, que vous découvrirez en venant : murs peints, fresques géométriques, couleurs partout. Côté table, Annie prépare petits déjeuners et repas à partir de produits locaux et bio, en circuits courts, ou des produits de son jardin potager.</p>
+        <p>📞 <a href="tel:+33640510834"><strong>06 40 51 08 34</strong></a><br />✉️ <a href="mailto:annie.gitelajeanne@gmail.com"><strong>annie.gitelajeanne@gmail.com</strong></a></p>
+      </div>
+      <div class="card rv">
+        <h3>🧗 Jean-Noël Crouzat — la falaise à 5 minutes</h3>
+        <p>« Je suis né dans ce village, puis je suis parti dans d'autres contrées comme Paris, avec "Bleau" que j'adore. Connaître d'autres modes de vie, d'autres jobs, tout en grimpant, en voyageant. Le Causse du Larzac est un patrimoine brut, authentique et sauvegardé, inscrit à l'UNESCO, où je savais que je reviendrais. »</p>
+        <p>Formateur et moniteur d'escalade et de canyon, Jean-Noël vous accompagne en initiation ou en perfectionnement : grandes voies, via ferrata, canyon — sensations et émotions garanties.</p>
+        <p>📞 <a href="tel:+33685270954"><strong>06 85 27 09 54</strong></a></p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:2.5rem">
+      <figure class="photo rv">
+        <img src="assets/peinture.jpg" alt="Peinture, formes et couleurs : l'univers artistique d'Annie, que l'on retrouve sur les murs du gîte" loading="lazy" />
+        <figcaption>« Peinture, forme, couleurs ! » — l'univers d'Annie, présent dans tout le gîte.</figcaption>
+      </figure>
+      <div class="rv">
+        <h3>La table d'Annie : le plaisir d'une cuisine saine</h3>
+        <p>« Se laisser vivre : pourquoi pas ! Je peux vous préparer de bons repas, de bons petits déjeuners élaborés à partir de produits locaux et bio, en circuits courts, ou réalisés avec des produits de mon jardin. Le plaisir de savourer une cuisine saine ! »</p>
+        <ul class="ticks">
+          <li>Petit déjeuner, demi-pension et pension complète <strong>sur demande</strong></li>
+          <li>Produits du jardin potager et des légumes du moment</li>
+          <li>Gestion libre possible : la cuisine équipée est à vous</li>
+          <li>Location de linge : draps (linge de lit inclus) et serviettes de toilette</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="alt" id="tarifs">
+  <div class="wrap">
+    <span class="kicker">Tarifs publics du gîte</span>
+    <h2>Un gîte entier, privatisé pour votre groupe</h2>
+    <p class="lead">Grille publiée sur le site actuel du gîte : 2 nuitées minimum, linge de lit inclus. Acompte de 25 % à la réservation, taxe de séjour en sus (3,3 %).</p>
+
+    <div class="grid2" style="align-items:start;margin-top:2rem">
+      <div class="card rv">
+        <h3>De 1 à 4 personnes</h3>
+        <table aria-label="Tarifs de 1 à 4 personnes">
+          <thead><tr><th>Durée</th><th>Tarif</th></tr></thead>
+          <tbody>
+            <tr><td>2 nuits</td><td><strong>200 €</strong></td></tr>
+            <tr><td>3 nuits</td><td><strong>260 €</strong></td></tr>
+            <tr><td>4 nuits</td><td><strong>320 €</strong></td></tr>
+            <tr><td>5 nuits</td><td><strong>380 €</strong></td></tr>
+            <tr><td>6 nuits</td><td><strong>440 €</strong></td></tr>
+            <tr><td>7 nuits</td><td><strong>490 €</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--ink2);font-size:.95rem">Soit la semaine à 490 € pour quatre — et la maison rien que pour vous.</p>
+      </div>
+      <div class="card rv">
+        <h3>De 5 à 8 personnes</h3>
+        <table aria-label="Tarifs de 5 à 8 personnes">
+          <thead><tr><th>Durée</th><th>5 pers.</th><th>6 pers.</th><th>7 pers.</th><th>8 pers.</th></tr></thead>
+          <tbody>
+            <tr><td>2 nuits</td><td>235 €</td><td>265 €</td><td>295 €</td><td>325 €</td></tr>
+            <tr><td>3 nuits</td><td>310 €</td><td>355 €</td><td>400 €</td><td>445 €</td></tr>
+            <tr><td>4 nuits</td><td>385 €</td><td>445 €</td><td>505 €</td><td>550 €</td></tr>
+            <tr><td>5 nuits</td><td>460 €</td><td>535 €</td><td>610 €</td><td>685 €</td></tr>
+            <tr><td>6 nuits</td><td>535 €</td><td>625 €</td><td>715 €</td><td>805 €</td></tr>
+            <tr><td>7 nuits</td><td>605 €</td><td>710 €</td><td>815 €</td><td>920 €</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--ink2);font-size:.95rem">Options : serviette de toilette 2,50 € / personne · ménage de fin de séjour 50 € · supplément chauffage d'octobre à fin avril · petit déjeuner, demi-pension et pension complète sur demande.</p>
+      </div>
+    </div>
+
+    <!-- Estimateur -->
+    <div class="card rv" style="margin-top:1.4rem">
+      <h3>🧮 Estimez votre séjour en 10 secondes</h3>
+      <p style="color:var(--ink2);margin-top:0">D'après la grille publique ci-dessus — le tarif exact se confirme ensuite par téléphone ou par e-mail.</p>
+      <div class="estimator">
+        <div>
+          <label class="f" for="est-pers">Nombre de personnes</label>
+          <select id="est-pers">
+            <option value="1">1 personne</option><option value="2">2 personnes</option>
+            <option value="3">3 personnes</option><option value="4" selected>4 personnes</option>
+            <option value="5">5 personnes</option><option value="6">6 personnes</option>
+            <option value="7">7 personnes</option><option value="8">8 personnes</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="est-nuits">Nombre de nuits (2 minimum)</label>
+          <select id="est-nuits">
+            <option value="2" selected>2 nuits</option><option value="3">3 nuits</option>
+            <option value="4">4 nuits</option><option value="5">5 nuits</option>
+            <option value="6">6 nuits</option><option value="7">7 nuits</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="est-menage" /> <span>Option ménage de fin de séjour (+ 50 €)</span></label>
+      <label class="check"><input type="checkbox" id="est-serviettes" /> <span>Serviettes de toilette (+ 2,50 € / personne)</span></label>
+      <div class="est-result" role="status" aria-live="polite">
+        <span class="price-big" id="est-total">200 €</span>
+        <p id="est-detail">Gîte privatisé · linge de lit inclus · acompte de 25 % à la réservation.</p>
+        <p>Taxe de séjour en sus : 3,3 %. Supplément chauffage d'octobre à fin avril. Pour un séjour plus long, un groupe plus grand ou la pension : demandez un devis à Annie.</p>
+        <div class="cta-row" style="margin-top:1rem">
+          <a class="btn btn-m" href="tel:+33683835761">☎ Vérifier les disponibilités</a>
+          <a class="btn btn-ghost" href="#contact">✉️ Demander par e-mail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITES -->
+<section id="activites">
+  <div class="wrap">
+    <span class="kicker">Bouger · Observer · Visiter</span>
+    <h2>Le Larzac commence au pas de la porte</h2>
+    <div class="grid3" style="margin-top:2rem">
+      <div class="card rv">
+        <h3>🧗 Escalade &amp; canyon</h3>
+        <p><strong>Malaspès</strong>, falaise école bien équipée et petite via ferrata, est à 5 minutes à pied du gîte, dans un site classé UNESCO. Ses petits secteurs aux voies de tous niveaux ont vu s'initier des enfants de clubs de toute la France.</p>
+        <p>À 30 minutes : les falaises de <strong>Cantobre</strong> (« le must de l'escalade sur trous », 80 itinéraires) et du <strong>Boffi</strong> (près de 200 voies du 4 au 9b, vue sur le viaduc de Millau), et les grandes voies des <strong>gorges du Tarn et de la Jonte</strong>, jusqu'à 180 m, du 4a au 9.</p>
+        <p><strong>Encadrement possible</strong> avec Jean-Noël, moniteur d'escalade et formateur : initiation, perfectionnement, grandes voies, via ferrata, canyon.</p>
+      </div>
+      <div class="card rv">
+        <h3>🌸 Nature &amp; orchidées</h3>
+        <p>Le Larzac possède l'une des flores sauvages les plus riches d'Europe. La Devèze de Lapanouse, site <strong>Natura 2000</strong>, abrite une grande variété d'orchidées, dont l'<em>Ophrys Aveyronensis</em>, endémique et très localisée — le site de Lapanouse-de-Cernon est l'un des plus fameux pour l'observer.</p>
+        <p>Le territoire des Causses et Cévennes, inscrit au patrimoine mondial, est le paysage vivant de l'agropastoralisme méditerranéen : balades riches et ludiques, faune et flore à observer sans se presser.</p>
+        <figure class="photo" style="box-shadow:none;margin-top:1rem">
+          <img src="assets/fleur-larzac.jpg" alt="Fleur sauvage du Larzac photographiée en gros plan" loading="lazy" style="border-radius:14px;height:190px;width:100%;object-fit:cover" />
+          <figcaption>La flore du Larzac, photographiée par Christophe Brochard (photo du site du gîte).</figcaption>
+        </figure>
+      </div>
+      <div class="card rv">
+        <h3>🏰 Patrimoine à visiter</h3>
+        <ul class="ticks" style="margin-top:0">
+          <li><strong>Sainte-Eulalie-de-Cernon</strong> (4 km) : l'un des plus beaux sites des Templiers et des Hospitaliers</li>
+          <li><strong>La Cavalerie</strong> (10 min) : village templier fortifié, tous les services</li>
+          <li><strong>Les 5 sites templiers du Larzac</strong> : La Couvertoirade, Saint-Jean-d'Alcas, Viala-du-Pas-de-Jaux…</li>
+          <li><strong>Millau et son viaduc</strong>, les gorges de la Dourbie et du Tarn</li>
+          <li><strong>Roquefort</strong> et les caves, les cités et villages du Sud Aveyron</li>
+        </ul>
+        <p>Sur place, Annie et Jean-Noël regorgent de bons conseils pour construire vos itinéraires — la documentation régionale est dans la pièce de vie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="alt" id="galerie">
+  <div class="wrap">
+    <span class="kicker">Galerie photos</span>
+    <h2>Le gîte en images — ses vraies photos</h2>
+    <p class="lead">Toutes les photos de cette page viennent du site actuel du gîte, gitelajeanne.com. Cliquez sur une image pour l'agrandir.</p>
+    <div class="filters" role="group" aria-label="Filtrer la galerie">
+      <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" data-filter="gite" aria-pressed="false">Le gîte</button>
+      <button type="button" data-filter="jardin" aria-pressed="false">Jardin &amp; nature</button>
+      <button type="button" data-filter="ambiance" aria-pressed="false">Ambiances</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure><button type="button" data-cat="gite" data-full="assets/terrasse.jpg" data-cap="La terrasse, face au gîte — un verre, un déjeuner, un jeu de société"><img src="assets/terrasse.jpg" alt="La terrasse colorée du gîte avec Annie qui lit" loading="lazy" /><figcaption>La terrasse, face au gîte</figcaption></button></figure>
+      <figure><button type="button" data-cat="gite" data-full="assets/piece-de-vie.jpg" data-cap="La pièce de vie du 2e niveau : cuisine, jeux, livres et tableau d'école"><img src="assets/piece-de-vie.jpg" alt="La pièce de vie lumineuse et colorée du gîte" loading="lazy" /><figcaption>La pièce de vie (niveau 2)</figcaption></button></figure>
+      <figure><button type="button" data-cat="gite" data-full="assets/chambres.jpg" data-cap="Les chambres du 3e niveau, décorées des fresques d'Annie"><img src="assets/chambres.jpg" alt="Une chambre aux murs rouges et à la fresque géométrique" loading="lazy" /><figcaption>Les chambres (niveau 3)</figcaption></button></figure>
+      <figure><button type="button" data-cat="gite" data-full="assets/entree.jpg" data-cap="Le rez-de-chaussée : entrée et sanitaires (2 douches, 2 WC)"><img src="assets/entree.jpg" alt="Le rez-de-chaussée du gîte" loading="lazy" /><figcaption>Le rez-de-chaussée (niveau 1)</figcaption></button></figure>
+      <figure><button type="button" data-cat="jardin" data-full="assets/jardin.jpg" data-cap="Le jardin, l'univers d'Annie à la campagne"><img src="assets/jardin.jpg" alt="Le jardin du gîte, verdoyant" loading="lazy" /><figcaption>Le jardin, mon univers</figcaption></button></figure>
+      <figure><button type="button" data-cat="jardin" data-full="assets/potager.jpg" data-cap="Le jardin potager, dont les produits finissent dans l'assiette"><img src="assets/potager.jpg" alt="Le jardin potager du gîte" loading="lazy" /><figcaption>Le jardin potager</figcaption></button></figure>
+      <figure><button type="button" data-cat="jardin" data-full="assets/campagne.jpg" data-cap="La campagne autour de Lapanouse-de-Cernon, vallée du Cernon"><img src="assets/campagne.jpg" alt="La campagne verdoyante autour du village" loading="lazy" /><figcaption>La campagne !</figcaption></button></figure>
+      <figure><button type="button" data-cat="jardin" data-full="assets/cardabelle.jpg" data-cap="La Cardabelle, fleur emblème du Larzac, signe de bienvenue"><img src="assets/cardabelle.jpg" alt="La Cardabelle, fleur du Larzac" loading="lazy" /><figcaption>La Cardabelle, signe de bienvenue</figcaption></button></figure>
+      <figure><button type="button" data-cat="ambiance" data-full="assets/cafe-jeanne.jpg" data-cap="Le café de Jeanne : la maison était le café du village, le gîte était l'hôtel"><img src="assets/cafe-jeanne.jpg" alt="Le café de Jeanne, maison historique du village" loading="lazy" /><figcaption>Le café de Jeanne</figcaption></button></figure>
+      <figure><button type="button" data-cat="ambiance" data-full="assets/peinture.jpg" data-cap="Peinture, forme, couleurs : les toiles d'Annie, dont le décor du gîte s'inspire"><img src="assets/peinture.jpg" alt="Une toile colorée d'Annie" loading="lazy" /><figcaption>Peinture, forme, couleurs</figcaption></button></figure>
+      <figure><button type="button" data-cat="ambiance" data-full="assets/jonte.jpg" data-cap="Souvenir du Vase de Sèvres, dans les gorges de la Jonte, terrain de grimpe voisin"><img src="assets/jonte.jpg" alt="Le Vase de Sèvres dans les gorges de la Jonte" loading="lazy" /><figcaption>Le Vase de Sèvres (gorges de la Jonte)</figcaption></button></figure>
+      <figure><button type="button" data-cat="ambiance" data-full="assets/zen.jpg" data-cap="Zen attitude : ici, le temps n'a plus d'importance"><img src="assets/zen.jpg" alt="Ambiance zen et détente au gîte" loading="lazy" /><figcaption>Zen attitude</figcaption></button></figure>
+      <figure><button type="button" data-cat="ambiance" data-full="assets/pose.jpg" data-cap="Une pose s'impose ! Pause détente pendant une journée de grimpe ou de balade"><img src="assets/pose.jpg" alt="Pause détente pendant une journée d'activité" loading="lazy" /><figcaption>Une pose s'impose !</figcaption></button></figure>
+    </div>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Photo agrandie">
+  <img id="lb-img" alt="" />
+  <div class="lb-bar"><span id="lb-cap"></span><button type="button" id="lb-close">Fermer ✕</button></div>
+</dialog>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="wrap">
+    <span class="kicker">Avis clients — publics, sur Google</span>
+    <h2>5,0 sur 5 : ce que disent les voyageurs</h2>
+    <p class="lead"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5,0/5 — 20 avis Google</strong> (fiche « Gîte La Jeanne, maison Millau – Larzac »). Extraits publiés, sans retouche :</p>
+    <div class="grid3" style="margin-top:2rem">
+      <div class="card rv">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote>
+          <p>« Le lieu de votre gîte est impressionnant. Les couleurs des lieux de vie sont superbes. »</p>
+          <footer>Jean-François Gaspard — avis Google</footer>
+        </blockquote>
+      </div>
+      <div class="card rv">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote>
+          <p>« Nous avons été très gentiment accueillis par Annie et Jean-Noël, très sympathiques et accessibles, et qui regorgent de bons conseils sur la région. »</p>
+          <footer>Avis Google — Gîte La Jeanne</footer>
+        </blockquote>
+      </div>
+      <div class="card rv">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote>
+          <p>« Le gîte est conforme aux photos et Annie et Jean-Noël sont deux personnes très rayonnantes qui rendent votre séjour encore plus beau ! »</p>
+          <footer>Avis Google — Gîte La Jeanne</footer>
+        </blockquote>
+      </div>
+    </div>
+    <p style="margin-top:1.4rem;color:var(--ink2)">Autre extrait publié : « Le prix n'est rien par rapport au cadre de vie exceptionnel que nous offrent Annie et Jean-Noël. »</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <span class="kicker">Questions fréquentes</span>
+    <h2>Avant de réserver</h2>
+    <div style="margin-top:1.6rem;max-width:860px">
+      <details>
+        <summary>Le gîte est-il privatisé ?</summary>
+        <p>Oui : le gîte entier (3 niveaux, 3 chambres) est privatisé pour votre groupe, de 1 à 8 personnes maximum. Annie et Jean-Noël habitent la maison mitoyenne — n'hésitez pas à les solliciter, ils sont là pour vous rendre service.</p>
+      </details>
+      <details>
+        <summary>Quelle est la durée minimum de séjour ?</summary>
+        <p>2 nuitées minimum. Le linge de lit est inclus dans le tarif ; les serviettes de toilette sont en option à 2,50 € par personne.</p>
+      </details>
+      <details>
+        <summary>Peut-on manger sur place sans cuisiner ?</summary>
+        <p>Oui, sur demande : Annie prépare petits déjeuners, repas, demi-pension ou pension complète, à partir de produits locaux et bio, en circuits courts, ou des produits de son jardin. En gestion libre, la cuisine équipée de la pièce de vie est entièrement à vous.</p>
+      </details>
+      <details>
+        <summary>Comment se passent l'arrivée et le paiement ?</summary>
+        <p>Un acompte de 25 % est demandé à la réservation. La taxe de séjour (3,3 %) s'ajoute au tarif, ainsi qu'un supplément chauffage d'octobre à fin avril. L'office de tourisme Larzac Vallées indique les paiements par chèque et espèces. Le ménage de fin de séjour peut être pris en option (50 €).</p>
+      </details>
+      <details>
+        <summary>Les animaux sont-ils acceptés ? Et peut-on fumer ?</summary>
+        <p>Non : les animaux sont interdits et le gîte est non-fumeur — deux règles affichées sur le site du gîte, pour garder le lieu propre et accueillant pour tous. À l'entrée, on dépose ses chaussures : des pantoufles sont fournies.</p>
+      </details>
+      <details>
+        <summary>Je viens pour grimper : que faut-il savoir ?</summary>
+        <p>La falaise école de Malaspès est à 5 minutes à pied, sans marche d'approche, avec une petite via ferrata. Jean-Noël, moniteur d'escalade et formateur, peut vous encadrer (initiation, perfectionnement, grandes voies, canyon). La chambre « Camp IV » et ses lits superposés ont été pensées comme un camp de base.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker">Contact &amp; réservations</span>
+    <h2>Réservez votre séjour chez Jeanne</h2>
+    <div class="grid2" style="align-items:start;margin-top:1.8rem">
+      <div>
+        <div class="contact-lines">
+          <div class="cline"><span class="ic">📍</span><div><b>Gîte La Jeanne</b>13 rue du Café<br />12230 Lapanouse-de-Cernon (Aveyron)</div></div>
+          <div class="cline"><span class="ic">📞</span><div><b>Réservations</b><a href="tel:+33683835761">06 83 83 57 61</a><br /><a href="tel:+33640510834">Annie : 06 40 51 08 34</a><br /><a href="tel:+33685270954">Jean-Noël : 06 85 27 09 54</a><br /><a href="tel:+33565627162">Fixe (office de tourisme) : 05 65 62 71 62</a></div></div>
+          <div class="cline"><span class="ic">✉️</span><div><b>E-mail</b><a href="mailto:annie.gitelajeanne@gmail.com">annie.gitelajeanne@gmail.com</a></div></div>
+          <div class="cline"><span class="ic">🌐</span><div><b>Site actuel</b><a href="https://www.gitelajeanne.com" target="_blank" rel="noopener">gitelajeanne.com</a> — fiche suivie par l'office de tourisme Larzac Vallées</div></div>
+        </div>
+        <form id="resa-form" style="margin-top:1.4rem" aria-label="Demande de réservation par e-mail">
+          <h3>Demande de réservation</h3>
+          <div class="estimator">
+            <div><label class="f" for="r-nom">Votre nom</label><input type="text" id="r-nom" autocomplete="name" placeholder="Nom et prénom" /></div>
+            <div><label class="f" for="r-tel">Votre téléphone</label><input type="tel" id="r-tel" autocomplete="tel" placeholder="06 …" /></div>
+            <div><label class="f" for="r-arr">Arrivée souhaitée</label><input type="date" id="r-arr" /></div>
+            <div><label class="f" for="r-pers">Personnes</label>
+              <select id="r-pers"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+            </div>
+          </div>
+          <label class="f" for="r-msg" style="margin-top:.8rem">Votre message</label>
+          <textarea id="r-msg" rows="4" placeholder="Vos dates, vos envies (escalade, repas d'Annie, orchidées…)"></textarea>
+          <button class="btn btn-m" type="submit" style="margin-top:1rem">✉️ Envoyer ma demande par e-mail</button>
+          <p style="color:var(--ink2);font-size:.9rem">Le bouton ouvre votre messagerie, avec le message déjà rempli, adressé à Annie. Rien n'est envoyé tant que vous n'avez pas cliqué « Envoyer » dans votre messagerie.</p>
+        </form>
+      </div>
+      <div>
+        <div class="map rv">
+          <iframe title="Carte — Gîte La Jeanne, 13 rue du Café, 12230 Lapanouse-de-Cernon" loading="lazy" src="https://maps.google.com/maps?q=13%20Rue%20du%20caf%C3%A9%2012230%20Lapanouse-de-Cernon&z=14&output=embed"></iframe>
+        </div>
+        <div class="cta-row" style="margin-top:1rem">
+          <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=13%20Rue%20du%20caf%C3%A9%2012230%20Lapanouse-de-Cernon" target="_blank" rel="noopener">🧭 Lancer l'itinéraire</a>
+          <a class="btn btn-line" href="https://wa.me/33683835761?text=Bonjour%2C%20je%20vous%20contacte%20au%20sujet%20du%20G%C3%AEte%20La%20Jeanne." target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+        <div class="card" style="margin-top:1.2rem">
+          <h3>🚗 Venir jusqu'au gîte</h3>
+          <p style="margin-bottom:0">Au cœur du village de Lapanouse-de-Cernon, dans la vallée du Cernon, au pied du Larzac : à 10 minutes de La Cavalerie et de l'autoroute A75 (l'axe Millau – Montpellier), à 4 km de Sainte-Eulalie-de-Cernon. Millau et son viaduc sont à une trentaine de minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEB RENOV -->
+<section id="webrenov" style="padding-top:0">
+  <div class="wrap">
+    <div class="webrenov rv">
+      <span class="kicker" style="color:#ffd9a0">Pour Annie &amp; Jean-Noël — la suite</span>
+      <h2>Ce site est notre deuxième proposition pour le Gîte La Jeanne</h2>
+      <p class="lead">Vous aviez ouvert notre première maquette — voici la version complète : vos vraies photos, vos trois niveaux racontés étage par étage, vos tarifs avec estimateur de séjour, l'escalade de Malaspès, les orchidées du Larzac, vos avis Google et un formulaire de réservation qui arrive directement dans votre boîte e-mail. Si elle vous plaît, elle devient votre site, à votre nom de domaine, et vos voyageurs vous trouvent enfin sans passer par les plateformes.</p>
+      <div class="offer-grid">
+        <div class="offer">
+          <h3 style="color:#fff">1 · Je commande mon site</h3>
+          <p class="price-big">299,90 €</p>
+          <p>Paiement unique : mise en ligne de ce site complet, à votre nom, avec vos coordonnées, vos tarifs et vos photos. Aucun autre frais de création.</p>
+          <a class="btn btn-gold" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+        </div>
+        <div class="offer">
+          <h3 style="color:#fff">2 · Je prends mon abonnement</h3>
+          <p class="price-big">59,90 €<span style="font-size:1.2rem">/mois</span></p>
+          <p>Hébergement, nom de domaine, mises à jour de vos tarifs et de vos photos, et accompagnement au quotidien. Sans engagement de durée imposée par nous : vous gardez la main.</p>
+          <a class="btn btn-white" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+        </div>
+      </div>
+      <p class="signature">Web Rénov par Clipia — Clipia Studio · 07 51 88 06 50 · TVA non applicable, art. 293 B du CGI</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Gîte La Jeanne</strong> — 13 rue du Café, 12230 Lapanouse-de-Cernon · Annie Chabirand &amp; Jean-Noël Crouzat · <a href="mailto:annie.gitelajeanne@gmail.com">annie.gitelajeanne@gmail.com</a></p>
+    <p>Photos : site actuel du gîte (gitelajeanne.com), dont la photo de flore de Christophe Brochard. Avis : extraits publics Google de la fiche du gîte. Tarifs : grille publique du gîte, relevée sur son site actuel. Deuxième proposition de site réalisée par Web Rénov par Clipia.</p>
+  </div>
+</footer>
+
+<!-- Barre mobile -->
+<nav class="barre" aria-label="Actions rapides">
+  <a class="call" href="tel:+33683835761"><b>📞</b>Appeler</a>
+  <a href="https://wa.me/33683835761?text=Bonjour%2C%20je%20vous%20contacte%20au%20sujet%20du%20G%C3%AEte%20La%20Jeanne." target="_blank" rel="noopener"><b>💬</b>WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=13%20Rue%20du%20caf%C3%A9%2012230%20Lapanouse-de-Cernon" target="_blank" rel="noopener"><b>🧭</b>Itinéraire</a>
+  <a href="#contact"><b>✉️</b>Réserver</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  /* Révélation douce des sections */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add("in"); }); }
+
+  /* Estimateur de séjour — grille publique du gîte */
+  var base14 = {2:200, 3:260, 4:320, 5:380, 6:440, 7:490};
+  var grid58 = {
+    2:[235,265,295,325], 3:[310,355,400,445], 4:[385,445,505,550],
+    5:[460,535,610,685], 6:[535,625,715,805], 7:[605,710,815,920]
+  };
+  var pers = document.getElementById("est-pers"),
+      nuits = document.getElementById("est-nuits"),
+      menage = document.getElementById("est-menage"),
+      serv = document.getElementById("est-serviettes"),
+      total = document.getElementById("est-total"),
+      detail = document.getElementById("est-detail");
+  function fmt(n){ return n.toLocaleString("fr-FR") + " €"; }
+  function calc(){
+    var p = parseInt(pers.value, 10), n = parseInt(nuits.value, 10);
+    var t = (p <= 4) ? base14[n] : grid58[n][p - 5];
+    var parts = ["Gîte privatisé pour " + p + " personne" + (p > 1 ? "s" : "") + " · " + n + " nuits : " + fmt(t)];
+    if (menage.checked) { t += 50; parts.push("ménage de fin de séjour : 50 €"); }
+    if (serv.checked) { var s = Math.round(2.5 * p * 100) / 100; t += s; parts.push("serviettes : " + fmt(s)); }
+    total.textContent = fmt(t);
+    detail.textContent = parts.join(" · ") + " · linge de lit inclus · acompte de 25 % à la réservation.";
+  }
+  [pers, nuits, menage, serv].forEach(function(el){ el.addEventListener("change", calc); });
+  calc();
+
+  /* Galerie : filtres + lightbox */
+  var filterBtns = document.querySelectorAll(".filters button");
+  var items = document.querySelectorAll("#gallery figure");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var f = btn.getAttribute("data-filter");
+      items.forEach(function(fig){
+        var cat = fig.querySelector("button").getAttribute("data-cat");
+        fig.style.display = (f === "all" || f === cat) ? "" : "none";
+      });
+    });
+  });
+  var lb = document.getElementById("lightbox"),
+      lbImg = document.getElementById("lb-img"),
+      lbCap = document.getElementById("lb-cap");
+  items.forEach(function(fig){
+    var b = fig.querySelector("button");
+    b.addEventListener("click", function(){
+      lbImg.src = b.getAttribute("data-full");
+      lbImg.alt = b.querySelector("img").alt;
+      lbCap.textContent = b.getAttribute("data-cap");
+      if (typeof lb.showModal === "function") lb.showModal();
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+
+  /* Formulaire de réservation -> mailto pré-rempli */
+  document.getElementById("resa-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nom = document.getElementById("r-nom").value.trim(),
+        tel = document.getElementById("r-tel").value.trim(),
+        arr = document.getElementById("r-arr").value,
+        p = document.getElementById("r-pers").value,
+        msg = document.getElementById("r-msg").value.trim();
+    var subject = "Demande de réservation — Gîte La Jeanne" + (nom ? " (" + nom + ")" : "");
+    var body = "Bonjour Annie,\n\nJe souhaite réserver le Gîte La Jeanne.\n"
+      + (arr ? "Arrivée souhaitée : " + arr + "\n" : "")
+      + "Personnes : " + p + "\n"
+      + (nom ? "Nom : " + nom + "\n" : "")
+      + (tel ? "Téléphone : " + tel + "\n" : "")
+      + (msg ? "\nMessage :\n" + msg + "\n" : "")
+      + "\nMerci !";
+    window.location.href = "mailto:annie.gitelajeanne@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
