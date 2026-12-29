@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Camping de Mérens-les-Vals — Camping municipal Le Pla · Pyrénées Ariégeoises</title>
+<meta name="description" content="Camping municipal 3 étoiles Le Pla à Mérens-les-Vals (Ariège) : 71 emplacements à 1 100 m d'altitude au bord de l'Ariège, chalets, roulottes et gîtes, ouvert toute l'année. GR10, sources chaudes, étang de Comte. Tél. 05 61 02 85 40." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#eef3ea; --bg2:#e3ecdc; --surface:#fbfdf8; --surface2:#ffffff;
+    --ink:#1d2b1f; --ink-soft:#43543f; --line:#cfdcc6;
+    --pine:#1e5631; --pine-deep:#123c20; --pine-soft:#dcead2;
+    --sun:#d96f1e; --sun-soft:#fbe8d3;
+    --river:#1f6f8b;
+    --shadow:0 10px 30px rgba(18,60,32,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1710; --bg2:#0a120c; --surface:#15251a; --surface2:#1a2e20;
+      --ink:#e9f2e4; --ink-soft:#b3c6ab; --line:#2c4634;
+      --pine:#8fd0a0; --pine-deep:#0e2415; --pine-soft:#1d3a26;
+      --sun:#f09a4e; --sun-soft:#3d2a16;
+      --river:#6fc3dd;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.05rem;line-height:1.6}
+  h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;line-height:1.12;margin:0}
+  img{max-width:100%;display:block}
+  a{color:var(--pine)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .sec-head{max-width:760px;margin-bottom:30px}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+  .sec-head p{color:var(--ink-soft);margin-top:10px}
+  .tag{display:inline-block;background:var(--pine-soft);color:var(--pine);font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  @media (prefers-color-scheme: dark){ .tag{color:var(--pine)} }
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand .stars{color:var(--sun);font-size:.85rem;letter-spacing:2px}
+  .brand small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:.72rem;color:var(--ink-soft);letter-spacing:.04em}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  nav.links a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:8px 10px;border-radius:10px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{background:var(--pine-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;min-height:44px}
+  .btn-call{background:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-call{color:#0e2415} }
+  .btn-sun{background:var(--sun);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-light{background:#fff;color:#123c20}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,16,.38) 0%,rgba(10,30,16,.18) 40%,rgba(10,30,16,.78) 100%)}
+  .hero-in{position:relative;padding:96px 0 54px}
+  .hero h1{font-size:clamp(2.3rem,6.5vw,4.2rem);font-weight:800;max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .hero .lede{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:56ch;margin-top:16px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);color:#fff;padding:6px 14px;border-radius:999px;font-size:.92rem;font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .season-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#123c20;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;margin-top:20px}
+  .season-badge .dot{width:9px;height:9px;border-radius:50%;background:#2e9e4f;box-shadow:0 0 0 4px rgba(46,158,79,.25)}
+
+  /* Stats */
+  .stats{background:var(--pine-deep);color:#eaf4e6}
+  .stats .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding-top:26px;padding-bottom:26px}
+  .stat{text-align:center;padding:6px 4px}
+  .stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff}
+  .stat span{font-size:.85rem;color:#bcd8b6}
+  @media (max-width:820px){ .stats .wrap{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:460px){ .stats .wrap{grid-template-columns:repeat(2,1fr)} }
+
+  /* Split */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  @media (max-width:880px){ .split{grid-template-columns:1fr} }
+  .photo-stack{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .photo-stack img{border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;width:100%}
+  .photo-stack .tall{grid-row:span 2;height:100%;min-height:340px}
+  .photo-stack .sq{height:220px}
+  @media (max-width:880px){ .photo-stack .sq{height:180px} }
+  .feat{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+  .feat li{display:flex;gap:10px;align-items:flex-start}
+  .feat .ic{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--pine-soft);color:var(--pine);display:grid;place-items:center;margin-top:2px}
+  .feat svg{width:16px;height:16px}
+
+  /* Tabs hébergements */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;min-height:44px}
+  .tab[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0e2415} }
+  .panel{display:none}
+  .panel.on{display:block}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:960px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card img{height:210px;width:100%;object-fit:cover}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:1.25rem;font-weight:800}
+  .card p{color:var(--ink-soft);margin:0;font-size:.98rem}
+  .card .price{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem}
+  .card .price b{color:var(--pine);font-size:1.08rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .meta span{background:var(--bg2);border-radius:8px;padding:3px 9px;font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:960px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .svc-grid{grid-template-columns:1fr} }
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start}
+  .svc .ic{flex:0 0 46px;width:46px;height:46px;border-radius:13px;background:var(--pine-soft);color:var(--pine);display:grid;place-items:center}
+  .svc svg{width:24px;height:24px}
+  .svc h3{font-size:1.08rem;font-weight:800}
+  .svc p{margin:4px 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  /* Tarifs */
+  .tarif-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+  @media (max-width:960px){ .tarif-wrap{grid-template-columns:1fr} }
+  table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.97rem}
+  caption{text-align:left;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;padding:16px 18px 4px;background:var(--surface)}
+  th,td{padding:9px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .tbl-block{margin-bottom:22px}
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;position:sticky;top:86px}
+  .calc h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+  .calc p.small{color:var(--ink-soft);font-size:.9rem;margin:0 0 14px}
+  .field{margin-bottom:12px;min-width:0}
+  .field-row>*{min-width:0}
+  .field select,.field input{max-width:100%}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px}
+  .field select,.field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-family:inherit;font-size:1rem}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .calc-out{margin-top:16px;background:var(--pine-soft);border-radius:12px;padding:14px 16px;font-size:.95rem}
+  .calc-out .total{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800;color:var(--pine)}
+  .calc-out ul{margin:8px 0 0;padding-left:18px}
+  .warn{background:var(--sun-soft);border:1px solid var(--sun);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:.93rem;margin-top:12px}
+  .note{font-size:.88rem;color:var(--ink-soft)}
+  @media (max-width:700px){
+    table{display:block;box-shadow:none;background:transparent}
+    caption{display:block;background:var(--surface);border-radius:14px 14px 0 0}
+    thead{display:none}
+    tbody{display:block;background:var(--surface);border-radius:0 0 14px 14px;padding:6px 0 10px}
+    tr{display:block;padding:8px 0;border-bottom:1px dashed var(--line)}
+    tr:last-child{border-bottom:0}
+    td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:0;padding:4px 18px;text-align:left}
+    td::before{content:attr(data-th);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+    td:first-child{font-weight:700}
+    td:first-child::before{content:""}
+    td.num{text-align:right}
+  }
+
+  /* Galerie */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:960px){ .gal{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:620px){ .gal{grid-template-columns:repeat(2,1fr)} }
+  .gal .gal-item{margin:0;position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:0;padding:0;background:none;text-align:left;width:100%;font-family:inherit}
+  .gal img{width:100%;height:190px;object-fit:cover;transition:transform .35s ease}
+  .gal .gal-item:hover img{transform:scale(1.05)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(8,24,12,.82));color:#fff;font-size:.85rem;font-weight:700;padding:26px 12px 10px}
+  .lightbox{position:fixed;inset:0;background:rgba(5,12,7,.93);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:min(1000px,94vw);max-height:76vh;border-radius:14px;object-fit:contain}
+  .lightbox .cap{color:#fff;margin-top:14px;font-weight:700;text-align:center}
+  .lb-btns{display:flex;gap:10px;margin-top:14px}
+  .lb-btns button,.lb-close{background:#fff;color:#123c20;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-family:inherit;cursor:pointer;min-height:44px}
+  .lb-close{position:absolute;top:16px;right:16px}
+
+  /* Alentours */
+  .day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .day ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .day li{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .day li:last-child{border-bottom:0}
+  .day .hour{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--sun)}
+  .day h3{font-size:1.05rem;font-weight:800}
+  .day p{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .contact-grid>*,.tarif-wrap>*,.split>*{min-width:0}
+  .info-card dd{word-break:break-word}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr} }
+  .info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .info-card h3{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+  .info-card dl{margin:0;display:grid;gap:10px}
+  .info-card dt{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700}
+  .info-card dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  .info-card dd a{text-decoration:none;overflow-wrap:anywhere}
+  .demande{background:var(--pine-deep);color:#eaf4e6;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .demande h3{color:#fff;font-size:1.35rem;font-weight:800}
+  .demande p{color:#bcd8b6}
+  .demande .field label{color:#eaf4e6}
+  .demande select,.demande input{background:#fff;color:#123c20;border:0}
+  .demande .msg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:14px;font-size:.95rem;white-space:pre-wrap;margin-top:14px;min-height:80px}
+  .demande .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .demande .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+
+  /* Web Rénov */
+  .webrenov{background:#101d2e;color:#e8eef5;border-radius:26px;padding:38px 30px;box-shadow:var(--shadow)}
+  .webrenov h2{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
+  .webrenov p{color:#b9c8d8;max-width:62ch}
+  .wr-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  @media (max-width:700px){ .wr-cards{grid-template-columns:1fr} }
+  .wr-card{background:#16283d;border:1px solid #2b435f;border-radius:18px;padding:24px}
+  .wr-card h3{color:#fff;font-size:1.2rem;font-weight:800}
+  .wr-card .amount{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:#7fd08f;margin:8px 0}
+  .wr-card p{font-size:.95rem}
+  .wr-card .btn{width:100%;margin-top:14px}
+  .sources{font-size:.9rem;color:var(--ink-soft)}
+  .sources a{word-break:break-all}
+  footer{border-top:1px solid var(--line);padding:34px 0 10px;margin-top:10px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .sig{font-weight:700}
+  .sig span{color:var(--pine)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span>⛺ Camping de Mérens-les-Vals <span class="stars">★★★</span><small>Camping municipal Le Pla · Pyrénées Ariégeoises</small></span>
+    </a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#hebergements">Hébergements</a>
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs 2026</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#alentours">Aux alentours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+33561028540">☎ 05 61 02 85 40</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="bg" src="assets/hero.jpg" alt="L'accueil du camping de Mérens-les-Vals et sa charrette bleue fleurie, face aux montagnes ariégeoises" />
+    <div class="veil"></div>
+    <div class="wrap hero-in">
+      <h1>La montagne, la rivière, le calme — à 1 100 mètres.</h1>
+      <p class="lede">Camping municipal 3 étoiles au bord de l'Ariège, à la sortie du village de Mérens-les-Vals. Emplacements ombragés, chalets, roulottes et gîtes, au départ du GR10 et des sources chaudes — ouvert toute l'année.</p>
+      <div class="chips">
+        <span class="chip">71 emplacements · ~80 m²</span>
+        <span class="chip">Au bord de l'Ariège</span>
+        <span class="chip">GR10 &amp; GR107 à proximité</span>
+        <span class="chip">Ouvert toute l'année</span>
+        <span class="chip">Animaux acceptés</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-sun" href="tel:+33561028540">Réserver par téléphone</a>
+        <a class="btn btn-light" href="#tarifs">Voir les tarifs 2026</a>
+      </div>
+      <div><span class="season-badge"><span class="dot"></span><span id="seasonBadge">Camping ouvert — ouvert toute l'année</span></span></div>
+    </div>
+  </div>
+
+  <!-- CHIFFRES -->
+  <div class="stats" aria-label="Le camping en chiffres">
+    <div class="wrap">
+      <div class="stat"><b>71</b><span>emplacements délimités</span></div>
+      <div class="stat"><b>1 100 m</b><span>d'altitude</span></div>
+      <div class="stat"><b>3</b><span>chalets en location</span></div>
+      <div class="stat"><b>4 pers.</b><span>par roulotte</span></div>
+      <div class="stat"><b>4</b><span>gîtes au village</span></div>
+      <div class="stat"><b>12 / 12</b><span>mois d'ouverture</span></div>
+    </div>
+  </div>
+
+  <!-- LE CAMPING -->
+  <section id="camping">
+    <div class="wrap split">
+      <div>
+        <span class="tag">Le camping</span>
+        <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800">Un camping familial, les pieds dans l'herbe, la tête dans les Pyrénées</h2>
+        <p style="color:var(--ink-soft)">Situé à la sortie du village, le Camping municipal Le Pla de Mérens-les-Vals est un lieu paisible au cœur des montagnes ariégeoises. Classé 3 étoiles, il accueille tentes, caravanes et camping-cars dans un environnement naturel préservé, à quelques pas de la rivière.</p>
+        <p style="color:var(--ink-soft)">Ici, on vient pour se ressourcer : le murmure de l'Ariège, les alpages en été, la neige en hiver, les crêtes pour horizon. Et après la balade, rien de tel que de se retrouver autour d'un barbecue ou d'une partie de pétanque.</p>
+        <ul class="feat">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Emplacements spacieux et ombragés</strong> — environ 80 m² chacun, tous délimités, avec branchement électrique 10 A et points d'eau répartis sur le terrain.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Caravaneige l'hiver</strong> — le camping reste ouvert en saison froide (installation de tente interdite du 1<sup>er</sup> novembre au 15 avril), à 17 km des pistes de ski.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Étape des grands sentiers</strong> — le GR10 (traversée des Pyrénées) et le GR107 (Chemin des Bonshommes) passent à proximité ; nuitée et ravitaillement pour les randonneurs.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Accueil sans réservation possible</strong> — dans la limite des emplacements disponibles ; groupes acceptés après accord préalable.</span></li>
+        </ul>
+      </div>
+      <div class="photo-stack" aria-hidden="false">
+        <img class="tall" src="assets/pont-riviere.jpg" alt="Le pont de pierre sur la rivière au village de Mérens-les-Vals" />
+        <img class="sq" src="assets/emplacement.jpg" alt="Un emplacement herbeux et ombragé du camping, délimité par des haies" />
+        <img class="sq" src="assets/etang-foret.jpg" alt="Un étang de montagne bordé de sapins, dans les environs de Mérens-les-Vals" />
+      </div>
+    </div>
+  </section>
+
+  <!-- HÉBERGEMENTS -->
+  <section id="hebergements" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Hébergements</span>
+        <h2>Dormir comme vous aimez : sous la toile, en chalet, en roulotte ou en gîte</h2>
+        <p>Quatre façons de séjourner à Mérens-les-Vals, du bivouac de randonneur au gîte de village pour 8 à 10 personnes. Prix issus de la grille officielle « Tarifs 2026 » du camping.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Types d'hébergements">
+        <button class="tab" role="tab" aria-selected="true" data-tab="emplacements">Emplacements</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="chalets">Chalets</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="roulottes">Roulottes</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="gites">Gîtes</button>
+      </div>
+
+      <div class="panel on" id="panel-emplacements" role="tabpanel">
+        <div class="cards">
+          <article class="card">
+            <img src="assets/tentes-ombre.jpg" alt="Tentes installées sous les arbres du camping" />
+            <div class="body">
+              <h3>Emplacement tente</h3>
+              <div class="meta"><span>~80 m²</span><span>Ombragé</span><span>Délimité</span></div>
+              <p>Pour les campeurs en tente, en pleine nature au bord de la rivière. Installation interdite du 1<sup>er</sup> novembre au 15 avril (période hivernale).</p>
+              <div class="price">À partir de <b>2,70 €</b> / nuit l'emplacement + 3,90 € par campeur (basse saison)</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/emplacement.jpg" alt="Emplacement herbeux délimité par des haies, sous les arbres" />
+            <div class="body">
+              <h3>Caravane &amp; camping-car</h3>
+              <div class="meta"><span>Électricité 10 A</span><span>Points d'eau</span><span>Toute l'année</span></div>
+              <p>Emplacements accessibles aux caravanes et camping-cars, y compris l'hiver en mode caravaneige. Vidange camping-car visiteur : 5 €.</p>
+              <div class="price">À partir de <b>3,80 €</b> / nuit l'emplacement + 3,90 € par campeur (basse saison)</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/aire-jeux.jpg" alt="L'aire de jeux pour enfants du camping, avec son toboggan" />
+            <div class="body">
+              <h3>Étape randonneur GR10</h3>
+              <div class="meta"><span>Nuitée seule</span><span>Épicerie sur place</span><span>Douches chaudes</span></div>
+              <p>À environ 2 km du GR10, le camping est une halte pratique : nuitée, douche chaude, laverie et petite épicerie (dépôt de pain, gaz, presse, fromages).</p>
+              <div class="price">Campeur : <b>3,90 €</b> / nuit en basse saison · <b>4,40 €</b> en haute saison</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-chalets" role="tabpanel">
+        <div class="cards">
+          <article class="card">
+            <img src="assets/chalet-albe.jpg" alt="Le chalet Albe et sa rampe d'accès PMR, roulotte visible à côté" />
+            <div class="body">
+              <h3>Chalet L'Albe — accessible PMR</h3>
+              <div class="meta"><span>35 m²</span><span>4 pers.</span><span>2 chambres</span><span>Terrasse 14 m²</span></div>
+              <p>Conçu pour être accessible aux personnes à mobilité réduite. Lumineux et parfaitement intégré à son environnement, été comme hiver.</p>
+              <div class="price">De <b>290 €</b> (basse saison) à <b>445 €</b> (hiver) la semaine · 1 nuit : 70 €</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/chalet-terrasse.jpg" alt="Un chalet en bois du camping, sa terrasse et la montagne en arrière-plan" />
+            <div class="body">
+              <h3>Chalet Le Pédrous</h3>
+              <div class="meta"><span>35 m²</span><span>4 à 6 pers.</span><span>2 chambres + convertible</span></div>
+              <p>Le chalet familial par excellence, avec sa terrasse face aux sommets pour les petits-déjeuners d'été et les retours de ski.</p>
+              <div class="price">De <b>310 €</b> (basse saison) à <b>465 €</b> (hiver) la semaine · 1 nuit : 70 €</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/terrasse-chalet.jpg" alt="La terrasse en bois couverte d'un chalet" />
+            <div class="body">
+              <h3>Chalet Le Savis</h3>
+              <div class="meta"><span>44 m²</span><span>6 à 8 pers.</span><span>3 chambres + convertible</span><span>Terrasse 9 m²</span></div>
+              <p>Spacieux et convivial, idéal pour les familles nombreuses ou les groupes d'amis, au départ des sentiers, des lacs d'altitude et des stations.</p>
+              <div class="price">De <b>455 €</b> (basse saison) à <b>610 €</b> (hiver) la semaine · 1 nuit : 90 €</div>
+            </div>
+          </article>
+        </div>
+        <p class="note" style="margin-top:14px">Charges comprises : électricité à raison de 15 kWh/jour (au-delà, 0,20 €/kWh). Taxe de séjour en sus : 0,79 €/jour/personne de plus de 18 ans. Réservation effective après acompte de 25 % et contrat signé.</p>
+      </div>
+
+      <div class="panel" id="panel-roulottes" role="tabpanel">
+        <div class="cards">
+          <article class="card">
+            <img src="assets/roulotte-bois.jpg" alt="Une roulotte en bois du camping, en automne" />
+            <div class="body">
+              <h3>Les roulottes — l'insolite</h3>
+              <div class="meta"><span>Jusqu'à 4 pers.</span><span>Chauffage</span><span>Électricité</span><span>Toute l'année</span></div>
+              <p>Une expérience authentique, entre nature et confort : couchages, coin repas, petit équipement de cuisine, électricité et chauffage. À deux pas de la rivière et des sentiers.</p>
+              <div class="price">De <b>280 €</b> à <b>320 €</b> la semaine · 1 nuit : 50 € · 2 nuits : 90 €</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/roulotte-interieur.jpg" alt="L'intérieur chaleureux d'une roulotte : couchages, coin repas et kitchenette" />
+            <div class="body">
+              <h3>Dedans, tout y est</h3>
+              <div class="meta"><span>Couchages</span><span>Coin repas</span><span>Kitchenette</span></div>
+              <p>Le bois partout, les tissus colorés, la lumière qui filtre par les petites fenêtres : la roulotte est un cocon, pensé pour les couples comme pour les petites familles.</p>
+              <div class="price">Charges comprises : <b>électricité incluse</b> · taxe de séjour en sus</div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/roulotte-hiver.jpg" alt="Une roulotte rouge et jaune du camping sous la neige" />
+            <div class="body">
+              <h3>La roulotte sous la neige</h3>
+              <div class="meta"><span>Ouverte l'hiver</span><span>Caravaneige</span><span>Ski à 17 km</span></div>
+              <p>Ouvertes toute l'année, les roulottes permettent de vivre la vallée en toutes saisons — y compris sous la neige, pour un week-end d'hiver hors du commun.</p>
+              <div class="price">Haute saison hiver : <b>320 €</b> la semaine · basse saison hiver : 300 €</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-gites" role="tabpanel">
+        <div class="cards">
+          <article class="card">
+            <img src="assets/gite-pierre.jpg" alt="Un gîte en pierre au cœur du village, face aux montagnes" />
+            <div class="body">
+              <h3>Gîte de la Grangette</h3>
+              <div class="meta"><span>45 m²</span><span>4 pers.</span><span>2 chambres</span><span>Cheminée</span></div>
+              <p>Au cœur du village, sur la route de l'Andorre et en bordure de rivière. Pièce de vie avec cheminée, cuisine équipée, lave-linge, parking privé et terrain attenant.</p>
+              <div class="price">Caution : 150 € · renseignements gîtes : <b>05 61 64 33 77</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/pont-riviere.jpg" alt="Le pont de pierre et la rivière au village de Mérens-les-Vals" />
+            <div class="body">
+              <h3>Gîtes du Moulin — Nord &amp; Sud</h3>
+              <div class="meta"><span>40 à 48 m²</span><span>3 à 4 pers.</span><span>Ancien moulin</span></div>
+              <p>Deux appartements dans un ancien moulin, à proximité immédiate de la rivière : le Nord (3 pers., séjour avec cheminée) et le Moulin Sud (4 pers., 2 chambres), au pied des lacs d'altitude.</p>
+              <div class="price">Caution : 150 € · renseignements gîtes : <b>05 61 64 33 77</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/village.jpg" alt="Le village de Mérens-les-Vals et son église, dans la vallée" />
+            <div class="body">
+              <h3>Quatre gîtes au village</h3>
+              <div class="meta"><span>4 à 10 pers.</span><span>Poutres apparentes</span><span>Grandes ouvertures</span></div>
+              <p>Poutres apparentes, matériaux naturels, grandes ouvertures sur la nature : les gîtes de la commune accueillent familles, couples et groupes d'amis, hiver comme été.</p>
+              <div class="price">Les quatre gîtes ne font pas partie du classement 3 étoiles du camping</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Services &amp; équipements</span>
+        <h2>Tout est pensé pour un séjour simple et agréable</h2>
+        <p>Les équipements du camping, tels que présentés sur son site officiel et sa fiche CampingFrance.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7a8 8 0 0116 0v7"/><path d="M2 21h20M12 6V3"/></svg></span><div><h3>Sanitaires &amp; douches chaudes</h3><p>Blocs sanitaires récents, douches chaudes — et un sanitaire adapté aux personnes à mobilité réduite.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10M8 11h8"/></svg></span><div><h3>Laverie</h3><p>Lave-linge (4 €) et sèche-linge (5,50 €) : l'équipement du randonneur et des familles, sans quitter le camping.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></span><div><h3>Wi-Fi gratuit</h3><p>Wi-Fi disponible partout dans le camping — gratuit, pour préparer la rando du lendemain ou donner des nouvelles.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l-1.5 7h-9L6 3zM8 21l1.5-11M16 21l-1.5-11"/></svg></span><div><h3>Épicerie &amp; bar</h3><p>Petite épicerie du camping : dépôt de pain, gaz, presse, fromages et ravitaillement pour les randonneurs du GR10. Blocs de glace : 1,20 €.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span><div><h3>Pétanque, ping-pong &amp; jeux</h3><p>Terrain de pétanque éclairé, table de ping-pong et aire de jeux pour les enfants, au milieu des arbres.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2 4 6 5.5 6 10a6 6 0 11-12 0c0-4.5 4-6 6-10z"/></svg></span><div><h3>Espace barbecue</h3><p>Un espace barbecue et des tables de pique-nique pour les soirées d'été entre campeurs.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><div><h3>Salle d'animation &amp; TV</h3><p>Une grande salle commune avec cheminée en pierre : soirées, animations et événements du village s'y tiennent toute l'année.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><div><h3>Branchements 10 A</h3><p>Électricité 10 ampères sur les emplacements : 4 €/nuit l'été, 6 €/nuit l'hiver. Garage mort et vidange camping-car sur place.</p></div></div>
+        <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c8 0 16-8 16-16-8 0-16 8-16 16zM4 20c0-6 3-10 8-13"/></svg></span><div><h3>Pêche sur place</h3><p>La rivière Ariège longe le camping : pêche sur place, et concours de pêche à la truite organisé au village en saison.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="tarifs" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Tarifs 2026 — grille officielle</span>
+        <h2>Des prix de camping municipal, affichés en toute transparence</h2>
+        <p>Grille « Tarifs 2026 » publiée par le camping. Basse saison : du 16 septembre au 15 juin · Haute saison : du 16 juin au 15 septembre. Taxe de séjour : 0,79 € par jour et par personne de plus de 18 ans.</p>
+      </div>
+      <div class="tarif-wrap">
+        <div>
+          <div class="tbl-block">
+            <table>
+              <caption>Emplacements — par nuit</caption>
+              <thead><tr><th>Prestation</th><th class="num">Basse saison</th><th class="num">Haute saison</th></tr></thead>
+              <tbody>
+                <tr><td>Campeur</td><td class="num">3,90 €</td><td class="num">4,40 €</td></tr>
+                <tr><td>Enfant de moins de 18 ans</td><td class="num">3,10 €</td><td class="num">3,30 €</td></tr>
+                <tr><td>Emplacement tente</td><td class="num">2,70 €</td><td class="num">3,30 €</td></tr>
+                <tr><td>Emplacement caravane et camping-car</td><td class="num">3,80 €</td><td class="num">4,40 €</td></tr>
+                <tr><td>Véhicule supplémentaire</td><td class="num">2,70 €</td><td class="num">3,20 €</td></tr>
+                <tr><td>Électricité 10 A</td><td class="num" colspan="2">4,00 € l'été · 6,00 € l'hiver</td></tr>
+                <tr><td>Animaux</td><td class="num">1,30 €</td><td class="num">1,30 €</td></tr>
+                <tr><td>Garage mort</td><td class="num">2,00 €</td><td class="num">9,00 €</td></tr>
+                <tr><td>Vidange camping-car visiteur</td><td class="num">5,00 €</td><td class="num">5,00 €</td></tr>
+                <tr><td>Bloc de glace</td><td class="num">1,20 €</td><td class="num">1,20 €</td></tr>
+                <tr><td>Lave-linge / Sèche-linge</td><td class="num" colspan="2">4,00 € / 5,50 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-block">
+            <table>
+              <caption>Chalets — par semaine (1 nuit / 2 nuits possibles)</caption>
+              <thead><tr><th>Chalet</th><th class="num">Hiver</th><th class="num">Haute</th><th class="num">Moyenne</th><th class="num">Basse</th><th class="num">1 nuit</th><th class="num">2 nuits</th></tr></thead>
+              <tbody>
+                <tr><td>L'Albe · 35 m² · 4 pers. · PMR</td><td class="num">445 €</td><td class="num">425 €</td><td class="num">350 €</td><td class="num">290 €</td><td class="num">70 €</td><td class="num">100 €</td></tr>
+                <tr><td>Le Pédrous · 35 m² · 4/6 pers.</td><td class="num">465 €</td><td class="num">445 €</td><td class="num">370 €</td><td class="num">310 €</td><td class="num">70 €</td><td class="num">100 €</td></tr>
+                <tr><td>Le Savis · 44 m² · 6/8 pers.</td><td class="num">610 €</td><td class="num">590 €</td><td class="num">515 €</td><td class="num">455 €</td><td class="num">90 €</td><td class="num">120 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-block" style="margin-bottom:0">
+            <table>
+              <caption>Roulottes — par semaine</caption>
+              <thead><tr><th>Saison</th><th class="num">La semaine</th></tr></thead>
+              <tbody>
+                <tr><td>Haute saison hiver (Noël, vacances de février)</td><td class="num">320 €</td></tr>
+                <tr><td>Basse saison hiver</td><td class="num">300 €</td></tr>
+                <tr><td>Haute saison été</td><td class="num">300 €</td></tr>
+                <tr><td>Basse saison été</td><td class="num">280 €</td></tr>
+                <tr><td>1 nuit / 2 nuits</td><td class="num">50 € / 90 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:14px">Réservation camping : arrhes de 15 € (chèque), quelle que soit la durée du séjour — restituées si l'annulation intervient plus de 7 jours avant l'arrivée. Paiements acceptés : cartes bancaires, chèques, chèques vacances, espèces.</p>
+        </div>
+
+        <aside class="calc" aria-label="Estimateur de séjour">
+          <h3>Estimez votre séjour</h3>
+          <p class="small">Calcul instantané d'après la grille officielle 2026, taxe de séjour incluse. Le prix définitif est confirmé par téléphone.</p>
+          <div class="field">
+            <label for="cSaison">Saison</label>
+            <select id="cSaison">
+              <option value="basse">Basse saison (16 sept. – 15 juin)</option>
+              <option value="haute">Haute saison (16 juin – 15 sept.)</option>
+              <option value="hiver">Hiver — caravaneige (nov. – avril)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cType">Installation</label>
+            <select id="cType">
+              <option value="tente">Tente</option>
+              <option value="caravane">Caravane / camping-car</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cAdultes">Adultes</label><input id="cAdultes" type="number" min="1" max="12" value="2" /></div>
+            <div class="field"><label for="cEnfants">Enfants (-18 ans)</label><input id="cEnfants" type="number" min="0" max="12" value="0" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cNuits">Nuits</label><input id="cNuits" type="number" min="1" max="60" value="3" /></div>
+            <div class="field"><label for="cAnimaux">Animaux</label><input id="cAnimaux" type="number" min="0" max="4" value="0" /></div>
+          </div>
+          <div class="field">
+            <label for="cElec">Électricité 10 A</label>
+            <select id="cElec"><option value="non">Non</option><option value="oui" selected>Oui</option></select>
+          </div>
+          <div class="warn" id="cWarn" hidden>En hiver, l'installation de tente est interdite du 1<sup>er</sup> novembre au 15 avril : choisissez « Caravane / camping-car » ou une autre saison.</div>
+          <div class="calc-out" id="cOut"></div>
+          <a class="btn btn-call" style="width:100%;margin-top:14px" href="tel:+33561028540">Confirmer au 05 61 02 85 40</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Galerie photo</span>
+        <h2>Le camping et la vallée, en vraies images</h2>
+        <p>Toutes les photos de cette page proviennent du site actuel du camping et de ses pages publiques. Cliquez pour agrandir.</p>
+      </div>
+      <div class="gal" id="galGrid">
+        <button class="gal-item" type="button"><img src="assets/hero.jpg" alt="L'accueil du camping et sa charrette bleue fleurie" loading="lazy" /><figcaption>L'accueil du camping, sa charrette bleue fleurie</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/chalet-terrasse.jpg" alt="Chalet en bois et montagne" loading="lazy" /><figcaption>Un chalet face aux sommets</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/vallee.jpg" alt="Vue plongeante sur le village de Mérens-les-Vals" loading="lazy" /><figcaption>Le village vu depuis les hauteurs</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/roulotte-hiver.jpg" alt="Roulotte rouge et jaune sous la neige" loading="lazy" /><figcaption>La roulotte sous la neige</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/emplacement.jpg" alt="Emplacement herbeux ombragé" loading="lazy" /><figcaption>Emplacements herbeux et ombragés</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/etang-foret.jpg" alt="Étang bordé de sapins" loading="lazy" /><figcaption>Un étang de montagne, dans les environs</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/pont-riviere.jpg" alt="Pont de pierre sur la rivière" loading="lazy" /><figcaption>Le pont de pierre sur la rivière, au village</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/aire-jeux.jpg" alt="Aire de jeux pour enfants" loading="lazy" /><figcaption>L'aire de jeux des enfants</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/roulotte-interieur.jpg" alt="Intérieur d'une roulotte" loading="lazy" /><figcaption>Dans une roulotte : bois et couleurs</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/salle-animation.jpg" alt="La salle d'animation avec sa cheminée en pierre" loading="lazy" /><figcaption>La salle d'animation et sa cheminée en pierre</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/rando-vallee.jpg" alt="Randonneuse dans une vallée d'altitude" loading="lazy" /><figcaption>Vers les étangs d'altitude, vallée du Mourguillou</figcaption></button>
+        <button class="gal-item" type="button"><img src="assets/mobilhome.jpg" alt="Terrasse fleurie d'un hébergement locatif" loading="lazy" /><figcaption>Terrasse fleurie d'un locatif</figcaption></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+    <button class="lb-close" id="lbClose" type="button">Fermer ✕</button>
+    <img id="lbImg" src="assets/hero.jpg" alt="" />
+    <div class="cap" id="lbCap"></div>
+    <div class="lb-btns">
+      <button type="button" id="lbPrev">← Précédente</button>
+      <button type="button" id="lbNext">Suivante →</button>
+    </div>
+  </div>
+
+  <!-- ALENTOURS + JOURNÉE -->
+  <section id="alentours" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Aux alentours</span>
+        <h2>Le camping est un départ, pas une destination</h2>
+        <p>Haute Ariège, Andorre, thermes, étangs d'altitude : tout part d'ici. Sélection tirée des pages « Découvrir les alentours » du camping et de l'office de tourisme des Pyrénées Ariégeoises.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/rando-vallee.jpg" alt="Vallée d'altitude et torrent, vers l'étang de Comte" />
+          <div class="body"><h3>L'étang de Comte</h3><div class="meta"><span>Randonnée</span><span>Vallée du Mourguillou</span></div><p>Le long du torrent de Mourguillou, à travers les jasses fleuries de gentianes et de rhododendrons, jusqu'à l'étang de Comte et l'Estagnol. Territoire des marmottes : ouvrez l'œil près des rochers.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/randonneur-gr10.jpg" alt="Un randonneur du GR10 avec bâtons et sac à dos" />
+          <div class="body"><h3>Le GR10 &amp; les sources chaudes</h3><div class="meta"><span>À quelques minutes à pied</span><span>Eaux à ~40 °C</span></div><p>Le camping est sur le passage du GR10 et du GR107. À quelques minutes à pied : les sources chaudes naturelles de Mérens, bassins de pierre où l'eau sulfureuse sort à environ 40 °C — la récompense après la marche. Au loin, l'étape continue vers le refuge des Bésines (2 104 m).</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/vallee.jpg" alt="La vallée de Mérens-les-Vals vue d'en haut" />
+          <div class="body"><h3>Ax-les-Thermes &amp; Talcaneô</h3><div class="meta"><span>~12 km</span><span>Cité thermale</span></div><p>La cité thermale d'Ax-les-Thermes pour les bains et les commerces ; et dans la vallée, Talcaneô, le musée du talc de Luzenac, cité parmi les découvertes du site du camping.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/etang-foret.jpg" alt="Étang de montagne en forêt" />
+          <div class="body"><h3>La Maison des Loups — Orlu</h3><div class="meta"><span>Vallée d'Orlu</span><span>En famille</span></div><p>Dans la vallée d'Orlu, observer plusieurs meutes de loups dans leur environnement forestier de montagne. La vallée propose aussi accrobranche, VTT, escalade et activités encadrées.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/roulotte-hiver.jpg" alt="Roulotte sous la neige, ambiance hiver" />
+          <div class="body"><h3>L'hiver : ski &amp; caravaneige</h3><div class="meta"><span>Ski alpin à 17 km</span><span>Ski de fond</span></div><p>Ouvert toute l'année, le camping accueille les hivernants : pistes de ski alpin et de fond à 17 km, et le soir, le calme d'un camping sous la neige.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/village.jpg" alt="Le village de Mérens-les-Vals" />
+          <div class="body"><h3>L'Andorre &amp; le Pas de la Case</h3><div class="meta"><span>Moins d'1 h</span><span>Station à +2 000 m</span></div><p>En moins d'une heure, la principauté d'Andorre : paysages de haute montagne, boutiques et restaurants. En chemin, le Pas de la Case et son panorama à plus de 2 000 mètres d'altitude.</p></div>
+        </article>
+      </div>
+
+      <div style="height:30px"></div>
+      <div class="day">
+        <h2 class="disp" style="font-size:1.5rem;font-weight:800;margin-bottom:8px">Une journée type au camping</h2>
+        <ol>
+          <li><span class="hour">7 h 30</span><div><h3>Le pain frais de l'épicerie</h3><p>Dépôt de pain à la petite épicerie du camping, café face aux montagnes encore fraîches.</p></div></li>
+          <li><span class="hour">9 h 00</span><div><h3>Départ rando</h3><p>Étang de Comte par le Mourguillou, boucle des sources chaudes ou étape du GR10 : les sentiers partent du village.</p></div></li>
+          <li><span class="hour">13 h 30</span><div><h3>Arrivées des nouveaux campeurs</h3><p>Heure d'arrivée à partir de 13 h 30 — installation à l'ombre des arbres, branchement 10 A, première douche chaude.</p></div></li>
+          <li><span class="hour">17 h 00</span><div><h3>Pétanque et aire de jeux</h3><p>Terrain de pétanque éclairé, ping-pong et toboggan pour les enfants, pendant que la rivière chante à côté.</p></div></li>
+          <li><span class="hour">19 h 30</span><div><h3>Barbecue sous les étoiles</h3><p>Espace barbecue, produits de l'épicerie — et une nuit à 1 100 m, fraîche même en plein été.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Infos pratiques &amp; contact</span>
+        <h2>Les réservations se font par téléphone — comme avant, en direct</h2>
+        <p>Arrivée à partir de 13 h 30, départ avant 12 h. Accueil sans réservation possible dans la limite des places. Préparez votre demande ci-dessous, puis appelez ou envoyez-la.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h3>Coordonnées du camping</h3>
+          <dl>
+            <div><dt>Adresse</dt><dd>600 Ville de Bau, 09110 Mérens-les-Vals (Ariège, Occitanie)</dd></div>
+            <div><dt>Téléphone — réservations</dt><dd><a href="tel:+33561028540">05 61 02 85 40</a></dd></div>
+            <div><dt>Accueil sur place (site officiel)</dt><dd><a href="tel:+33670736899">06 70 73 68 99</a></dd></div>
+            <div><dt>Renseignements gîtes</dt><dd><a href="tel:+33561643377">05 61 64 33 77</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:camping.merens@wanadoo.fr">camping.merens@wanadoo.fr</a> · <a href="mailto:contact@camping-merenslesvals.fr">contact@camping-merenslesvals.fr</a></dd></div>
+            <div><dt>Site actuel</dt><dd><a href="https://www.campingmerenslesvals.fr/" target="_blank" rel="noopener">campingmerenslesvals.fr</a> · <a href="https://www.campingmerenslesvals.fr/webcam-en-direct-de-mérens-les-vals" target="_blank" rel="noopener">Webcam en direct du village</a></dd></div>
+            <div><dt>GPS</dt><dd>42°38′47.29″ N — 1°49′51.32″ E</dd></div>
+            <div><dt>Accès</dt><dd>À 1,3 km au sud du village, sur la route de l'Andorre (N20). Gare SNCF de Mérens-les-Vals sur la ligne Toulouse – Latour-de-Carol.</dd></div>
+          </dl>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+            <a class="btn btn-call" href="tel:+33561028540">☎ Appeler le camping</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=42.64646,1.83092" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+          </div>
+          <p class="note" style="margin-top:16px">Paiements acceptés : cartes bancaires, chèques, chèques vacances et espèces. Animaux acceptés (1,30 €/nuit). Les vacanciers peuvent être accueillis sans réservation, dans la limite des emplacements disponibles.</p>
+        </div>
+
+        <div class="demande">
+          <h3>Préparer ma demande de séjour</h3>
+          <p>Remplissez, le message se rédige tout seul. Vous n'avez plus qu'à l'envoyer par e-mail, par SMS ou le lire au téléphone.</p>
+          <div class="field-row">
+            <div class="field"><label for="dNom">Votre nom</label><input id="dNom" type="text" placeholder="Ex. : Famille Martin" /></div>
+            <div class="field"><label for="dTel">Votre téléphone</label><input id="dTel" type="tel" placeholder="06 …" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="dArr">Arrivée</label><input id="dArr" type="date" /></div>
+            <div class="field"><label for="dDep">Départ</label><input id="dDep" type="date" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="dHeb">Hébergement</label>
+              <select id="dHeb">
+                <option>Emplacement tente</option>
+                <option>Emplacement caravane / camping-car</option>
+                <option>Chalet L'Albe (PMR, 4 pers.)</option>
+                <option>Chalet Le Pédrous (4/6 pers.)</option>
+                <option>Chalet Le Savis (6/8 pers.)</option>
+                <option>Roulotte (4 pers.)</option>
+                <option>Gîte</option>
+              </select>
+            </div>
+            <div class="field"><label for="dPers">Personnes</label><input id="dPers" type="number" min="1" max="20" value="2" /></div>
+          </div>
+          <div class="msg" id="dMsg" aria-live="polite"></div>
+          <div class="row">
+            <a class="btn btn-sun" id="dMail" href="#">Envoyer par e-mail</a>
+            <a class="btn btn-light" id="dSms" href="#">Envoyer par SMS</a>
+            <button class="btn btn-ghost" id="dCopy" type="button">Copier le message</button>
+          </div>
+          <p class="note" style="color:#bcd8b6;margin-top:12px" id="dFeedback">Le SMS part vers l'accueil du camping (06 70 73 68 99, numéro publié sur son site officiel).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB RENOV -->
+  <section id="webrenov" style="padding-top:10px">
+    <div class="wrap">
+      <div class="webrenov">
+        <span class="tag" style="background:#22364f;color:#9fc3ea">Proposition Web Rénov — version 2</span>
+        <h2>Camping de Mérens, voici votre nouveau site.</h2>
+        <p>Cette page est la deuxième proposition de site réalisée pour le Camping de Mérens-les-Vals : vos vraies photos, vos hébergements (chalets L'Albe, Le Pédrous, Le Savis, roulottes, gîtes), votre grille Tarifs 2026 complète, un estimateur de séjour et un outil de demande de réservation. Si elle vous plaît, la mise en ligne se fait en deux temps :</p>
+        <div class="wr-cards">
+          <div class="wr-card">
+            <h3>1 · Je commande mon site</h3>
+            <div class="amount">299,90 €</div>
+            <p>Création du site (campagne standard) : cette version finalisée avec vos textes, vos photos et vos coordonnées, prête à publier sur votre domaine.</p>
+            <a class="btn btn-sun" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site</a>
+          </div>
+          <div class="wr-card">
+            <h3>2 · Je prends mon abonnement</h3>
+            <div class="amount">59,90 €<span style="font-size:1rem;color:#b9c8d8"> /mois</span></div>
+            <p>Hébergement, mises à jour (tarifs, photos, saisons), maintenance et accompagnement : votre site reste vivant toute l'année, comme votre camping.</p>
+            <a class="btn btn-light" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement</a>
+          </div>
+        </div>
+        <p style="margin-top:20px;font-size:.92rem">Une question avant de décider ? Appelez le camping au <a href="tel:+33561028540" style="color:#fff">05 61 02 85 40</a> pour vérifier que cette proposition vous est bien destinée — ou répondez simplement au mail qui vous a présenté cette page.</p>
+      </div>
+
+      <div style="height:26px"></div>
+      <div class="sources">
+        <h3 class="disp" style="font-size:1.05rem;color:var(--ink)">Sources publiques utilisées pour cette page</h3>
+        <p>Contenus, photos et tarifs repris des pages publiques du camping, consultées le 21 décembre 2026 : site officiel <a href="https://www.campingmerenslesvals.fr/" target="_blank" rel="noopener">campingmerenslesvals.fr</a> (accueil, « Notre camping », « Le camping », chalets, roulottes, gîtes, galerie photo, « Découvrir les alentours »), grille officielle « Tarifs 2026 » du camping (600 Ville de Bau, 05 61 02 85 40), fiche <a href="https://www.campingfrance.com/uk/find-your-campsite/occitanie/ariege/merens-les-vals/camping-de-merens-les-vals" target="_blank" rel="noopener">CampingFrance</a> et fiches de l'office de tourisme des Pyrénées Ariégeoises. Aucun avis client n'est cité : aucun avis vérifiable n'a été repris plutôt que d'en inventer. Photo « Le village de Mérens-les-Vals » : Wikimedia Commons.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong>Camping de Mérens-les-Vals ★★★</strong> — Camping municipal Le Pla · 600 Ville de Bau, 09110 Mérens-les-Vals · <a href="tel:+33561028540">05 61 02 85 40</a>
+    </div>
+    <div class="sig">Site proposé par <span>Web Rénov par Clipia</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return n.toFixed(2).replace(".", ",").replace(/,00$/, "") + " €"; };
+
+  /* ---- Saison du jour ---- */
+  function seasonOf(d){
+    var md = (d.getMonth()+1)*100 + d.getDate();
+    if (md >= 616 && md <= 915) return {key:"haute", label:"Haute saison en cours (16 juin – 15 sept.) — camping ouvert, pensez à réserver"};
+    if (md >= 1101 || md <= 415) return {key:"hiver", label:"Saison d'hiver — camping ouvert en caravaneige (tentes : reprise le 16 avril)"};
+    return {key:"basse", label:"Basse saison en cours — camping ouvert toute l'année, accueil sans réservation possible"};
+  }
+  var today = new Date();
+  var s = seasonOf(today);
+  var badge = document.getElementById("seasonBadge");
+  if (badge) badge.textContent = "Camping ouvert · " + s.label;
+  var sel = document.getElementById("cSaison");
+  if (sel) sel.value = s.key;
+
+  /* ---- Libellés des tableaux sur mobile ---- */
+  document.querySelectorAll("table").forEach(function(tbl){
+    var heads = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
+    tbl.querySelectorAll("tbody tr").forEach(function(tr){
+      var idx = 0;
+      Array.prototype.forEach.call(tr.children, function(td){
+        td.setAttribute("data-th", heads[idx] || "");
+        idx += (parseInt(td.getAttribute("colspan") || "1", 10));
+      });
+    });
+  });
+
+  /* ---- Onglets hébergements ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected","false"); });
+      t.setAttribute("aria-selected","true");
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
+      var p = document.getElementById("panel-" + t.getAttribute("data-tab"));
+      if (p) p.classList.add("on");
+    });
+  });
+
+  /* ---- Estimateur ---- */
+  var RATES = {
+    basse: {pers:3.90, enf:3.10, tente:2.70, caravane:3.80, elec:4.00},
+    haute: {pers:4.40, enf:3.30, tente:3.30, caravane:4.40, elec:4.00},
+    hiver: {pers:3.90, enf:3.10, tente:null, caravane:3.80, elec:6.00}
+  };
+  function num(id, min, max, def){
+    var v = parseInt(document.getElementById(id).value, 10);
+    if (isNaN(v)) v = def;
+    return Math.max(min, Math.min(max, v));
+  }
+  function calc(){
+    var saison = document.getElementById("cSaison").value;
+    var type = document.getElementById("cType").value;
+    var r = RATES[saison];
+    var adultes = num("cAdultes",1,12,2), enfants = num("cEnfants",0,12,0);
+    var nuits = num("cNuits",1,60,3), animaux = num("cAnimaux",0,4,0);
+    var elec = document.getElementById("cElec").value === "oui";
+    var warn = document.getElementById("cWarn"), out = document.getElementById("cOut");
+    var blocked = (saison === "hiver" && type === "tente");
+    warn.hidden = !blocked;
+    if (blocked){ out.innerHTML = "<strong>Estimation impossible en tente l'hiver</strong> — voir l'encadré ci-dessus. Les chalets et roulottes, eux, sont ouverts toute l'année."; return; }
+    var emp = (type === "tente" ? r.tente : r.caravane);
+    var lines = [];
+    var cEmp = emp*nuits; lines.push("Emplacement : " + fmt(emp) + " × " + nuits + " nuit(s) = " + fmt(cEmp));
+    var cPers = r.pers*adultes*nuits; lines.push("Adultes : " + fmt(r.pers) + " × " + adultes + " × " + nuits + " = " + fmt(cPers));
+    var cEnf = enfants>0 ? r.enf*enfants*nuits : 0;
+    if (enfants>0) lines.push("Enfants : " + fmt(r.enf) + " × " + enfants + " × " + nuits + " = " + fmt(cEnf));
+    var cElec = elec ? r.elec*nuits : 0;
+    if (elec) lines.push("Électricité 10 A : " + fmt(r.elec) + " × " + nuits + " = " + fmt(cElec));
+    var cAni = animaux>0 ? 1.30*animaux*nuits : 0;
+    if (animaux>0) lines.push("Animaux : 1,30 € × " + animaux + " × " + nuits + " = " + fmt(cAni));
+    var cTaxe = 0.79*adultes*nuits; lines.push("Taxe de séjour : 0,79 € × " + adultes + " adulte(s) × " + nuits + " = " + fmt(cTaxe));
+    var total = cEmp+cPers+cEnf+cElec+cAni+cTaxe;
+    out.innerHTML = "<div>Total estimé pour " + nuits + " nuit(s)</div><div class='total'>" + fmt(total) + "</div><ul><li>" + lines.join("</li><li>") + "</li></ul>";
+  }
+  ["cSaison","cType","cAdultes","cEnfants","cNuits","cAnimaux","cElec"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", calc); el.addEventListener("change", calc);
+  });
+  calc();
+
+  /* ---- Galerie / lightbox ---- */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+  var cur = 0;
+  function show(i){
+    cur = (i + items.length) % items.length;
+    var img = items[cur].querySelector("img");
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    var cap = items[cur].querySelector("figcaption");
+    lbCap.textContent = cap ? cap.textContent : img.alt;
+    lb.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function hide(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+  items.forEach(function(it, i){ it.addEventListener("click", function(){ show(i); }); });
+  document.getElementById("lbClose").addEventListener("click", hide);
+  document.getElementById("lbPrev").addEventListener("click", function(){ show(cur-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ show(cur+1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) hide(); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") hide();
+    if (e.key === "ArrowLeft") show(cur-1);
+    if (e.key === "ArrowRight") show(cur+1);
+  });
+
+  /* ---- Demande de séjour ---- */
+  var dIds = ["dNom","dTel","dArr","dDep","dHeb","dPers"];
+  function frDate(v){
+    if (!v) return "à préciser";
+    var p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function buildMsg(){
+    var nom = document.getElementById("dNom").value.trim() || "—";
+    var tel = document.getElementById("dTel").value.trim();
+    var arr = frDate(document.getElementById("dArr").value);
+    var dep = frDate(document.getElementById("dDep").value);
+    var heb = document.getElementById("dHeb").value;
+    var pers = document.getElementById("dPers").value || "2";
+    var msg = "Bonjour, je suis " + nom + ". Je souhaite séjourner au Camping de Mérens-les-Vals : " + heb +
+      ", du " + arr + " au " + dep + ", pour " + pers + " personne(s)." +
+      (tel ? " Vous pouvez me joindre au " + tel + "." : "") +
+      " Merci de me confirmer la disponibilité et le tarif. Cordialement.";
+    document.getElementById("dMsg").textContent = msg;
+    document.getElementById("dMail").href = "mailto:camping.merens@wanadoo.fr?subject=" +
+      encodeURIComponent("Demande de séjour — Camping de Mérens-les-Vals") + "&body=" + encodeURIComponent(msg);
+    document.getElementById("dSms").href = "sms:+33670736899?&body=" + encodeURIComponent(msg);
+    return msg;
+  }
+  dIds.forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", buildMsg); el.addEventListener("change", buildMsg);
+  });
+  buildMsg();
+  document.getElementById("dCopy").addEventListener("click", function(){
+    var msg = buildMsg();
+    var fb = document.getElementById("dFeedback");
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){ fb.textContent = "Message copié — vous pouvez le coller où vous voulez."; },
+        function(){ fb.textContent = "Copie impossible ici : sélectionnez le texte du message pour le copier à la main."; });
+    } else {
+      fb.textContent = "Copie automatique indisponible : sélectionnez le texte du message pour le copier à la main.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
