@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camping de Parroy — Le Grand Breuil · Au bord du canal de la Marne au Rhin</title>
+<meta name="description" content="Camping municipal de Parroy « Le Grand Breuil » (54370, Meurthe-et-Moselle) : 25 emplacements au bord du canal de la Marne au Rhin, près de l'étang de Parroy. Forfait 13 €/jour, ouvert du 1er mai au 30 septembre. Tél. 06 84 09 44 77.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f2f6ef; --bg2:#e6efe1; --card:#ffffff; --ink:#16281c; --muted:#4c5f52;
+  --line:#cfdcc9; --green:#1d5c38; --green2:#2e7d4f; --teal:#0e7c7b; --teal-soft:#dff0ec;
+  --amber:#b97a1c; --shadow:0 10px 30px rgba(20,50,30,.12);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1710; --bg2:#0f2016; --card:#13251a; --ink:#e8f2e7; --muted:#a7bfa9;
+    --line:#274433; --green:#7cc79b; --green2:#57ab7c; --teal:#4fc4c0; --teal-soft:#123330;
+    --amber:#e0aa4e; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:1.05rem}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.02em}
+
+/* HERO */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,25,14,.25) 0%,rgba(6,25,14,.05) 40%,rgba(6,25,14,.82) 100%)}
+.hero-in{position:relative;z-index:2;padding:110px 20px 54px;width:100%}
+.hero .lieu{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;opacity:.92}
+.hero h1{font-size:clamp(2.6rem,7.5vw,4.8rem);font-weight:800;margin:10px 0 6px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .soustitre{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:600;opacity:.95;max-width:640px}
+.hero p.desc{max-width:600px;opacity:.92;margin:14px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.chip.saison{background:#fff;color:#14532d}
+.chip.saison.ferme{background:#fde8c8;color:#7c4a03}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:13px 24px;border-radius:14px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-call{background:#fff;color:#14532d}
+.btn-tarif{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-green{background:var(--green);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+@media (prefers-color-scheme: dark){.btn-green{background:var(--green2);color:#08130c}.btn-teal{color:#06201f}}
+
+/* STATS */
+.stats{background:var(--bg2);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px;padding-bottom:30px}
+.stat{text-align:center}
+.stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:var(--green)}
+.stat span{color:var(--muted);font-size:.92rem}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* LIEU */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:100%;object-fit:cover;min-height:280px}
+.split h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
+.split p{color:var(--muted)}
+.points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points .dot{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:800}
+.points b{display:block}
+.points span{color:var(--muted);font-size:.95rem}
+
+/* SERVICES */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 2px 10px rgba(20,50,30,.05)}
+.svc .ic{font-size:1.7rem;margin-bottom:10px}
+.svc h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* TARIFS + ESTIMATEUR */
+.tarifs-sec{background:var(--bg2);border-block:1px solid var(--line)}
+.tarif-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.tarif-grid>*,.pratique>*{min-width:0}
+table th{overflow-wrap:break-word}
+@media(max-width:900px){.tarif-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.25rem;font-weight:800;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:.97rem}
+th{color:var(--muted);font-weight:600}
+td.prix{text-align:right;font-weight:800;color:var(--green);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.field{margin-bottom:14px;min-width:0}
+.field input,.field select{max-width:100%;min-width:0}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.total-box{background:var(--teal-soft);border-radius:14px;padding:18px;margin:18px 0}
+.total-box .lbl{font-size:.88rem;color:var(--muted);font-weight:600}
+.total-box .montant{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;font-weight:800;color:var(--teal);line-height:1.1}
+.total-box .detail{font-size:.9rem;color:var(--muted);margin-top:6px;white-space:pre-line}
+.sms-out{display:none;margin-top:14px}
+.sms-out textarea{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:12px}
+.sms-out .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+/* GALERIE */
+.galerie{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.galerie figure{margin:0;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
+.galerie img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .35s ease}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(5,20,10,.78));color:#fff;font-size:.85rem;font-weight:600}
+.g1{grid-column:span 3}.g2{grid-column:span 3}.g3{grid-column:span 2}.g4{grid-column:span 2}.g5{grid-column:span 2}
+@media(max-width:700px){.g1,.g2,.g3,.g4,.g5{grid-column:span 6}}
+.lightbox{position:fixed;inset:0;background:rgba(4,14,8,.93);display:none;place-items:center;z-index:60;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:82vh;border-radius:12px}
+.lightbox p{color:#fff;text-align:center;margin-top:12px;font-weight:600}
+.lightbox button{position:absolute;top:16px;right:16px;min-width:48px;min-height:48px;border-radius:50%;border:none;background:#fff;color:#111;font-size:1.3rem;cursor:pointer}
+
+/* AUTOUR */
+.autour-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.autour-grid{grid-template-columns:1fr}}
+.autour{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.autour h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.autour .dist{color:var(--teal);font-weight:800;font-size:.9rem}
+.autour p{color:var(--muted);margin:8px 0 0;font-size:.96rem}
+
+/* AVIS */
+.avis-sec{background:var(--bg2);border-block:1px solid var(--line)}
+.score-box{display:flex;flex-wrap:wrap;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px;box-shadow:var(--shadow)}
+.score{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;color:var(--green);line-height:1}
+.stars{color:var(--amber);font-size:1.3rem;letter-spacing:2px}
+.bars{flex:1;min-width:230px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);margin:3px 0}
+.bar{flex:1;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.avis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.avis-grid{grid-template-columns:1fr}}
+.avis{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.avis .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.avis .who b{font-size:1rem}
+.avis .when{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.avis .st{color:var(--amber);margin:4px 0 8px}
+.avis p{margin:0;color:var(--ink);font-size:.96rem}
+.avis .src{margin-top:12px;font-size:.8rem;color:var(--muted)}
+
+/* PRATIQUE */
+.pratique{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.pratique{grid-template-columns:1fr}}
+.info-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.info-list li{display:flex;gap:12px}
+.info-list .k{flex:0 0 118px;font-weight:700;color:var(--muted);font-size:.92rem}
+@media(max-width:480px){.info-list .k{flex-basis:96px}}
+
+/* WEB RENOV */
+.wr{background:#0d2417;color:#eaf5ec;border-radius:26px;padding:44px 34px;text-align:center;box-shadow:var(--shadow)}
+.wr h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800}
+.wr p{color:#bcd6c2;max-width:620px;margin:14px auto 28px}
+.wr .cta-row{justify-content:center}
+.btn-stripe1{background:#f5b942;color:#231600}
+.btn-stripe2{background:#fff;color:#14532d}
+.wr small{display:block;margin-top:22px;color:#8fb398}
+footer{padding:34px 0 46px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .sig{font-weight:700;color:var(--ink)}
+.srcs{font-size:.82rem;color:var(--muted);max-width:820px;margin:18px auto 0}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.galerie img{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <img class="bg" src="assets/hero-canal.jpg" alt="Le bâtiment d'accueil aux volets turquoise du camping de Parroy, reflété dans le canal de la Marne au Rhin, avec un camping-car installé sous les arbres">
+  <div class="hero-in wrap">
+    <div class="lieu">Parroy · Meurthe-et-Moselle · Lorraine</div>
+    <h1>Camping de Parroy</h1>
+    <div class="soustitre">« Le Grand Breuil » — le calme au bord du canal de la Marne au Rhin</div>
+    <p class="desc">Un petit camping municipal comme on les aime : 25 emplacements délimités par des haies, les péniches qui passent, l'étang de Parroy à 100 mètres et la forêt à 500 mètres. Simple, propre, et à prix tout doux.</p>
+    <div class="chips">
+      <span class="chip saison" id="badge-saison">Saison : 1<sup>er</sup> mai – 30 septembre</span>
+      <span class="chip">★ 4,4/5 · 139 avis Google</span>
+      <span class="chip">Forfait 13 € / jour</span>
+      <span class="chip">Canal · Étang · Forêt</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-call" href="tel:+33684094477">📞 Appeler le camping — 06 84 09 44 77</a>
+      <a class="btn btn-tarif" href="#tarifs">Voir les tarifs &amp; estimer mon séjour</a>
+    </div>
+  </div>
+</header>
+
+<!-- CHIFFRES -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>25</b><span>emplacements délimités par des haies</span></div>
+    <div class="stat"><b>13 €</b><span>le forfait jour, électricité comprise</span></div>
+    <div class="stat"><b>100 m</b><span>de l'étang de Parroy</span></div>
+    <div class="stat"><b>4,4/5</b><span>note Google — 139 avis de campeurs</span></div>
+  </div>
+</div>
+
+<!-- LE LIEU -->
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="tag">Le lieu</span>
+      <h2>Entre canal, rivière et étang</h2>
+      <p>Le camping municipal de Parroy s'étire en bordure du <strong>canal de la Marne au Rhin</strong>, là où les plaisanciers s'amarrent pour la nuit au port de plaisance voisin. La rivière <strong>le Sanon</strong> borde le terrain, l'<strong>étang de Parroy</strong> est à 100 mètres et la forêt domaniale à 500 mètres : un cadre champêtre et très calme, à une quinzaine de kilomètres au nord de Lunéville.</p>
+      <ul class="points">
+        <li><span class="dot">1</span><div><b>Le canal sous les yeux</b><span>Certains emplacements offrent une vue directe sur le canal et le passage des péniches — une atmosphère « à la Simenon », disent les habitués.</span></div></li>
+        <li><span class="dot">2</span><div><b>La piste cyclable au pied du camping</b><span>La véloroute V52 longe le canal : le camping est une halte appréciée des cyclotouristes, qui peuvent s'installer à toute heure et régler plus tard.</span></div></li>
+        <li><span class="dot">3</span><div><b>Pêche et nature</b><span>Pêche sur place, sentier découverte de l'étang (environ 2 km) avec observatoire ornithologique, et sentier d'interprétation « Jean et Manon » à Parroy.</span></div></li>
+      </ul>
+    </div>
+    <img src="assets/entree-verdure.jpg" alt="L'entrée verdoyante du camping de Parroy : haies taillées, grands arbres et le bâtiment des sanitaires sous un ciel bleu">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Sur place</span>
+      <h2>Emplacements &amp; services</h2>
+      <p>Tout l'essentiel d'un camping municipal bien tenu, sans superflu — équipements et services relevés sur les fiches officielles du camping.</p>
+    </div>
+    <div class="grid3">
+      <div class="svc"><div class="ic">⛺</div><h3>Emplacements spacieux</h3><p>25 emplacements ombragés ou semi-ombragés, délimités par des haies, pour tentes, caravanes (double essieu accepté) et camping-cars — grands gabarits bienvenus.</p></div>
+      <div class="svc"><div class="ic">🔌</div><h3>Branchements électriques</h3><p>Branchement électrique compris dans le forfait, points d'eau potable et remplissage en eau propre, vidange des eaux grises.</p></div>
+      <div class="svc"><div class="ic">🚿</div><h3>Sanitaires &amp; douches</h3><p>Bloc sanitaire avec douches chaudes (douche chauffée incluse dans le forfait, selon CampingFrance). Un bâtiment simple, tenu propre — c'est le mot qui revient dans les avis.</p></div>
+      <div class="svc"><div class="ic">🏠</div><h3>Salle commune</h3><p>Une salle commune avec tables, chaises, prises et coin bibliothèque : l'abri des randonneurs et cyclistes quand il pleut, et un lieu de pause au sec.</p></div>
+      <div class="svc"><div class="ic">🥖</div><h3>Dépôt de pain &amp; commerce</h3><p>Dépôt de pain sur commande pour le lendemain matin, commerce alimentaire à proximité et boissons à l'accueil pendant les heures d'ouverture.</p></div>
+      <div class="svc"><div class="ic">🛝</div><h3>Jeux &amp; pique-nique</h3><p>Aire de jeux pour les enfants, tables de pique-nique réparties sur le terrain et espace barbecue. Terrain fermé la nuit.</p></div>
+      <div class="svc"><div class="ic">🐾</div><h3>Animaux acceptés</h3><p>Les chiens sont les bienvenus sur les emplacements (2 €/jour). Accueil des cavaliers également prévu sur place.</p></div>
+      <div class="svc"><div class="ic">⛵</div><h3>Halte plaisanciers</h3><p>Le port de plaisance de Parroy jouxte le camping : les plaisanciers en navigation sur le canal font halte pour la nuit à deux pas des emplacements.</p></div>
+      <div class="svc"><div class="ic">🅿️</div><h3>Accès facile</h3><p>Parking autocar, borne de paiement automatique pour les arrivées en dehors des heures d'accueil, et accueil assuré le matin et en fin de journée.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS + ESTIMATEUR -->
+<section class="tarifs-sec" id="tarifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Tarifs publics</span>
+      <h2>Des prix de camping municipal, affichés</h2>
+      <p>Grille publique relevée sur la fiche Tourisme Meurthe-et-Moselle et CampingFrance. Location possible à la nuitée, à la semaine, au mois ou à la saison.</p>
+    </div>
+    <div class="tarif-grid">
+      <div class="panel">
+        <h3>La grille</h3>
+        <table>
+          <tr><th>Forfait caravane / camping-car — la journée</th><td class="prix">13 €</td></tr>
+          <tr><td colspan="2" style="color:var(--muted);font-size:.88rem">Emplacement + 2 adultes + branchement électrique, douche chaude comprise.</td></tr>
+          <tr><th>Forfait — la semaine</th><td class="prix">75 €</td></tr>
+          <tr><td colspan="2" style="color:var(--muted);font-size:.88rem">Même composition : 2 adultes, emplacement et branchement.</td></tr>
+          <tr><th>Adulte supplémentaire</th><td class="prix">5 € / jour</td></tr>
+          <tr><th>Enfant supplémentaire</th><td class="prix">2 € / jour</td></tr>
+          <tr><th>Animal</th><td class="prix">2 € / jour</td></tr>
+        </table>
+        <p class="note">Toute personne supplémentaire est facturée au tarif nuitée, valable également pour les animaux (fiche Tourisme Meurthe-et-Moselle). Tarifs relevés le 21 décembre 2026 — à confirmer à l'appel, notamment la taxe de séjour éventuelle.</p>
+      </div>
+      <div class="panel">
+        <h3>Estimez votre séjour</h3>
+        <div class="row2">
+          <div class="field"><label for="f-arr">Arrivée</label><input type="date" id="f-arr"></div>
+          <div class="field"><label for="f-dep">Départ</label><input type="date" id="f-dep"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-type">Installation</label>
+            <select id="f-type"><option value="Camping-car">Camping-car</option><option value="Caravane">Caravane</option><option value="Tente">Tente</option><option value="Van">Van</option></select></div>
+          <div class="field"><label for="f-nuits">Nuits : <span id="nuits-lbl">7</span></label><input type="number" id="f-nuits" min="1" max="150" value="7"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-ad">Adultes</label><input type="number" id="f-ad" min="1" max="10" value="2"></div>
+          <div class="field"><label for="f-enf">Enfants</label><input type="number" id="f-enf" min="0" max="10" value="0"></div>
+        </div>
+        <div class="field"><label for="f-anim">Animaux (2 €/jour)</label><input type="number" id="f-anim" min="0" max="4" value="0"></div>
+        <div class="total-box">
+          <div class="lbl">Estimation de votre séjour</div>
+          <div class="montant" id="total">75 €</div>
+          <div class="detail" id="total-detail"></div>
+        </div>
+        <button class="btn btn-green" id="btn-sms" style="width:100%;justify-content:center">Préparer ma demande de réservation</button>
+        <div class="sms-out" id="sms-out">
+          <label for="sms-txt" style="font-weight:700;font-size:.92rem">Votre message, prêt à envoyer au camping :</label>
+          <textarea id="sms-txt" readonly></textarea>
+          <div class="row">
+            <a class="btn btn-teal" id="sms-link" href="#">Envoyer par SMS</a>
+            <button class="btn btn-ghost" id="btn-copy">Copier le message</button>
+          </div>
+          <p class="note" id="copy-ok" style="display:none">Message copié ✓ — vous pouvez le coller où vous voulez.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Galerie</span>
+      <h2>Le camping en vraies photos</h2>
+      <p>Photos réelles du camping, publiées par l'office de tourisme et les campeurs sur sa fiche Google. Cliquez pour agrandir.</p>
+    </div>
+    <div class="galerie">
+      <figure class="g1" data-cap="L'accueil et le canal de la Marne au Rhin, au petit matin"><img src="assets/hero-canal.jpg" alt="Le bâtiment d'accueil aux volets turquoise reflété dans le canal, camping-car sous les arbres" loading="lazy"><figcaption>L'accueil au bord du canal</figcaption></figure>
+      <figure class="g2" data-cap="Le bâtiment d'accueil et ses volets turquoise, côté jardin fleuri"><img src="assets/accueil.jpg" alt="Le bâtiment d'accueil du camping avec ses volets turquoise et ses jardinières fleuries" loading="lazy"><figcaption>L'accueil, côté jardin</figcaption></figure>
+      <figure class="g3" data-cap="La verdure de l'entrée du camping (photo Office de Tourisme)"><img src="assets/entree-verdure.jpg" alt="L'entrée verdoyante du camping : haies, grands arbres et ciel bleu" loading="lazy"><figcaption>L'entrée verdoyante</figcaption></figure>
+      <figure class="g4" data-cap="La salle commune : tables, chaises, prises et coin bibliothèque"><img src="assets/salle-commune.jpg" alt="L'intérieur de la salle commune du camping avec tables, banquette et bibliothèque" loading="lazy"><figcaption>La salle commune</figcaption></figure>
+      <figure class="g5" data-cap="Détente face au canal, depuis le camping (photo d'un campeur)"><img src="assets/detente-canal.jpg" alt="Vue détente depuis le camping : jambes allongées face au canal de la Marne au Rhin et à ses berges fleuries" loading="lazy"><figcaption>Face au canal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOUR -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Autour du camping</span>
+      <h2>À découvrir pendant le séjour</h2>
+    </div>
+    <div class="autour-grid">
+      <div class="autour"><span class="dist">À 100 m</span><h3>L'étang de Parroy</h3><p>Un espace naturel sensible connu pour sa roselière et ses oiseaux. Le sentier découverte (environ 2 km) relie l'observatoire ornithologique, la base de loisirs et le village de Bures. Les pêcheurs y sont chez eux — et la pêche est aussi possible sur place au camping.</p></div>
+      <div class="autour"><span class="dist">Au pied du camping</span><h3>Le canal de la Marne au Rhin &amp; la V52</h3><p>La piste cyclable longe le canal juste devant le camping : balades à vélo ou à pied le long des écluses, péniches qui passent, port de plaisance de Parroy pour regarder les bateaux s'amarrer.</p></div>
+      <div class="autour"><span class="dist">À quelques minutes</span><h3>La base de voile de Bures</h3><p>Sur l'étang de Parroy, la base de voile de Bures anime le plan d'eau voisin : une belle sortie pour les jours de vent, à combiner avec le sentier découverte de l'étang.</p></div>
+      <div class="autour"><span class="dist">À ~15 km</span><h3>Lunéville et son château</h3><p>Le camping est situé à une quinzaine de kilomètres au nord de Lunéville — le « Versailles lorrain » et ses jardins valent le détour, tout comme les commerces pour faire le plein avant de s'installer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Avis des campeurs</span>
+      <h2>Ce qu'ils disent du Grand Breuil</h2>
+      <p>Avis Google publics de la fiche du camping — extraits reproduits tels quels, avec leur auteur et leur date.</p>
+    </div>
+    <div class="score-box">
+      <div><div class="score">4,4</div><div class="stars">★★★★☆</div><div style="color:var(--muted);font-size:.9rem">139 avis Google</div></div>
+      <div class="bars">
+        <div class="bar-row"><span>5 ★</span><div class="bar"><i style="width:65%"></i></div><span>91</span></div>
+        <div class="bar-row"><span>4 ★</span><div class="bar"><i style="width:20%"></i></div><span>28</span></div>
+        <div class="bar-row"><span>3 ★</span><div class="bar"><i style="width:9%"></i></div><span>12</span></div>
+        <div class="bar-row"><span>2 ★</span><div class="bar"><i style="width:2%"></i></div><span>3</span></div>
+        <div class="bar-row"><span>1 ★</span><div class="bar"><i style="width:4%"></i></div><span>5</span></div>
+      </div>
+      <div style="max-width:300px;color:var(--muted);font-size:.94rem">Le mot qui revient le plus : <strong style="color:var(--ink)">le calme</strong>. Puis l'accueil, la propreté et un rapport qualité-prix « imbattable ».</div>
+    </div>
+    <div class="avis-grid">
+      <article class="avis"><div class="who"><b>Mathilda L</b><span class="when">17 sept. 2026</span></div><div class="st">★★★★★</div><p>« Petit camping vraiment agréable, accueil chaleureux et emplacement au calme, bravo et merci à toute l'équipe qui se dévoue pour l'entretien. Idéal pour parcourir le canal à vélo et rapport qualité-prix imbattable. »</p><div class="src">Avis Google public</div></article>
+      <article class="avis"><div class="who"><b>Catherine</b><span class="when">17 juil. 2026</span></div><div class="st">★★★★★</div><p>« Camping très agréable avec vue sur les péniches qui passent ou stationnent au niveau du camping. L'accueil est très sympa, les sanitaires sont très propres… c'était vraiment un plaisir ce séjour. »</p><div class="src">Avis Google public</div></article>
+      <article class="avis"><div class="who"><b>Jacques Charpentier</b><span class="when">2 août 2024</span></div><div class="st">★★★★★</div><p>« Endroit au calme, aire très grande, même pour un campeur avec tente, bien équipé, accueil fort sympathique pendant les heures ouvrables. À recommander pour les cyclistes empruntant la V52. Très bon rapport qualité-prix. »</p><div class="src">Avis Google public</div></article>
+      <article class="avis"><div class="who"><b>Thomas ZWALLY</b><span class="when">19 sept. 2020</span></div><div class="st">★★★★★</div><p>« Très bon accueil de la dame qui gère le camping. Ce camping est calme et situé le long du canal de la Marne au Rhin (halte pour les plaisanciers). Il est idéal pour des randonnées cyclistes… L'étang de Parroy situé à proximité ravira aussi les pêcheurs. »</p><div class="src">Avis Google public</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRATIQUE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Infos pratiques</span>
+      <h2>Venir, s'installer, profiter</h2>
+    </div>
+    <div class="pratique">
+      <div class="panel">
+        <h3>Coordonnées</h3>
+        <ul class="info-list">
+          <li><span class="k">Adresse</span><span>Camping municipal de Parroy « Le Grand Breuil »<br>2 Sous la ville, 54370 Parroy (Meurthe-et-Moselle)</span></li>
+          <li><span class="k">Téléphone</span><span><a href="tel:+33684094477"><strong>06 84 09 44 77</strong></a><br><span style="color:var(--muted);font-size:.9rem">Mairie de Parroy : 03 83 71 32 21</span></span></li>
+          <li><span class="k">Saison</span><span>Du 1<sup>er</sup> mai au 30 septembre — <span id="saison-txt">vérification…</span></span></li>
+          <li><span class="k">Accueil</span><span>Le matin et en fin de journée (17 h 30 – 19 h 30 selon les avis des campeurs). En dehors de ces horaires : borne de paiement automatique, installation libre et règlement plus tard.</span></li>
+          <li><span class="k">Langue</span><span>Français — allemand parlé à l'accueil.</span></li>
+          <li><span class="k">Position</span><span>GPS : 48,6786 N · 6,5900 E — au bord du canal de la Marne au Rhin.</span></li>
+        </ul>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn btn-green" href="tel:+33684094477">📞 06 84 09 44 77</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Camping+Municipal+de+Parroy+Le+Grand+Breuil+54370">Itinéraire Google Maps</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Comment arriver</h3>
+        <ul class="info-list">
+          <li><span class="k">Depuis Nancy</span><span>Direction Lunéville par l'A33, puis suivre Parroy — le camping est à une quinzaine de kilomètres au nord de Lunéville.</span></li>
+          <li><span class="k">Depuis Lunéville</span><span>Direction Château-Salins (D914) jusqu'à Einville-au-Jard, puis Parroy.</span></li>
+          <li><span class="k">À vélo</span><span>Par la véloroute V52 le long du canal de la Marne au Rhin : le camping est directement sur l'itinéraire, halte classique des cyclotouristes.</span></li>
+          <li><span class="k">En bateau</span><span>Port de plaisance de Parroy, accolé au camping, en bordure du canal de la Marne au Rhin.</span></li>
+        </ul>
+        <p class="note">À l'arrivée, choisissez votre emplacement et installez-vous : au Grand Breuil, on peut arriver à toute heure et régler ensuite — c'est aussi ce que racontent les avis des cyclotouristes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEB RENOV -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="wr">
+      <h2>Ce site vous plaît ? Il peut devenir le vôtre.</h2>
+      <p>Cette page est la deuxième proposition de site réalisée pour le Camping de Parroy : photos réelles, tarifs affichés, estimation de séjour et demande de réservation par SMS. Commandez la création, puis l'abonnement qui garde le site vivant toute la saison.</p>
+      <div class="cta-row">
+        <a class="btn btn-stripe1" href="https://buy.stripe.com/bJecN51BT1S32IUcq64F207" target="_blank" rel="noopener">Je commande mon site — 299,90 €</a>
+        <a class="btn btn-stripe2" href="https://buy.stripe.com/aFa9AT3K19kverC0Ho4F208" target="_blank" rel="noopener">Je prends mon abonnement — 59,90 €/mois</a>
+      </div>
+      <small>Création du site (campagne standard) : 299,90 € en une fois. Abonnement : 59,90 €/mois — hébergement, mises à jour et accompagnement. Deux liens de paiement séparés et sécurisés via Stripe.</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Camping municipal de Parroy « Le Grand Breuil » — 2 Sous la ville, 54370 Parroy · <a href="tel:+33684094477">06 84 09 44 77</a></div>
+    <div class="sig" style="margin-top:8px">Web Rénov par Clipia</div>
+    <p class="srcs">Sources publiques consultées le 21 décembre 2026 : fiche Tourisme Meurthe-et-Moselle (tourisme-meurtheetmoselle.fr), CampingFrance, fiche et avis Google du camping, Office de Tourisme du Lunévillois. Photos : Office de Tourisme et campeurs, via les fiches publiques du camping.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button id="lb-close" aria-label="Fermer">×</button>
+  <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Saison (ouverture 1er mai – 30 septembre) ---------- */
+  var now = new Date();
+  var m = now.getMonth()+1, d = now.getDate();
+  var ouvert = (m>5 && m<9) || (m===5 && d>=1) || (m===9 && d<=30);
+  var badge = $("badge-saison"), txt = $("saison-txt");
+  if(ouvert){
+    badge.innerHTML = "🟢 Ouvert — saison en cours (1<sup>er</sup> mai – 30 septembre)";
+    txt.textContent = "le camping est ouvert, saison en cours.";
+  } else {
+    badge.classList.add("ferme");
+    badge.innerHTML = "❄️ Fermé pour l'hiver — réouverture le 1<sup>er</sup> mai";
+    txt.textContent = "le camping est fermé pour l'hiver et rouvre le 1er mai. Les demandes pour la prochaine saison se préparent dès maintenant par téléphone.";
+  }
+
+  /* ---------- Estimateur ---------- */
+  var arr=$("f-arr"), dep=$("f-dep"), nuits=$("f-nuits"), ad=$("f-ad"), enf=$("f-enf"), anim=$("f-anim"), type=$("f-type");
+  function fmt(n){ return n.toLocaleString("fr-FR") + " €"; }
+  function syncNuits(fromDates){
+    if(fromDates && arr.value && dep.value){
+      var a=new Date(arr.value), b=new Date(dep.value);
+      var n=Math.round((b-a)/86400000);
+      if(n>=1 && n<=150){ nuits.value=n; }
+    }
+    $("nuits-lbl").textContent = nuits.value;
+    calc();
+  }
+  function syncDates(){
+    if(arr.value && nuits.value){
+      var a=new Date(arr.value); a.setDate(a.getDate()+(parseInt(nuits.value,10)||0));
+      dep.value = a.toISOString().slice(0,10);
+    }
+    $("nuits-lbl").textContent = nuits.value;
+    calc();
+  }
+  function calc(){
+    var n = Math.max(1, parseInt(nuits.value,10)||1);
+    var semaines = Math.floor(n/7), reste = n%7;
+    var base = semaines*75 + reste*13;
+    var lignes = [];
+    if(semaines>0) lignes.push(semaines + (semaines>1?" semaines":" semaine") + " × 75 € (forfait 2 adultes + électricité)");
+    if(reste>0) lignes.push(reste + (reste>1?" nuits":" nuit") + " × 13 € (forfait 2 adultes + électricité)");
+    var na = Math.max(1, parseInt(ad.value,10)||1);
+    var ne = Math.max(0, parseInt(enf.value,10)||0);
+    var np = Math.max(0, parseInt(anim.value,10)||0);
+    var supA = Math.max(0, na-2)*5*n, supE = ne*2*n, supP = np*2*n;
+    if(supA>0) lignes.push((na-2) + " adulte(s) sup. × 5 € × " + n + " nuit(s) = " + fmt(supA));
+    if(supE>0) lignes.push(ne + " enfant(s) × 2 € × " + n + " nuit(s) = " + fmt(supE));
+    if(supP>0) lignes.push(np + " animal(aux) × 2 € × " + n + " nuit(s) = " + fmt(supP));
+    var total = base + supA + supE + supP;
+    $("total").textContent = fmt(total);
+    $("total-detail").textContent = lignes.join("\n") + "\nEstimation d'après la grille publique — hors taxe de séjour éventuelle, à confirmer à l'appel.";
+    return total;
+  }
+  [arr,dep].forEach(function(el){ el.addEventListener("change", function(){ syncNuits(true); }); });
+  nuits.addEventListener("change", syncDates);
+  [ad,enf,anim,type].forEach(function(el){ el.addEventListener("change", calc); el.addEventListener("input", calc); });
+  calc();
+
+  /* ---------- Demande de réservation (SMS) ---------- */
+  $("btn-sms").addEventListener("click", function(){
+    var total = calc();
+    var n = Math.max(1, parseInt(nuits.value,10)||1);
+    var na = Math.max(1, parseInt(ad.value,10)||1);
+    var ne = Math.max(0, parseInt(enf.value,10)||0);
+    var np = Math.max(0, parseInt(anim.value,10)||0);
+    function frDate(v){ if(!v) return "à définir"; var p=v.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+    var msg = "Bonjour, je souhaite réserver au Camping de Parroy (Le Grand Breuil) : " +
+      type.value + ", du " + frDate(arr.value) + " au " + frDate(dep.value) + " (" + n + " nuit" + (n>1?"s":"") + "), " +
+      na + " adulte" + (na>1?"s":"") +
+      (ne>0 ? ", " + ne + " enfant" + (ne>1?"s":"") : "") +
+      (np>0 ? ", " + np + " animal" + (np>1?"aux":"") : "") +
+      ". Estimation du site : " + total + " €. Merci de me confirmer la disponibilité. Cordialement.";
+    $("sms-txt").value = msg;
+    $("sms-link").href = "sms:+33684094477?&body=" + encodeURIComponent(msg);
+    $("sms-out").style.display = "block";
+    $("sms-out").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("btn-copy").addEventListener("click", function(){
+    var t = $("sms-txt"); t.select();
+    function ok(){ $("copy-ok").style.display="block"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(ok, function(){ document.execCommand("copy"); ok(); }); }
+    else { document.execCommand("copy"); ok(); }
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = $("lightbox"), lbImg = $("lb-img"), lbCap = $("lb-cap");
+  document.querySelectorAll(".galerie figure").forEach(function(fig){
+    fig.addEventListener("click", function(){
+      var img = fig.querySelector("img");
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbCap.textContent = fig.getAttribute("data-cap") || "";
+      lb.classList.add("open");
+    });
+  });
+  function closeLb(){ lb.classList.remove("open"); lbImg.src=""; }
+  $("lb-close").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeLb(); });
+})();
+</script>
+</body>
+</html>
